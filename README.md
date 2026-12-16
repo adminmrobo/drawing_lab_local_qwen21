@@ -39,5 +39,5 @@ local/p13_21/                13편 124장 2.1판 꾸러미 (같은 키·같은 �
 ## 규칙
 
 - 커밋 작성자·커미터는 adminmrobo(sangsun.ahn@gmail.com)만. Co-Authored-By·Claude-Session 줄을 넣지 않는다.
-- 금지어('칸'·'사다리'·'관통') 0건. 학술 주장 없이 이 서버에서 본 결과만 적는다.
+- 금지어(작성 방침 7절의 세 낱말) 0건. 학술 주장 없이 이 서버에서 본 결과만 적는다.
 - 그림 수위는 공통 수위 기준(fruitfly-lab-expressions `specs/CONTENT_RATING.md`)을 따른다.
