@@ -44,7 +44,7 @@ NUMS = dict(S25=S25, S21=S21, CNT=CNT, GBs=GBs, GBsum=GBsum, GBb=GB)
 CH = {'박사': 'doctor', '하루': 'haru', '모아': 'moa', '시아': 'sia', '주판봇': 'jupanbot', '초파리': 'fruitfly',
       'X1': 'x1', 'X2': 'x2', 'X3': 'x3'}
 def talk(lines, pre=''):
-    h = ''.join(f'<div class="line"><img src="{pre}assets/chars/{CH[n]}_e01.webp" alt="{n}"><div class="bub"><b>{n}</b>{t}</div></div>' for n, t in lines)
+    h = ''.join(f'<div class="line"><img src="{pre}assets/chars/{CH[n]}_e01.webp" alt="{n}"><div class="bub"><span class="nm">{n}</span>{t}</div></div>' for n, t in lines)
     return f'<div class="talk">{h}</div>'
 QN = [0]
 def quiz(q, opts, ans, exp, hint=''):
@@ -371,5 +371,6 @@ def panels_js():
 
 if __name__ == '__main__':
     build(); panels_js()
+    import part1; part1.build()
     json.dump(NUMS, open('build/numbers.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('ok', NUMS)
