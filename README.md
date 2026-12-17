@@ -12,7 +12,8 @@
 | 기획안 | [docs/PLAN.md](docs/PLAN.md) |
 | 2.1 설치·실행 시험 | 완료 (고양이 시험 2장, 비교 시험 6장 — `assets/img/qwen21_test/`) |
 | 2511 레퍼런스 124장 | 작업 지시·기록·축소 그림 확보 (`data/2511_reference/`, `assets/img/ref2511/`) |
-| 2.1판 124장 | 완료 — 124키 × 후보 2 = 248장 (`assets/img/qwen21/`), 짝 목록 `data/pairs_124.csv` |
+| 2.1 1:1판 124장 | 완료 — 2511과 문장·참고 그림·시드 같음, 엔진만 다름 (`assets/img/qwen21_same/`, 한계 목록 `data/limits_same.csv`) |
+| 2.1 참고 그림 바꾼 판 | 보조 자료, 1:1 비교 아님 — 124키 × 후보 2 = 248장 (`assets/img/qwen21_altref/`), 짝 목록 `data/pairs_124.csv` |
 | 본문 페이지 | 아직 없음 |
 
 ## 폴더
@@ -21,7 +22,8 @@
 docs/PLAN.md                 기획안
 data/2511_reference/         2511로 만든 13편 124장의 jobs·log·실행 파일(v1.0)
 assets/img/ref2511/          그 124장의 축소판(WebP, 600×900 안)
-assets/img/qwen21/           2.1판 248장(키.webp·키__v2.webp, 600×877)
+assets/img/qwen21_same/      2.1 1:1판 124장(엔진만 다름)
+assets/img/qwen21_altref/    2.1 참고 그림·문장 바꾼 판 248장(보조)(키.webp·키__v2.webp, 600×877)
 assets/img/qwen21_test/      2.1 첫 시험 그림 8장
 data/pairs_124.csv           2511·2.1 짝 목록(키·시드·문장 첫 줄·그림 경로)
 local/cmp6/                  2511 vs 2.1 비교 시험 6장 꾸러미
