@@ -82,7 +82,7 @@ var AL=[[1,1,1,'한꺼번에 세 파일','작업대를 넘칩니다. 넘친 만�
 function run(){mt.forEach(clearTimeout);mt=[];var S=mode==='swap'?SW:AL;S.forEach(function(s,j){mt.push(setTimeout(function(){set.apply(null,s)},RM?0:j*1300))})}
 $$('[data-m]',pm).forEach(function(b){b.onclick=function(){mode=b.dataset.m;$$('[data-m]',pm).forEach(function(x){x.classList.toggle('on',x===b)});run()}});$('#mem-play').onclick=run;set(0,0,0,'재생을 누르세요','')}
 /* 세 가지 길 */
-var pw=$('#p-ways');if(pw){var K=[['계정만 있으면 바로. 가장 쉽습니다.','계정·API 키·짧은 코드가 필요합니다.','설치·모델 파일 약 17GB·그래픽카드가 필요합니다. 가장 손이 많이 갑니다.'],
+var pw=$('#p-ways');if(pw){var K=[['qwen.ai에 접속해 계정만 있으면 바로. 가장 쉽습니다.','계정·API 키·짧은 코드가 필요합니다.','설치·모델 파일 약 17GB·그래픽카드가 필요합니다. 가장 손이 많이 갑니다.'],
 ['서비스 정책에 따릅니다.','장수만큼 요금이 붙습니다.','전기 요금 말고는 들지 않습니다.'],['문장·참고 그림이 Qwen 서버로 올라갑니다.','문장·참고 그림이 Model Studio로 올라갑니다.','내 컴퓨터 밖으로 나가지 않습니다.'],
 ['문장만 고칩니다.','문장과 정해진 설정값을 고칩니다.','단계 수·시드·크기·노드까지 모두 고칩니다.'],['서비스가 정한 최신 모델.','문서에 적힌 이름으로 고릅니다(예: qwen-image-2.0-pro, qwen-image-3.0-pro).','공개된 모델 파일만(2.1, 2511 등).']];
 function upd(){var k=+$('[name=k]',pw).value;$('#ways-out').innerHTML='① 웹사이트 — '+K[k][0]+'<br>② API — '+K[k][1]+'<br>③ 로컬 — '+K[k][2]}

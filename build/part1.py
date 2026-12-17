@@ -15,6 +15,7 @@ def J(lines):
     return [dict(n=n, f=f'assets/chars/{N[n]}_{E[e]}.webp', e=e, t=t) for n, e, t in lines]
 
 SRC = [
+    ('Qwen 공식 사이트', 'https://qwen.ai', '웹사이트로 쓰는 길의 입구'),
     ('Qwen-Image-2.1 공식 저장소(GitHub, QwenLM)', 'https://github.com/QwenLM/Qwen-Image-2.1', '모델 소개, 지원 크기, 공개일(2026-09-20), 라이선스'),
     ('Qwen-Image-2.1 모델 파일(Hugging Face, Qwen)', 'https://huggingface.co/Qwen/Qwen-Image-2.1', '원본 가중치(그림 모델 파일)'),
     ('Qwen 공식 블로그 — Qwen-Image-2.1', 'https://qwen.ai/blog?id=qwen-image-2.1', '발표 글'),
@@ -90,7 +91,7 @@ def ways_panel():
     return '''<div class="panel" id="p-ways"><div class="ttl">애니메이션 · Qwen을 쓰는 세 가지 길</div>
 <svg viewBox="0 0 960 260" class="waysvg" role="img" aria-label="웹사이트, API, 로컬 세 가지 사용 방법의 데이터 흐름">
 <g class="wl"><text x="20" y="30" class="wt">① 웹사이트</text><rect x="20" y="42" width="130" height="44" rx="10" class="wb"/><text x="85" y="69" text-anchor="middle" class="ws">내 브라우저</text>
-<path id="w1" d="M150 64 L520 64" class="wp"/><rect x="520" y="42" width="190" height="44" rx="10" class="wc"/><text x="615" y="69" text-anchor="middle" class="ws">Qwen 서버(클라우드)</text><text x="330" y="56" text-anchor="middle" class="wn">인터넷</text></g>
+<path id="w1" d="M150 64 L520 64" class="wp"/><rect x="520" y="42" width="190" height="44" rx="10" class="wc"/><text x="615" y="69" text-anchor="middle" class="ws">qwen.ai (클라우드)</text><text x="330" y="56" text-anchor="middle" class="wn">인터넷</text></g>
 <g class="wl"><text x="20" y="116" class="wt">② API</text><rect x="20" y="128" width="130" height="44" rx="10" class="wb"/><text x="85" y="155" text-anchor="middle" class="ws">내 프로그램</text>
 <path id="w2" d="M150 150 L520 150" class="wp"/><rect x="520" y="128" width="190" height="44" rx="10" class="wc"/><text x="615" y="155" text-anchor="middle" class="ws">Model Studio(클라우드)</text><text x="330" y="142" text-anchor="middle" class="wn">인터넷 + API 키</text></g>
 <g class="wl"><text x="20" y="202" class="wt">③ 로컬 (이 편)</text><rect x="20" y="214" width="130" height="44" rx="10" class="wb"/><text x="85" y="241" text-anchor="middle" class="ws">부탁 창</text>
@@ -103,7 +104,7 @@ def build():
     B.QN[0] = 0
     S = B.S21
     ways_tbl = '''<div class="tblwrap"><table class="tbl"><tr><th></th><th>① 웹사이트</th><th>② API</th><th>③ 로컬 (이 편)</th></tr>
-<tr><td>어떻게</td><td>Qwen 웹 서비스에 접속해 대화창에 문장을 넣음</td><td>Alibaba Cloud Model Studio에 가입해 API 키를 받고, 내 프로그램이 주소로 요청</td><td>모델 파일을 받아 내 컴퓨터의 ComfyUI로 돌림</td></tr>
+<tr><td>어떻게</td><td>Qwen 공식 사이트(<a href="https://qwen.ai">qwen.ai</a>)에 접속해 대화창에 문장을 넣음</td><td>Alibaba Cloud Model Studio에 가입해 API 키를 받고, 내 프로그램이 주소로 요청</td><td>모델 파일을 받아 내 컴퓨터의 ComfyUI로 돌림</td></tr>
 <tr><td>준비</td><td>계정만</td><td>계정 + API 키 + 짧은 코드</td><td>그래픽카드(이 서버는 16GB) + 설치 + 모델 파일 약 17GB</td></tr>
 <tr><td>비용</td><td>서비스 정책에 따름</td><td>장수만큼 요금</td><td>전기 요금 말고는 없음</td></tr>
 <tr><td>내 그림·참고 그림</td><td>서버로 올라감</td><td>서버로 올라감</td><td>내 컴퓨터 밖으로 나가지 않음</td></tr>
