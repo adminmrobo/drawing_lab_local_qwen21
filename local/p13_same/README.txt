@@ -4,9 +4,9 @@
 - 바뀌는 것은 엔진 하나뿐
 
 conda activate D:\users\mrobo\comfyui21
-cd /d I:\AI\qwen\p13_same
-python qwen_local.py jobs.jsonl --engine 2.1 --dry-run
-python qwen_local.py jobs.jsonl --engine 2.1
+cd /d I:\AI\qwen
+python qwen_local.py p13_same.zip --engine 2.1 --dry-run
+python qwen_local.py p13_same.zip --engine 2.1
 (후보 1장씩. --variants 붙이지 않음)
 
 결과: out_21 폴더와 log_21.csv를 보내 주세요.
