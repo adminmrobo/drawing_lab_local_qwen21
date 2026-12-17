@@ -98,3 +98,7 @@ footer{border-top:1px solid var(--rule);margin-top:90px;padding:24px 0 40px;font
 .tn.end rect{fill:#f6f8fa}.tn.hit rect{fill:#0f8f84;stroke:#0f8f84}.tn.hit text{fill:#fff;font-weight:700}
 .te{stroke:#d5dbe2;stroke-width:3;fill:none;transition:stroke .3s}.te.on{stroke:#0f8f84;stroke-width:4}.tl{font-size:12px;fill:#5b6874}
 @media (prefers-reduced-motion: reduce){.dseg{animation:none}.sb{transition:none}}
+/* 대화 이어짐 */
+.line.typing .tx{display:none}.line.typing .bub:after{content:"• • •";letter-spacing:2px;color:#9aa6b2;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+.talk.anim .line+.line{margin-top:6px}

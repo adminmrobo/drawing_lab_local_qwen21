@@ -45,7 +45,7 @@ CH = {'작화선생': 'teacher', '박사': 'doctor', '하루': 'haru', '모아':
       'X1': 'x1', 'X2': 'x2', 'X3': 'x3'}
 EX = {'기쁨': 'e01', '놀람': 'e04', '설명': 'e07', '생각': 'e09', '보통': 'e13', '머쓱': 'e14', '뿌듯': 'e16', '반짝': 'e19', '땀': 'e20', '눈물': 'e21', '멍': 'e23', '충격': 'e24'}
 def talk3(lines, pre=''):
-    h = ''.join(f'<div class="line pop"><img src="{pre}assets/chars/{CH[n]}_{EX[e] if CH[n] in ("doctor","teacher","fruitfly","jupanbot","haru") else "e01"}.webp" alt="{n}({e})"><div class="bub"><span class="nm">{n}</span>{t}</div></div>' for n, e, t in lines)
+    h = ''.join(f'<div class="line pop"><img src="{pre}assets/chars/{CH[n]}_{EX[e] if CH[n] in ("doctor","teacher","fruitfly","jupanbot","haru") else "e01"}.webp" alt="{n}({e})"><div class="bub"><span class="nm">{n}</span><span class="tx">{t}</span></div></div>' for n, e, t in lines)
     return f'<div class="talk anim">{h}</div>'
 def talk(lines, pre=''):
     h = ''.join(f'<div class="line"><img src="{pre}assets/chars/{CH[n]}_e01.webp" alt="{n}"><div class="bub"><span class="nm">{n}</span>{t}</div></div>' for n, t in lines)
