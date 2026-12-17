@@ -91,22 +91,35 @@ FOOT_SRC = ('<p>출처 · Qwen-Image-Edit-2511(Apache 2.0), Qwen-Image-2.1(Qwen 
             '비교 그림 248장(2511 124장 + 2.1 124장)은 2026-12-12·12-17 회원님 서버(RTX 5060 Ti 16GB)에서 만든 실제 결과이며, '
             '그림 아래 설명은 실제 그림에 맞춰 적었습니다. 시간은 log 기록의 실측값이고, 메모리 막대의 “한꺼번에 올린다”는 단순화한 계산입니다. '
             '연습장의 판정 기준은 이 서버에서 본 결과를 바탕으로 한 예시값입니다.</p>')
+LOGO = '드로잉 연구실 <i>· 로컬 그림편</i>'
+LABEL = {'section': {'ways': '세 가지 길', 's1': '1단계', 's2': '2단계', 's3': '3단계', 's4': '4단계', 'map': '문제 지도', 'limits': '한계 10가지', 'desk': '주문서', 'order': '읽는 순서', 'flow': '전체 흐름', 'cast': '등장인물', 'src': '출처', 'sum': '정리'}}
+KICK = {'index.html': '목차', '01_local.html': '1부 · 작화선생 + 박사', '02_compare.html': '2부 · 1:1 비교', '03_limits.html': '3부 · 한계', '04_choose.html': '4부 · 도구 고르기', 'practice/index.html': '마지막 장 · 실전 연습장'}
 def page(fn, title, desc, body, nodes):
     pre = '../' if '/' in fn else ''
-    nav = ''.join(f'<a href="{pre}{h}">{"<b>" + t + "</b>" if h == fn else t}</a>' for h, t in NAV)
-    cv = {'index.html': 'cover_index', '01_local.html': 'cover_01', '02_compare.html': 'cover_02', '03_limits.html': 'cover_03', '04_choose.html': 'cover_04'}.get(fn, 'cover_index')
+    order = [h for h, _ in NAV]; i = order.index(fn); nxt = order[i + 1] if i + 1 < len(order) else None
+    ids = re.findall(r'<section id="([a-z0-9]+)"', body)
+    links = ''.join(f'<a href="#{x}">{LABEL["section"][x]}</a>' for x in ids if x in LABEL['section'])
+    links += ''.join(f'<a href="{pre}{h}">{t}</a>' for h, t in NAV if h != fn and h == 'index.html')
+    if nxt: links += f'<a href="{pre}{nxt}">다음 →</a>'
+    nav = f'<div id="prog"></div><nav class="top"><div class="row"><a class="logo" href="{pre}index.html">{LOGO}</a><div class="links">{links}</div></div></nav>'
+    cv = {'index.html': 'cover_index', '01_local.html': 'cover_01', '02_compare.html': 'cover_02', '03_limits.html': 'cover_03', '04_choose.html': 'cover_04'}.get(fn)
     alt = {'cover_index': '밝은 연구실에서 박사가 모니터 두 대를 가리키고, 하루가 자판을 치며, 모아와 시아가 그림을 비교하고, 주판봇과 초파리가 지켜보는 픽셀 그림',
            'cover_01': '박사가 서버 랙을 열어 그래픽카드를 가리키고, 그 위에 세 가지 색 큐브가 떠 있으며, 하루가 빈 클립보드를 들고 보는 픽셀 그림',
            'cover_02': '모아가 거친 픽셀판과 매끈한 판의 하루 초상 두 장을 들고, 초파리가 돋보기로 비교하는 픽셀 그림',
            'cover_03': '시아가 같은 인물이 세 번 나온 그림, 잘린 인물, 빈 윤곽 그림을 경고 표시와 함께 게시판에 꽂고, 주판봇이 그림 뭉치를 들고 갸웃하는 픽셀 그림',
-           'cover_04': '하루·시아·모아가 한 명 그림과 네 명 그림 카드를 서버 쪽 바구니와 구름 램프 쪽 바구니에 나눠 넣고, 박사가 카드를 들고 고민하는 픽셀 그림'}[cv]
-    body = re.sub(r'<div class="cover">[^<]*</div>', f'<img class="coverimg" src="{pre}assets/img/cover/{cv}.webp" width="1600" height="900" alt="{alt}">', body)
-    og = f'{SITE}assets/og/{cv}.jpg'
+           'cover_04': '하루·시아·모아가 한 명 그림과 네 명 그림 카드를 서버 쪽 바구니와 구름 램프 쪽 바구니에 나눠 넣고, 박사가 카드를 들고 고민하는 픽셀 그림'}
+    cover = f'<div class="cover"><div class="frame"><img class="art" src="{pre}assets/img/cover/{cv}.webp" width="1600" height="900" alt="{alt[cv]}"></div></div>' if cv else ''
+    body = re.sub(r'<div class="cover">[^<]*</div>', '', body)
+    m = re.match(r'\s*<h1>(.*?)</h1>\s*<p class="lead">(.*?)</p>', body, re.S)
+    if m:
+        hero = f'<header class="hero"><span class="kicker">{KICK[fn]}</span><h1>{m.group(1)}</h1><p class="lead">{m.group(2)}</p><p class="byline">{AUTHOR} · 2026-12-17 · v1.0</p></header>'
+        body = hero + body[m.end():]
+    og = f'{SITE}assets/og/{cv or "cover_index"}.jpg'
     doc = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} — 드로잉 연구실 · 로컬 그림편</title><meta name="description" content="{desc}">
 <meta name="ahnboat:skill" content="{SKILL}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{og}">
-<link rel="stylesheet" href="{pre}assets/lab.css"></head><body>
-<header class="top"><div class="wrap">{nav}</div></header><main class="wrap">{body}{kg_export(nodes, title)}</main>
+<link rel="stylesheet" href="{pre}assets/series.css"><link rel="stylesheet" href="{pre}assets/lab.css"></head><body>
+{nav}{cover}<main class="wrap">{body}{kg_export(nodes, title)}</main>
 <footer><div class="wrap"><p>{AUTHOR}</p>{FOOT_SRC}</div></footer>
 <script>window.LAB={json.dumps(NUMS, ensure_ascii=False)};</script><script src="{pre}assets/panels.js"></script></body></html>'''
     os.makedirs(os.path.dirname(fn) or '.', exist_ok=True)

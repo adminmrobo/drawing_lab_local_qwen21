@@ -144,3 +144,5 @@ $('#tree-out').innerHTML='보낼 곳 <span class="big">'+nm+'</span><br>'+why;
 $('#tree-talk').innerHTML=end==='tgpt'?line('주판봇','jupanbot_e21','공짜 로컬이 아니라니… 지갑이 울어요.')+line('작화선생','teacher_e07','다시 그리는 시간이 더 비싸요. 이건 GPT 화실이 맞아요.'):end==='t21'?line('주판봇','jupanbot_e19','공짜다! 공짜!')+line('박사','doctor_e07','한 명짜리 참고 그림을 붙이고 후보 2~3장 뽑으세요.'):line('박사','doctor_e07','2511 방(8188)으로 보냅니다.')+line('초파리','fruitfly_e01','라이선스 확인 완료.')}
 $$('input,select',pt).forEach(function(e){e.addEventListener('change',upd)});upd()}
 })();
+
+(function(){var p=document.getElementById('prog');if(!p)return;function f(){var h=document.documentElement;p.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'}addEventListener('scroll',f,{passive:true});f()})();
