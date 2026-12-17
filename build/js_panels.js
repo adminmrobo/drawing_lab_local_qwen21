@@ -95,3 +95,52 @@ function upd(){$('#room21').classList.toggle('lit',eng==='21');$('#room25').clas
 $$('[data-e]',pr).forEach(function(b){b.onclick=function(){eng=b.dataset.e;$$('[data-e]',pr).forEach(function(x){x.classList.toggle('on',x===b)});upd()}});upd();
 function anim(ts){if(!t0)t0=ts;var p=((ts-t0)/1500)%1,path=document.getElementById(eng==='21'?'r21':'r25'),L=path.getTotalLength(),pt=path.getPointAtLength(L*p);var c=document.getElementById('rdot');c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y);if(!RM)requestAnimationFrame(anim)}requestAnimationFrame(anim)}
 })();
+/* ===== 2~4부 애니메이션 ===== */
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mover(pairs,ms){var t0=null;function f(ts){if(!t0)t0=ts;var p=((ts-t0)/ms)%1;pairs.forEach(function(a){var path=document.getElementById(a[1]);if(!path)return;var L=path.getTotalLength(),pt=path.getPointAtLength(L*p),c=document.getElementById(a[0]);c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y)});if(!RM)requestAnimationFrame(f)}requestAnimationFrame(f)}
+/* 1:1 조건 */
+var pf=$('#p-fair');if(pf){mover([['fd1','fa1'],['fd2','fa2']],1800);var M={none:['1:1 비교 성립','#0f8f84','문장·참고 그림·시드가 두 엔진에 똑같이 들어갑니다. 달라진 점은 엔진 탓으로 볼 수 있습니다.'],
+ref:['1:1 비교 깨짐','#c9302c','2.1에만 다른 참고 그림이 들어갑니다. 그림이 달라져도 엔진 때문인지 참고 그림 때문인지 가를 수 없습니다. (이 연구실이 처음에 한 실수)'],
+txt:['1:1 비교 깨짐','#c9302c','2.1에만 다른 문장이 들어갑니다. 수위 줄 하나만 바꿔도 결과가 달라질 수 있습니다.']};
+$$('[data-c]',pf).forEach(function(b){b.onclick=function(){$$('[data-c]',pf).forEach(function(x){x.classList.toggle('on',x===b)});var m=M[b.dataset.c];var g=$('#fr-badge');g.textContent=m[0];g.setAttribute('fill',m[1]);$('#fa2').style.stroke=b.dataset.c==='none'?'':'#f3a6a4';$('#fair-out').innerHTML=m[2]}});$('[data-c=none]',pf).click()}
+/* 밀어서 비교 */
+var pw=$('#p-wipe');if(pw&&window.PAIRS){var sel=$('[name=k]',pw),P=window.PAIRS;var pick=['m1_2a','m2_3a','m6_2a','m1_3a','m3_1a','m6_3a','d9_3a','m4_2a','d3_3b','m9_3a'];
+sel.innerHTML=pick.map(function(k){var x=P.filter(function(p){return p.k===k})[0];return '<option value="'+k+'">'+k+' · '+x.a.slice(0,28)+'</option>'}).join('');
+function upd(){var k=sel.value,x=P.filter(function(p){return p.k===k})[0],v=+$('[name=x]',pw).value;$('#wp-a').src='assets/img/ref2511/'+k+'.webp';$('#wp-a').alt=k+' 2511';$('#wp-b').src='assets/img/qwen21_same/'+k+'.webp';$('#wp-b').alt=k+' 2.1';
+$('#wp-top').style.clipPath='inset(0 0 0 '+v+'%)';$('#wp-bar').style.left=v+'%';$('#wipe-out').innerHTML='<b>'+k+'</b> 요청: '+x.a+'<br>왼쪽 '+v+'%는 2511, 오른쪽은 2.1 · 문제 분류: '+(x.l.length?x.l.map(function(t){return {sheet:'같은 인물 여러 번',cut_float:'몸 잘림',prop_drop:'소품 빠짐',face_color:'얼굴색',color_swatch:'색 견본'}[t]}).join(', '):'없음')}
+sel.onchange=upd;$('[name=x]',pw).oninput=upd;upd();
+var w=$('#wipe'),drag=false;function mv(e){if(!drag)return;var r=w.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX);$('[name=x]',pw).value=Math.max(0,Math.min(100,Math.round((cx-r.left)/r.width*100)));upd()}
+w.addEventListener('pointerdown',function(e){drag=true;mv(e)});window.addEventListener('pointerup',function(){drag=false});w.addEventListener('pointermove',mv)}
+/* 채점 막대 */
+var ps=$('#p-score');if(ps){var S=window.SCORE;$('#sc-bars').innerHTML=S.map(function(s){return '<div class="sbrow"><span class="sbn">'+s.n+'</span><div class="sbt"><div class="sb s25" data-w="'+s.a/5*100+'"><span>2511 '+s.a+'</span></div><div class="sb s21" data-w="'+s.b/5*100+'"><span>2.1 '+s.b+'</span></div></div></div>'}).join('');
+function grow(){$$('.sb',ps).forEach(function(b,i){setTimeout(function(){b.style.width=b.dataset.w+'%'},RM?0:i*180)})}
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){grow();o.disconnect()}},{threshold:.3});o.observe(ps)}else grow()}
+/* 시간 달리기 */
+var pr=$('#p-race');if(pr){var R=window.RACE;function go(){var k=$('[name=r]',pr).value,a=R[k][0],b=R[k][1],mx=Math.max(a,b),dur=RM?0:4000;
+[['#car25',a,'#t25'],['#car21',b,'#t21']].forEach(function(c){var el=$(c[0]);el.style.transition='none';el.style.left='0%';el.offsetWidth;el.style.transition='left '+(dur*c[1]/mx)+'ms linear';el.style.left='calc(100% - 28px)';$(c[2]).textContent='';setTimeout(function(){$(c[2]).textContent=c[1]+'초'},dur*c[1]/mx)});
+setTimeout(function(){$('#race-out').innerHTML='2511 '+a+'초 · 2.1 '+b+'초 → '+(a>b?'2.1이 '+(a-b).toFixed(1)+'초 빠름':'2511이 '+(b-a).toFixed(1)+'초 빠름')+'. 단계 수가 6배 넘게 많아도 시간은 비슷합니다.'},dur)}
+$('#race-go').onclick=go;$('[name=r]',pr).onchange=go;if('IntersectionObserver' in window){var o2=new IntersectionObserver(function(es){if(es[0].isIntersecting){go();o2.disconnect()}},{threshold:.4});o2.observe(pr)}else go()}
+/* 도넛 */
+var pc=$('#p-cause');if(pc){var D=window.DONUT.items,tot=D.reduce(function(a,x){return a+x[1]},0),svg=$('#dn'),a0=-Math.PI/2,s='';var INFO=[['한계 1','설정 시트의 여러 모습 배치를 따라 그렸습니다.'],['한계 3','구도 지시와 전신 참고 그림이 부딪쳤습니다.'],['한계 4','문장 뒤쪽의 작은 지시가 약해졌습니다.'],['한계 5','참고 그림 쪽 색·표정이 남았습니다.']];
+D.forEach(function(x,i){var a1=a0+x[1]/tot*Math.PI*2,r=110,ri=62,cx=130,cy=130,lg=(a1-a0)>Math.PI?1:0;var p='M'+(cx+r*Math.cos(a0))+' '+(cy+r*Math.sin(a0))+'A'+r+' '+r+' 0 '+lg+' 1 '+(cx+r*Math.cos(a1))+' '+(cy+r*Math.sin(a1))+'L'+(cx+ri*Math.cos(a1))+' '+(cy+ri*Math.sin(a1))+'A'+ri+' '+ri+' 0 '+lg+' 0 '+(cx+ri*Math.cos(a0))+' '+(cy+ri*Math.sin(a0))+'Z';
+s+='<path d="'+p+'" fill="'+x[2]+'" class="dseg" data-i="'+i+'" style="animation-delay:'+(i*.25)+'s"/>';a0=a1});
+s+='<text x="130" y="126" text-anchor="middle" class="dnum">'+tot+'</text><text x="130" y="150" text-anchor="middle" class="dlab">문제 표시 수</text>';svg.innerHTML=s;
+$('#dn-leg').innerHTML=D.map(function(x,i){return '<div class="leg" data-i="'+i+'"><i style="background:'+x[2]+'"></i>'+x[0]+' <b>'+x[1]+'</b>쌍</div>'}).join('');
+function pick(i){$('#dn-out').innerHTML='<b>'+D[i][0]+' · '+D[i][1]+'쌍</b> → '+INFO[i][0]+': '+INFO[i][1]+' <a href="#l'+INFO[i][0].replace('한계 ','')+'">카드로 가기</a>';$$('.dseg',pc).forEach(function(p){p.classList.toggle('dim',+p.dataset.i!==i)})}
+$$('.dseg,.leg',pc).forEach(function(e){e.style.cursor='pointer';e.onclick=function(){pick(+e.dataset.i)}})}
+/* 판정 흐름도 */
+var pt=$('#p-tree');if(pt){var TT=[];function v(n){var e=$('[name="'+n+'"]',pt);return e.type==='checkbox'?e.checked:+e.value}
+function line(n,f,t){return '<div class="line pop show"><img src="assets/chars/'+f+'.webp" alt="'+n+'"><div class="bub"><span class="nm">'+n+'</span>'+t+'</div></div>'}
+function upd(){var com=v('com'),many=v('p')>=3||v('r')>=4,hard=v('txt')||v('cnt')||v('pix');var on=['tq1'],ed=[],end,why;
+if(many){on.push('tq2');ed=['e12','e2g'];end='tgpt';why='인물이 많거나 참고 그림이 많아 얼굴이 섞이기 쉽습니다(3부 한계 1·9).'}
+else if(hard){on.push('tq2','tq3');ed=['e12','e23','e3g'];end='tgpt';why='글자·개수·픽셀 표지는 로컬이 약한 장면입니다(3부 한계 4·7).'}
+else{on.push('tq2','tq3');ed=['e12','e23',com?'e3b':'e3a'];end=com?'t25':'t21';why=com?'상업용이라 2.1은 빼고 2511로 갑니다(한계 10). GPT도 됩니다.':'1~2명, 글자 없음, 비상업 → 로컬 2.1로 충분합니다.'}
+TT.forEach(clearTimeout);TT=[];$$('.tn',pt).forEach(function(g){g.classList.remove('on','hit')});$$('.te',pt).forEach(function(e){e.classList.remove('on')});
+on.forEach(function(id,i){TT.push(setTimeout(function(){$('#'+id).classList.add('on')},RM?0:i*300))});ed.forEach(function(id,i){TT.push(setTimeout(function(){$('#'+id).classList.add('on')},RM?0:i*300+150))});
+TT.push(setTimeout(function(){$('#'+end).classList.add('hit')},RM?0:on.length*300));var nm={tgpt:'GPT',t21:'로컬 2.1',t25:'로컬 2511'}[end];
+$('#tree-out').innerHTML='보낼 곳 <span class="big">'+nm+'</span><br>'+why;
+$('#tree-talk').innerHTML=end==='tgpt'?line('주판봇','jupanbot_e21','공짜 로컬이 아니라니… 지갑이 울어요.')+line('작화선생','teacher_e07','다시 그리는 시간이 더 비싸요. 이건 GPT 화실이 맞아요.'):end==='t21'?line('주판봇','jupanbot_e19','공짜다! 공짜!')+line('박사','doctor_e07','한 명짜리 참고 그림을 붙이고 후보 2~3장 뽑으세요.'):line('박사','doctor_e07','2511 방(8188)으로 보냅니다.')+line('초파리','fruitfly_e01','라이선스 확인 완료.')}
+$$('input,select',pt).forEach(function(e){e.addEventListener('change',upd)});upd()}
+})();

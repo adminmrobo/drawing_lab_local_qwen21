@@ -372,5 +372,6 @@ def panels_js():
 if __name__ == '__main__':
     build(); panels_js()
     import part1; part1.build()
+    import part234; part234.build()
     json.dump(NUMS, open('build/numbers.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('ok', NUMS)
