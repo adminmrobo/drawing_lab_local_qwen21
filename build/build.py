@@ -41,8 +41,12 @@ GBsum = round(sum(GB.values()) / 1e9, 2)
 NUMS = dict(S25=S25, S21=S21, CNT=CNT, GBs=GBs, GBsum=GBsum, GBb=GB)
 
 # ---------------------------------------------------------------- 조각
-CH = {'박사': 'doctor', '하루': 'haru', '모아': 'moa', '시아': 'sia', '주판봇': 'jupanbot', '초파리': 'fruitfly',
+CH = {'작화선생': 'teacher', '박사': 'doctor', '하루': 'haru', '모아': 'moa', '시아': 'sia', '주판봇': 'jupanbot', '초파리': 'fruitfly',
       'X1': 'x1', 'X2': 'x2', 'X3': 'x3'}
+EX = {'기쁨': 'e01', '놀람': 'e04', '설명': 'e07', '생각': 'e09', '보통': 'e13', '머쓱': 'e14', '뿌듯': 'e16', '반짝': 'e19', '땀': 'e20', '눈물': 'e21', '멍': 'e23', '충격': 'e24'}
+def talk3(lines, pre=''):
+    h = ''.join(f'<div class="line pop"><img src="{pre}assets/chars/{CH[n]}_{EX[e] if CH[n] in ("doctor","teacher","fruitfly","jupanbot","haru") else "e01"}.webp" alt="{n}({e})"><div class="bub"><span class="nm">{n}</span>{t}</div></div>' for n, e, t in lines)
+    return f'<div class="talk anim">{h}</div>'
 def talk(lines, pre=''):
     h = ''.join(f'<div class="line"><img src="{pre}assets/chars/{CH[n]}_e01.webp" alt="{n}"><div class="bub"><span class="nm">{n}</span>{t}</div></div>' for n, t in lines)
     return f'<div class="talk">{h}</div>'
@@ -139,7 +143,7 @@ def build():
 <tr><td>2부</td><td>조건을 맞춘 1:1 비교</td><td>선은 좋아졌지만 이상한 그림도 많음 → 3부</td></tr>
 <tr><td>3부</td><td>한계 10가지와 줄이는 법</td><td>그래서 어떤 그림을 어디로 보내나 → 4부</td></tr>
 <tr><td>4부</td><td>로컬과 GPT 고르기</td><td>직접 골라 봐야 익숙해짐 → 연습장</td></tr></table></div></section>
-<section id="cast"><h2>등장인물</h2>{talk([('박사','연구실 책임자이자 해설을 맡습니다. 이번에는 서버 앞에서 질문을 던집니다.'),('하루','조수입니다. 독자 대신 “그게 무슨 뜻이에요?”를 묻습니다.'),('모아','2부 진행. 124쌍을 한 장씩 넘겨 봅니다.'),('시아','3부 진행. 한계 사례를 모읍니다.'),('주판봇','결과부터 서두르다 자주 틀립니다.'),('초파리','원리부터 의심하고 실험으로 확인합니다.'),('X1','평가단(X1·X2·X3). 2부에서 두 엔진을 채점합니다.')])}</section>
+<section id="cast"><h2>등장인물</h2>{talk3([('박사','설명','연구실 책임자. 이번 편에서는 <b>기계 쪽</b>, 실제로 어떻게 돌아가는지를 맡습니다.'),('작화선생','기쁨','그림 선생님. <b>그림 쪽</b>, 결과 그림에서 무엇이 좋고 어색한지를 맡습니다.'),('하루','반짝','조수. 여러분 대신 “그게 무슨 뜻이에요?”를 묻습니다.'),('주판봇','반짝','결과부터 서두르다 자주 틀립니다. 주판알 세기는 1등.'),('초파리','생각','원리부터 의심하고 실험으로 확인합니다. 한마디가 짧고 정확합니다.'),('X1','보통','평가단(X1·X2·X3). 2부에서 두 엔진을 채점합니다.')])}</section>
 <section id="src"><h2>원리와 출처</h2><ul>
 <li>두 엔진: Qwen-Image-Edit-2511(Apache 2.0), Qwen-Image-2.1(Qwen Research License, 연구·평가 목적에 한함). Qwen-Image-2.0은 API로만 공개되어 로컬 비교에서 뺐습니다.</li>
 <li>비교 자료: 드로잉 연구실 13편 그림 124장을 2026-12-12 2511로 만든 기록(문장·참고 그림·시드)을 그대로 2.1에 다시 넣어 2026-12-17 만들었습니다. 짝 목록은 저장소 <code>data/pairs_124.csv</code>.</li>

@@ -31,10 +31,10 @@ var pp=$('#p-practice');if(pp){var O=[
 {t:'목차 표지. 16비트 RPG 픽셀아트.',o:{p:3,r:3,pix:1}},
 {t:'박사와 하루가 마주 보고 이야기하는 장면. 해설 사이트용.',o:{p:2,r:2}}],i=0,done={};
 function show(){var x=O[i];$('#pr-no').textContent=(i+1)+' / '+O.length;$('#pr-order').innerHTML='<b>주문</b> '+x.t;$('#pr-out').textContent='보낼 곳을 누르세요.';$('#pr-talk').innerHTML=''}
-function talk(n,f,t){return '<div class="line"><img src="../assets/chars/'+f+'_e01.webp" alt="'+n+'"><div class="bub"><span class="nm">'+n+'</span>'+t+'</div></div>'}
+function talk(n,f,t){return '<div class="line pop show"><img src="../assets/chars/'+f+'.webp" alt="'+n+'"><div class="bub"><span class="nm">'+n+'</span>'+t+'</div></div>'}
 $$('[data-v]',pp).forEach(function(b){b.onclick=function(){var x=O[i],d=decide(x.o),me=b.dataset.v;var ok=me===d.to||(x.o.com&&me!=='21'&&d.to!=='gpt');
 var nm={gpt:'GPT',21:'로컬 2.1',25:'로컬 2511'};$('#pr-out').innerHTML=(ok?'<span class="good">좋은 선택</span>':'<span class="bad">다시 생각해 봐요</span>')+' · 기준 답: '+nm[d.to]+(x.o.com&&d.to==='25'?' (GPT도 가능)':'')+'<br>'+(d.why.join(' · ')||'1~2명, 글자 없음, 비상업');
-$('#pr-talk').innerHTML=talk('박사','doctor',ok?'이유까지 말할 수 있으면 완벽합니다.':'3부의 한계 중 어디에 걸리는지 보세요.')+talk('주판봇','jupanbot','공짜인 로컬로 다 보내면 안 되나요?')+talk('초파리','fruitfly','다시 뽑고 검수하는 시간도 비용이에요.');
+$('#pr-talk').innerHTML=ok?talk('박사','doctor_e16','좋습니다. 이유까지 말할 수 있으면 완벽해요.')+talk('작화선생','teacher_e01','그림에 맞는 화실을 골랐네요!')+talk('주판봇','jupanbot_e19','저도 맞혔어요! …아, 제가 고른 건 아니구나.'):talk('박사','doctor_e09','3부의 한계 중 어디에 걸리는지 보세요.')+talk('주판봇','jupanbot_e21','공짜 로컬로 다 보내면 안 되나요…')+talk('초파리','fruitfly_e09','다시 뽑고 검수하는 시간도 비용이야.');
 if(ok&&x.o.com)done.m1=1;if(ok&&+x.o.p>=3)done.m2=1;if(ok&&me==='21')done.m3=1;['m1','m2','m3'].forEach(function(m){$('#'+m).classList.toggle('ok',!!done[m])});window.MISSIONS=done}});
 $('#pr-next').onclick=function(){i=(i+1)%O.length;show()};show()}
 })();
