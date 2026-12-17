@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """드로잉 연구실 · 로컬 그림편 빌드. 숫자는 모두 data/ 기록에서 계산한다."""
-import csv, json, os, statistics as st, html
+import csv, json, os, statistics as st, html, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -90,7 +90,14 @@ FOOT_SRC = ('<p>출처 · Qwen-Image-Edit-2511(Apache 2.0), Qwen-Image-2.1(Qwen 
 def page(fn, title, desc, body, nodes):
     pre = '../' if '/' in fn else ''
     nav = ''.join(f'<a href="{pre}{h}">{"<b>" + t + "</b>" if h == fn else t}</a>' for h, t in NAV)
-    og = f'{SITE}assets/img/qwen21_same/m6_2b.webp'
+    cv = {'index.html': 'cover_index', '01_local.html': 'cover_01', '02_compare.html': 'cover_02', '03_limits.html': 'cover_03', '04_choose.html': 'cover_04'}.get(fn, 'cover_index')
+    alt = {'cover_index': '밝은 연구실에서 박사가 모니터 두 대를 가리키고, 하루가 자판을 치며, 모아와 시아가 그림을 비교하고, 주판봇과 초파리가 지켜보는 픽셀 그림',
+           'cover_01': '박사가 서버 랙을 열어 그래픽카드를 가리키고, 그 위에 세 가지 색 큐브가 떠 있으며, 하루가 빈 클립보드를 들고 보는 픽셀 그림',
+           'cover_02': '모아가 거친 픽셀판과 매끈한 판의 하루 초상 두 장을 들고, 초파리가 돋보기로 비교하는 픽셀 그림',
+           'cover_03': '시아가 같은 인물이 세 번 나온 그림, 잘린 인물, 빈 윤곽 그림을 경고 표시와 함께 게시판에 꽂고, 주판봇이 그림 뭉치를 들고 갸웃하는 픽셀 그림',
+           'cover_04': '하루·시아·모아가 한 명 그림과 네 명 그림 카드를 서버 쪽 바구니와 구름 램프 쪽 바구니에 나눠 넣고, 박사가 카드를 들고 고민하는 픽셀 그림'}[cv]
+    body = re.sub(r'<div class="cover">[^<]*</div>', f'<img class="coverimg" src="{pre}assets/img/cover/{cv}.webp" width="1600" height="900" alt="{alt}">', body)
+    og = f'{SITE}assets/og/{cv}.jpg'
     doc = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} — 드로잉 연구실 · 로컬 그림편</title><meta name="description" content="{desc}">
 <meta name="ahnboat:skill" content="{SKILL}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{og}">
