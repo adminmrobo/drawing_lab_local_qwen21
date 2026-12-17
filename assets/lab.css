@@ -1,0 +1,68 @@
+/* 드로잉 연구실 · 로컬 그림편 */
+:root{--bg:#fff;--panel:#f6f8fa;--rule:#d5dbe2;--text:#16212b;--muted:#5b6874;--teal:#0f8f84;--teal-soft:#e4f5f2;--orange:#e8731a;--orange-soft:#fdf1e6;--blue:#2458d6;--blue-soft:#e8eefc;--green:#13733a;--red:#c9302c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 "Pretendard","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:var(--blue)}
+header.top{border-bottom:1px solid var(--rule);background:#fff;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:8px 20px;font-size:14px}
+header.top b{color:var(--teal)}
+.cover{aspect-ratio:16/9;background:var(--panel);border:1px dashed var(--rule);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);margin:24px 0 8px}
+h1{font-size:30px;line-height:1.35;margin:18px 0 6px}
+h2{font-size:24px;margin:0 0 10px;padding-top:8px;border-top:3px solid var(--teal)}
+h3{font-size:19px;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 6px}
+section{margin:88px 0}
+@media(max-width:600px){section{margin:64px 0}h1{font-size:25px}}
+.box{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:18px 20px;margin:14px 0}
+.box.teal{background:var(--teal-soft);border-color:#9fd8cf}
+.box.orange{background:var(--orange-soft);border-color:#f3c79f}
+.box.blue{background:var(--blue-soft);border-color:#b6c8f3}
+.box h4{margin:0 0 6px;font-size:16px}
+.pair2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.pair2{grid-template-columns:1fr}}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.tag{font-size:13px;background:var(--panel);border:1px solid var(--rule);border-radius:99px;padding:1px 10px}
+.talk{margin:14px 0}
+.line{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.line img{width:48px;height:48px;border-radius:10px;background:var(--panel);flex:none}
+.bub{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:8px 14px;flex:1}
+.bub b{display:block;font-size:13px;color:var(--muted)}
+table.tbl{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+.tbl th,.tbl td{border:1px solid var(--rule);padding:6px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--panel)}
+.tblwrap{overflow-x:auto}
+.panel{border:2px solid var(--teal);border-radius:14px;padding:16px 18px;margin:16px 0;background:#fff}
+.panel .ttl{font-weight:700;color:var(--teal);margin-bottom:8px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;margin:8px 0;padding:10px 12px;border-radius:10px}
+.ctrl.env{background:#eaf6ee}.ctrl.me{background:var(--blue-soft)}
+.ctrl label{font-size:15px}
+.ctrl select,.ctrl input[type=number]{font:inherit;padding:2px 6px}
+.readout{font-size:15px;background:var(--panel);border-radius:10px;padding:10px 14px;margin-top:8px;line-height:1.9}
+.readout .big{font-size:22px;font-weight:700}
+.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:10px}
+.pairc{border:1px solid var(--rule);border-radius:10px;padding:8px;background:#fff}
+.pairc .im{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pairc img{width:100%;aspect-ratio:600/877;object-fit:cover;background:var(--panel);border-radius:6px}
+.pairc .cap{font-size:13px;color:var(--muted);margin-top:4px}
+.pairc .lb{display:grid;grid-template-columns:1fr 1fr;font-size:12px;text-align:center;color:var(--muted)}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px}
+.big2 img{width:100%;border-radius:8px;border:1px solid var(--rule)}
+.big2 .lb{text-align:center;font-size:14px;color:var(--muted)}
+.quiz{border:1px dashed var(--rule);border-radius:12px;padding:14px 18px;margin:16px 0}
+.quiz button{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:6px 12px;margin:6px 0;cursor:pointer}
+.quiz .fb{margin-top:6px;font-size:15px}
+details{margin:10px 0}summary{cursor:pointer;color:var(--teal);font-weight:600}
+pre{background:#0f1720;color:#e6edf3;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.6}
+.btn{font:inherit;border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:8px;padding:4px 12px;cursor:pointer}
+.btn.on{background:var(--teal);color:#fff}
+.limitcard{border:1px solid var(--rule);border-left:6px solid var(--orange);border-radius:12px;padding:16px 18px;margin:22px 0}
+.limitcard h3{margin-top:0}
+.mission{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;margin:6px 0}
+.mission.ok{border-color:var(--green);background:#eaf6ee}
+footer{border-top:1px solid var(--rule);margin-top:90px;padding:24px 0 40px;font-size:14px;color:var(--muted)}
+.kg li{margin:2px 0}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.navgrid a{display:block;border:1px solid var(--rule);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--text)}
+.navgrid a b{color:var(--teal)}

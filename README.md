@@ -14,11 +14,13 @@
 | 2511 레퍼런스 124장 | 작업 지시·기록·축소 그림 확보 (`data/2511_reference/`, `assets/img/ref2511/`) |
 | 2.1 1:1판 124장 | 완료 — 2511과 문장·참고 그림·시드 같음, 엔진만 다름 (`assets/img/qwen21_same/`, 한계 목록 `data/limits_same.csv`) |
 | 2.1 참고 그림 바꾼 판 | 보조 자료, 1:1 비교 아님 — 124키 × 후보 2 = 248장 (`assets/img/qwen21_altref/`), 짝 목록 `data/pairs_124.csv` |
-| 본문 페이지 | 아직 없음 |
+| 본문 페이지 | 목차 + 1~4부 + 실전 연습장 완성 (2026-12-17). 표지 픽셀 그림은 준비 중 |
 
 ## 폴더
 
 ```
+index.html, 01~04_*.html, practice/index.html   완성 페이지
+build/build.py · build/js_panels.js           빌드(숫자는 data/ 기록에서 계산)
 docs/PLAN.md                 기획안
 data/2511_reference/         2511로 만든 13편 124장의 jobs·log·실행 파일(v1.0)
 assets/img/ref2511/          그 124장의 축소판(WebP, 600×900 안)
