@@ -1,0 +1,133 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "ja", "auto": true, "key": "drawing_lab_local_qwen21_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自分のパソコンでキャラクターを描く — ローカル絵編の目次 — ドローイング研究室・ローカル絵編</title><meta name="description" content="2511と2.1を同じ条件で124組比べ、ローカル絵の限界10項目をまとめた解説">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="自分のパソコンでキャラクターを描く — ローカル絵編の目次"><meta property="og:description" content="2511と2.1を同じ条件で124組比べ、ローカル絵の限界10項目をまとめた解説"><meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_local_qwen21/assets/og/cover_index.jpg">
+<link rel="stylesheet" href="assets/series.css"><link rel="stylesheet" href="assets/lab.css"><link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<div id="prog"></div><nav class="top"><div class="row"><a class="logo" href="index.html">ドローイング研究室 <i>· ローカル作画編</i></a><div class="links"><a href="#order">読む順番</a><a href="#flow">全体の流れ</a><a href="#cast">登場人物</a><a href="#src">出典</a><a href="01_local.html">次へ →</a></div></div></nav><div class="cover"><div class="frame"><img class="art" src="assets/img/cover/cover_index.webp" width="1600" height="900" alt="明るい研究室で博士が二台のモニターを指さし、ハルがキーボードを打ち、モアとシアが絵を比べ、アバボットとショウジョウバエが見守るドット絵"></div></div><main class="wrap"><header class="hero"><span class="kicker">目次</span><h1>自分のパソコンでキャラクターを描く — 2511と2.1を1:1で比べ、ローカルの限界をまとめます</h1><p class="lead">お金をかけず、自分のパソコン（RTX 5060 Ti 16GB）で研究室のキャラクター絵を作った過程をそのまま写しました。同じ文章・同じ参考画像・同じシードで二つのエンジンに124枚ずつ頼み、何が良くなり、どこで詰まるかをまとめます。</p><p class="byline">文 · アンサンスン（(株)M-Robo 代表） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> · 2026-12-17 · v1.0</p></header>
+<section id="three"><div class="box teal"><h4>初めての方へ — このページを3行で</h4><ol><li><b>何を</b>・自分のパソコンで画像モデルを動かす仕組みと、二つのエンジンを同じ条件で比べる方法</li><li><b>なぜ知るのか</b>・ローカルは無料ですが、詰まる場所がはっきりしています。詰まる場所を知らないと、ローカルとGPTのどちらを使うか選べません</li><li><b>どこで使うか</b>・研究室の解説絵を作るとき、どの場面をローカルへ、どの場面をGPTへ送るか決めるのに使います</li></ol>
+<p class="lead">コマンドや数式を知らなくても最後まで読めます。コマンドは折りたたみの箱にだけあります。</p><p class="gen-key" style="font-size:13px;color:#555;margin:.4em 0 1em">이 편의 그림 꼬리표 — <span style="background:#7c3aed;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:3px 6px;border-radius:3px">LOCAL · Qwen 2511</span> Qwen-Image-Edit-2511로 만든 비교 그림 124장 · <span style="background:#0f766e;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:3px 6px;border-radius:3px">LOCAL · Qwen 2.1</span> Qwen-Image-2.1로 만든 그림(같은 조건 124장, 참고 그림을 바꾼 보조 판 후보 248장, 시험 8장) · <span style="background:#1d4ed8;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:3px 6px;border-radius:3px">GPT 이미지 API</span> 표지 5장. 로컬 그림은 모두 RTX 5060 Ti 16GB·ComfyUI에서 만들었습니다.</p><details><summary>用語・略語の説明</summary><ul><li><b>ローカル</b> — インターネットのサービスではなく、自分のパソコンで直接動かすこと</li><li><b>エンジン（モデル）</b> — 絵を描くプログラムの中核ファイル。この編では2511と2.1の二種類</li><li><b>2511</b> — Qwen-Image-Edit-2511。2025年末に出た編集モデル、商用利用も可（Apache 2.0）</li><li><b>2.1</b> — Qwen-Image-2.1。生成と編集を一つのモデルで行う新しいモデル、研究・評価目的に限る</li><li><b>ComfyUI</b> — 絵のモデルを動かす無料プログラム。この編では画面ではなくコマンドプロンプトで依頼だけを送る</li><li><b>参考画像</b> — 人物の見た目を伝えるために一緒に付ける絵。設定シートは複数の向きや色見本を一枚にまとめた絵</li><li><b>シード</b> — 同じ文でどんな絵が出るかを決める番号。シードが同じなら同じ絵が再び出る</li><li><b>ステップ数</b> — 絵をぼんやりした状態からはっきりさせる回数</li><li><b>グラフィックメモリ（VRAM）</b> — グラフィックカード内の作業台。このサーバーは16GB</li><li><b>1:1比較</b> — 文・参考画像・シード・サイズを全部同じにして、エンジンだけ変えた比較</li></ul></details></div></section>
+<section id="order"><h2>読む順番と時間</h2><div class="navgrid">
+<a href="01_local.html"><b>1部 ローカルで描く</b><br>ウィンドウ二つ、ファイル三つ、メモリ16GB・15分</a>
+<a href="02_compare.html"><b>2部 2511と2.1を並べて見る</b><br>124組の1:1比較・20分</a>
+<a href="03_limits.html"><b>3部 ローカルの限界10項目</b><br>実際の絵で見る詰まる場所・25分</a>
+<a href="04_choose.html"><b>4部 ローカルかGPTか</b><br>道具を選ぶ基準・10分</a>
+<a href="practice/index.html"><b>実践練習場</b><br>自分の絵をどこへ送るか・10分</a></div></section>
+<section id="flow"><h2>全体の流れ — 1部から練習場まで続く順番</h2><div class="tblwrap"><table class="tbl"><tr><th>部</th><th>学ぶこと</th><th>ここで詰まる → 次の部</th></tr>
+<tr><td>1部</td><td>ローカルで絵ができる仕組み</td><td>動かせるけれど、新しいエンジンが本当に良いのか分からない → 2部</td></tr>
+<tr><td>2部</td><td>条件をそろえた1:1の比較</td><td>線は良くなったが、おかしな絵も多い → 3部</td></tr>
+<tr><td>3部</td><td>限界10項目と抑える方法</td><td>では、どの絵をどこへ送るか → 4部</td></tr>
+<tr><td>4部</td><td>ローカルとGPTの選び方</td><td>自分で選んでみないと慣れない → 練習場</td></tr></table></div></section>
+<section id="cast"><h2>登場人物</h2><div class="talk anim"><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（説明）"><div class="bub"><span class="nm">博士</span><span class="tx">研究室の責任者。この回は<b>機械の側</b>、実際にどう動くかを担当します。</span></div></div><div class="line pop"><img src="assets/chars/teacher_e01.webp" alt="作画先生（喜び）"><div class="bub"><span class="nm">作画先生</span><span class="tx">絵の先生。<b>絵の側</b>、できた絵のどこが良くてどこが変かを担当します。</span></div></div><div class="line pop"><img src="assets/chars/haru_e19.webp" alt="Haru (Sparkle)"><div class="bub"><span class="nm">ハル</span><span class="tx">助手。みなさんの代わりに「それってどういう意味ですか？」と尋ねます。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="アバボット（きらり）"><div class="bub"><span class="nm">アバボット</span><span class="tx">結果を急いで、よく間違えます。そろばんは得意です。</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e09.webp" alt="ショウジョウバエ（考え中）"><div class="bub"><span class="nm">ショウジョウバエ</span><span class="tx">原理から疑い、実験で確かめます。ひとことが短くて正確です。</span></div></div><div class="line pop"><img src="assets/chars/x1_e01.webp" alt="X1（普通）"><div class="bub"><span class="nm">X1</span><span class="tx">評価団（X1・X2・X3）。2部で二つのエンジンを採点します。</span></div></div></div></section>
+<section id="src"><h2>原理と出典</h2><ul>
+<li>二つのエンジン：Qwen-Image-Edit-2511（Apache 2.0）、Qwen-Image-2.1（Qwen Research License、研究・評価目的に限る）。Qwen-Image-2.0はAPIでのみ公開されているため、ローカル比較からは外しました。</li>
+<li>비교 자료: 드로잉 연구실 13편 그림 124장을 2026-12-12 2511로 만든 기록(문장·참고 그림·시드)을 그대로 2.1에 다시 넣어 2026-12-17 만들었습니다. 짝 목록은 저장소 <code>data/pairs_124.csv</code>.</li>
+<li>この回は学術的な主張をしません。「このサーバー、この条件では、こうなった」だけを伝えます。</li></ul></section><section id="kg"><h2>知識索引</h2><ul class="kg"><li><b>Concept</b>・ローカル画像生成 — インターネットサービスではなく、自分のパソコンで画像モデルを動かす</li><li><b>Method</b>・1:1比較 — エンジンを一つだけ変え、ほかの条件を固定する</li><li><b>Application</b>・道具の選び方 — 場面ごとにローカルかGPTかを選ぶ</li><li><b>OpenQuestion</b>・設定シートの模写 — 参考シートを貼ると、エンジンごとに違う仕方でなぞって描く</li></ul></section><section id="export"><h2>オントロジー・書誌パッケージ</h2><p class="lead">下のJSON-LDをコピーして、別の索引に入れることができます。</p><details><summary>パッケージを見る</summary><pre>{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "自分のパソコンでキャラクターを描く — ローカル絵編の目次",
+ "inLanguage": "ja",
+ "author": {
+  "@type": "Person",
+  "name": "Ahn Sangsun"
+ },
+ "about": [
+  {
+   "@type": "DefinedTerm",
+   "name": "ローカル画像生成",
+   "description": "インターネットサービスではなく、自分のパソコンで画像モデルを動かす",
+   "additionalType": "Concept"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "1:1比較",
+   "description": "エンジンを一つだけ変え、ほかの条件を固定する",
+   "additionalType": "Method"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "道具の選び方",
+   "description": "場面ごとにローカルかGPTかを一つ選ぶ",
+   "additionalType": "Application"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "設定シートの模写",
+   "description": "参考シートを貼ると、エンジンごとに違う仕方でなぞって描く",
+   "additionalType": "OpenQuestion"
+  }
+ ]
+}</pre></details><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "내 컴퓨터로 캐릭터 그리기 — 로컬 그림편 목차",
+ "inLanguage": "ko",
+ "author": {
+  "@type": "Person",
+  "name": "안상선"
+ },
+ "about": [
+  {
+   "@type": "DefinedTerm",
+   "name": "로컬 그림 생성",
+   "description": "인터넷 서비스 대신 내 컴퓨터에서 그림 모델을 돌림",
+   "additionalType": "Concept"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "1:1 비교",
+   "description": "엔진 하나만 바꾸고 나머지 조건을 고정",
+   "additionalType": "Method"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "도구 고르기",
+   "description": "장면마다 로컬과 GPT 중 하나를 고름",
+   "additionalType": "Application"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "설정 시트 베끼기",
+   "description": "참고 시트를 붙이면 엔진마다 다른 방식으로 따라 그림",
+   "additionalType": "OpenQuestion"
+  }
+ ]
+}</script></section></main>
+<footer><div class="wrap"><p>Written by Ahn Sangsun (M-Robo Co., Ltd. CEO) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About the author</a></p><p>出典 · Qwen-Image-Edit-2511（Apache 2.0）、Qwen-Image-2.1（Qwen Research License — 研究・評価目的）、ComfyUI。比較画像248枚（2511 124枚＋2.1 124枚）は2026-12-12・12-17に会員様のサーバー（RTX 5060 Ti 16GB）で作成した実際の結果で、画像の下の説明は実際の画像に合わせて書いています。時間はlogの記録の実測値で、メモリバーの「一度に載せる」は簡略化した計算です。練習帳の判定基準は、このサーバーで見た結果に基づく例示値です。</p></div></footer>
+<script>window.LAB={"S25": {"n": 124, "mean": 47.5, "mn": 36.2, "mx": 50.0, "total": 98, "one": 36.3, "two": 49.7, "n1": 20, "n2": 104}, "S21": {"n": 124, "mean": 45.2, "mn": 30.4, "mx": 56.5, "total": 93, "one": 33.1, "two": 47.5, "n1": 20, "n2": 104}, "CNT": {"sheet": 24, "cut_float": 9, "prop_drop": 7, "face_color": 2, "color_swatch": 2}, "GBs": {"unet": 7.26, "clip": 9.35, "vae": 0.68}, "GBsum": 17.28, "GBb": {"unet": 7256783064, "clip": 9350798360, "vae": 675509688}};</script><script src="assets/panels.js"></script><script src="assets/credits.js" defer></script></body></html>

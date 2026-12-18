@@ -1,0 +1,133 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "drawing_lab_local_qwen21_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahalliy kompyuterda belgi chizish — Mahalliy rasm qismi mundarijasi — Chizma laboratoriyasi · mahalliy rasm qismi</title><meta name="description" content="2511 va 2.1 ni bir xil shartlarda 124 juftlikda solishtirgan va mahalliy rasmning 10 ta cheklovini umumlashtirgan sharh">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="Mahalliy kompyuterda belgi chizish — Mahalliy rasm qismi mundarijasi"><meta property="og:description" content="2511 va 2.1 ni bir xil shartlarda 124 juftlikda solishtirgan va mahalliy rasmning 10 ta cheklovini umumlashtirgan sharh"><meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_local_qwen21/assets/og/cover_index.jpg">
+<link rel="stylesheet" href="assets/series.css"><link rel="stylesheet" href="assets/lab.css"><link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<div id="prog"></div><nav class="top"><div class="row"><a class="logo" href="index.html">Chizish laboratoriyasi <i>· Lokal rasm qismi</i></a><div class="links"><a href="#order">O‘qish tartibi</a><a href="#flow">Umumiy oqim</a><a href="#cast">Qahramonlar</a><a href="#src">Manba</a><a href="01_local.html">Keyingi →</a></div></div></nav><div class="cover"><div class="frame"><img class="art" src="assets/img/cover/cover_index.webp" width="1600" height="900" alt="Yorug‘ laboratoriyada doktor ikki monitorni ko‘rsatadi, Haru klaviaturada yozadi, Moa va Sia rasmlarni solishtiradi, AbaBot va Meva pashshasi kuzatib turadi, piksel rasm"></div></div><main class="wrap"><header class="hero"><span class="kicker">Mundarija</span><h1>Mahalliy kompyuterda belgi chizish — 2511 va 2.1 ni 1:1 solishtirish va mahalliy cheklovlar</h1><p class="lead">Pul to‘lamasdan, o‘z kompyuterimizda (RTX 5060 Ti 16GB) laboratoriya belgisini yaratish jarayoni shu holatda berilgan. Bir xil matn, bir xil mos rasm va bir xil seed bilan ikki dvigatelga 124 tadan so‘rov yuborilib, nima yaxshilangani va qayerda to‘xtalib qolgani yozilgan.</p><p class="byline">Muallif: Ahn Sangsun (M-Robo kompaniyasi rahbari) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Muallif haqida</a> · 2026-12-17 · v1.0</p></header>
+<section id="three"><div class="box teal"><h4>Birinchi marta kelganlar uchun — bu sahifani 3 qatorda</h4><ol><li><b>Nima</b> · Rasm modelini o‘z kompyuterida ishga tushirish tamoyili va ikki dvigatelni bir xil shartlarda solishtirish usuli</li><li><b>Nega bilish kerak</b> · Mahalliy bepul, lekin qayerda to‘xtashi aniq. To‘xtash joyini bilsangiz, mahalliy yoki GPT ni tanlay olasiz</li><li><b>Qayerda ishlatiladi</b> · Laboratoriya sharhi rasmlarini yaratishda qaysi sahnalar mahalliyga, qaysilari GPT ga yuborilishini belgilashda</li></ol>
+<p class="lead">Buyruqlar va formulalarni bilmasangiz ham oxirigacha oʻqishingiz mumkin. Buyruqlar faqat yigʻiladigan quti ichida.</p><p class="gen-key" style="font-size:13px;color:#555;margin:.4em 0 1em">이 편의 그림 꼬리표 — <span style="background:#7c3aed;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:3px 6px;border-radius:3px">LOCAL · Qwen 2511</span> Qwen-Image-Edit-2511로 만든 비교 그림 124장 · <span style="background:#0f766e;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:3px 6px;border-radius:3px">LOCAL · Qwen 2.1</span> Qwen-Image-2.1로 만든 그림(같은 조건 124장, 참고 그림을 바꾼 보조 판 후보 248장, 시험 8장) · <span style="background:#1d4ed8;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:3px 6px;border-radius:3px">GPT 이미지 API</span> 표지 5장. 로컬 그림은 모두 RTX 5060 Ti 16GB·ComfyUI에서 만들었습니다.</p><details><summary>Atamalar va qisqartmalar izohi</summary><ul><li><b>Lokal</b> — internet xizmati oʻrniga toʻgʻridan-toʻgʻri kompyuteringizda ishlatiladigan usul</li><li><b>Dvigatel (model)</b> — rasm chizadigan dasturning asosiy fayli. Bu qismda ikkita: 2511 va 2.1</li><li><b>2511</b> — Qwen-Image-Edit-2511. 2025 yil oxirida chiqqan tahrir modeli, tijorat maqsadida ham ishlatish mumkin (Apache 2.0)</li><li><b>2.1</b> — Qwen-Image-2.1. Yaratish va tahrirlashni bitta model bilan qiladigan yangi model, faqat tadqiqot va baholash uchun</li><li><b>ComfyUI</b> — rasm modellarini ishga tushiradigan bepul dastur. Bu qismda ekran oʻrniga buyruq oynasida soʻrov yuboriladi</li><li><b>Malumot rasm</b> — shaxsning qiyofasini koʻrsatish uchun birga qoʻshiladigan rasm. Sozlamalar varaqi — bir varaqda bir necha yoʻnalishdagi qiyofa va rang namunalari</li><li><b>Seed</b> — bir xil matnda qanday rasm chiqishini belgilovchi raqam. Seed bir xil boʻlsa, bir xil rasm qayta chiqadi</li><li><b>Bosqichlar soni</b> — rasmni xira holatdan aniq qilish uchun takrorlanadigan marta</li><li><b>Grafik xotira (VRAM)</b> — grafik karta ichidagi ish stoli. Bu serverda 16GB</li><li><b>1:1 taqqoslash</b> — matn, malumot rasm, seed va oʻlcham bir xil, faqat dvigatel oʻzgartirilgan taqqoslash</li></ul></details></div></section>
+<section id="order"><h2>O‘qish tartibi va vaqt</h2><div class="navgrid">
+<a href="01_local.html"><b>1-qism Mahalliy chizish</b><br>Ikki oyna, uchta fayl, 16GB xotira · 15 daqiqa</a>
+<a href="02_compare.html"><b>2-qism 2511 va 2.1 yonma-yon</b><br>124 juftlik 1:1 solishtirish · 20 daqiqa</a>
+<a href="03_limits.html"><b>3-qism Mahalliy cheklovlar 10 ta</b><br>Haqiqiy rasmlarda to‘xtash joylari · 25 daqiqa</a>
+<a href="04_choose.html"><b>4-qism Qachon mahalliy, qachon GPT</b><br>Vositani tanlash mezonlari · 10 daqiqa</a>
+<a href="practice/index.html"><b>Amaliy mashq maydoni</b><br>Mening rasmim qayerga yuboriladi · 10 daqiqa</a></div></section>
+<section id="flow"><h2>Umumiy oqim — 1-qismdan mashq maydoniga qadar ketma-ketlik</h2><div class="tblwrap"><table class="tbl"><tr><th>Qism</th><th>Nimani o‘rganamiz</th><th>Bu yerda to‘xtaladi → keyingi qism</th></tr>
+<tr><td>1-qism</td><td>Mahalliyda rasm qanday chiqishi</td><td>Ishga tushirish mumkin, lekin yangi dvigatel haqiqatan yaxshiroqmi, noma’lum → 2-qism</td></tr>
+<tr><td>2-qism</td><td>Shartlarni tenglashtirilgan 1:1 solishtirish</td><td>Chiziqlar yaxshilandi, lekin g‘alati rasmlar ham ko‘p → 3-qism</td></tr>
+<tr><td>3-qism</td><td>10 ta cheklov va ularni kamaytirish usuli</td><td>Qaysi rasmni qayerga yuborish kerak → 4-qism</td></tr>
+<tr><td>4-qism</td><td>Mahalliy va GPT ni tanlash</td><td>Qo‘l bilan tanlab ko‘rish orqali o‘rganiladi → mashq maydoni</td></tr></table></div></section>
+<section id="cast"><h2>Qahramonlar</h2><div class="talk anim"><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="Doktor (tushuntiradi)"><div class="bub"><span class="nm">Doktor</span><span class="tx">Laboratoriya mas’uli. Bu qismda <b>texnik tomon</b>ni, ya’ni amalda qanday ishlashini yoritadi.</span></div></div><div class="line pop"><img src="assets/chars/teacher_e01.webp" alt="Rassom oʻqituvchi (xursand)"><div class="bub"><span class="nm">Rassom ustoz</span><span class="tx">Rassom o‘qituvchi. <b>Rasm tomoni</b>ni, ya’ni natijadagi rasmda nima yaxshi va nima g‘alati ekanini yoritadi.</span></div></div><div class="line pop"><img src="assets/chars/haru_e19.webp" alt="Haru (porloq)"><div class="bub"><span class="nm">Haru</span><span class="tx">Yordamchi. Sizning o‘rningizga “bu nima degani?” deb so‘raydi.</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="AbaBot (sevinch)"><div class="bub"><span class="nm">AbaBot</span><span class="tx">Natijaga shoshilib, ko‘p xato qiladi. Hisob-kitobda birinchi.</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e09.webp" alt="Meva pashshasi (oʻylaydi)"><div class="bub"><span class="nm">Meva pashshasi</span><span class="tx">Avval tamoyilga shubha qiladi va tajribada tekshiradi. Gaplari qisqa va aniq.</span></div></div><div class="line pop"><img src="assets/chars/x1_e01.webp" alt="X1 (oddiy)"><div class="bub"><span class="nm">X1</span><span class="tx">Baholash guruhi (X1·X2·X3). 2-qismda ikki dvigatelni baholaydi.</span></div></div></div></section>
+<section id="src"><h2>Tamoyil va manbalar</h2><ul>
+<li>Ikki dvigatel: Qwen-Image-Edit-2511 (Apache 2.0), Qwen-Image-2.1 (Qwen Research License, faqat tadqiqot va baholash maqsadi uchun). Qwen-Image-2.0 faqat API orqali ochiq, shu sababli mahalliy solishtirishdan chiqarilgan.</li>
+<li>비교 자료: 드로잉 연구실 13편 그림 124장을 2026-12-12 2511로 만든 기록(문장·참고 그림·시드)을 그대로 2.1에 다시 넣어 2026-12-17 만들었습니다. 짝 목록은 저장소 <code>data/pairs_124.csv</code>.</li>
+<li>Bu qism ilmiy da’vo qilmaydi. Faqat “shu server, shu shartlarda bunday chiqdi” deb yetkazadi.</li></ul></section><section id="kg"><h2>Bilimlar indeksi</h2><ul class="kg"><li><b>Concept</b> · Mahalliy rasm yaratish — internet xizmati o‘rniga rasm modelini o‘z kompyuterimizda ishga tushirish</li><li><b>Method</b> · 1:1 solishtirish — faqat dvigatelni almashtirib, qolgan shartlarni o‘zgarmas qoldirish</li><li><b>Application</b> · Vositani tanlash — har bir sahnada mahalliy yoki GPT dan birini tanlash</li><li><b>OpenQuestion</b> · Sozlama varag‘ini nusxalash — mos varaq qo‘shilganda dvigatellar turlicha nusxa ko‘chiradi</li></ul></section><section id="export"><h2>Ontologiya va bibliografiya toʻplami</h2><p class="lead">Quyidagi JSON-LD ni nusxalab boshqa indeksga qoʻyish mumkin.</p><details><summary>Toʻplamni koʻrish</summary><pre>{
+ &quot;@context&quot;: &quot;https://schema.org&quot;,
+ &quot;@type&quot;: &quot;LearningResource&quot;,
+ &quot;name&quot;: &quot;Mahalliy kompyuterda belgi chizish — Mahalliy rasm qismi mundarijasi&quot;,
+ &quot;inLanguage&quot;: &quot;uz&quot;,
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;Ahn Sangsun&quot;
+ },
+ &quot;about&quot;: [
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;Mahalliy rasm yaratish&quot;,
+   &quot;description&quot;: &quot;Internet xizmati o‘rniga rasm modelini o‘z kompyuterida ishga tushirish&quot;,
+   &quot;additionalType&quot;: &quot;Concept&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;1:1 solishtirish&quot;,
+   &quot;description&quot;: &quot;Faqat dvigatelni almashtirib, qolgan shartlarni o‘zgarmas qoldirish&quot;,
+   &quot;additionalType&quot;: &quot;Method&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;Vositani tanlash&quot;,
+   &quot;description&quot;: &quot;Har bir sahnada mahalliy yoki GPT dan birini tanlash&quot;,
+   &quot;additionalType&quot;: &quot;Application&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;Sozlama varag‘ini nusxalash&quot;,
+   &quot;description&quot;: &quot;Mos varaq qo‘shilganda dvigatellar turlicha nusxa ko‘chiradi&quot;,
+   &quot;additionalType&quot;: &quot;OpenQuestion&quot;
+  }
+ ]
+}</pre></details><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "내 컴퓨터로 캐릭터 그리기 — 로컬 그림편 목차",
+ "inLanguage": "ko",
+ "author": {
+  "@type": "Person",
+  "name": "안상선"
+ },
+ "about": [
+  {
+   "@type": "DefinedTerm",
+   "name": "로컬 그림 생성",
+   "description": "인터넷 서비스 대신 내 컴퓨터에서 그림 모델을 돌림",
+   "additionalType": "Concept"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "1:1 비교",
+   "description": "엔진 하나만 바꾸고 나머지 조건을 고정",
+   "additionalType": "Method"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "도구 고르기",
+   "description": "장면마다 로컬과 GPT 중 하나를 고름",
+   "additionalType": "Application"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "설정 시트 베끼기",
+   "description": "참고 시트를 붙이면 엔진마다 다른 방식으로 따라 그림",
+   "additionalType": "OpenQuestion"
+  }
+ ]
+}</script></section></main>
+<footer><div class="wrap"><p>Muallif · Ahn Sangsun (M-Robo kompaniyasi rahbari) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Muallif haqida</a></p><p>출처 · Qwen-Image-Edit-2511(Apache 2.0), Qwen-Image-2.1(Qwen Research License — 연구·평가 목적), ComfyUI. 비교 그림 248장(2511 124장 + 2.1 124장)은 2026-12-12·12-17 회원님 서버(RTX 5060 Ti 16GB)에서 만든 실제 결과이며, 그림 아래 설명은 실제 그림에 맞춰 적었습니다. 시간은 log 기록의 실측값이고, 메모리 막대의 “한꺼번에 올린다”는 단순화한 계산입니다. 연습장의 판정 기준은 이 서버에서 본 결과를 바탕으로 한 예시값입니다.</p></div></footer>
+<script>window.LAB={"S25": {"n": 124, "mean": 47.5, "mn": 36.2, "mx": 50.0, "total": 98, "one": 36.3, "two": 49.7, "n1": 20, "n2": 104}, "S21": {"n": 124, "mean": 45.2, "mn": 30.4, "mx": 56.5, "total": 93, "one": 33.1, "two": 47.5, "n1": 20, "n2": 104}, "CNT": {"sheet": 24, "cut_float": 9, "prop_drop": 7, "face_color": 2, "color_swatch": 2}, "GBs": {"unet": 7.26, "clip": 9.35, "vae": 0.68}, "GBsum": 17.28, "GBb": {"unet": 7256783064, "clip": 9350798360, "vae": 675509688}};</script><script src="assets/panels.js"></script><script src="assets/credits.js" defer></script></body></html>

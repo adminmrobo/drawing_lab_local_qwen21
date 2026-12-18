@@ -1,0 +1,237 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "01_local.html", "en": "01_local.en.html", "zh": "01_local.zh.html", "ja": "01_local.ja.html", "uz": "01_local.uz.html", "ru": "01_local.ru.html", "vi": "01_local.vi.html"}, "cur": "zh", "auto": true, "key": "drawing_lab_local_qwen21_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第1部分 · 本地绘图 — 绘图实验室 · 本地绘图篇</title><meta name="description" content="以动画讲解使用 Qwen 的三种方式（网页、API、本地）以及在本地生成一张图的六个步骤">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="第1部分 · 本地绘图"><meta property="og:description" content="以动画讲解使用 Qwen 的三种方式（网页、API、本地）以及在本地生成一张图的六个步骤"><meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_local_qwen21/assets/og/cover_01.jpg">
+<link rel="stylesheet" href="assets/series.css"><link rel="stylesheet" href="assets/lab.css"><link rel="alternate" hreflang="ko" href="01_local.html"><link rel="alternate" hreflang="en" href="01_local.en.html"><link rel="alternate" hreflang="zh-CN" href="01_local.zh.html"><link rel="alternate" hreflang="ja" href="01_local.ja.html"><link rel="alternate" hreflang="uz" href="01_local.uz.html"><link rel="alternate" hreflang="ru" href="01_local.ru.html"><link rel="alternate" hreflang="vi" href="01_local.vi.html"><link rel="alternate" hreflang="x-default" href="01_local.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<div id="prog"></div><nav class="top"><div class="row"><a class="logo" href="index.html">绘图实验室 <i>· 本地绘图篇</i></a><div class="links"><a href="#ways">三种方式</a><a href="#s1">第1步</a><a href="#s2">第2步</a><a href="#s3">第3步</a><a href="#s4">第4步</a><a href="#sum">总结</a><a href="index.html">目录</a><a href="02_compare.html">下一篇 →</a></div></div></nav><div class="cover"><div class="frame"><img class="art" src="assets/img/cover/cover_01.webp" width="1600" height="900" alt="博士打开服务器机架，指着显卡，上方悬浮着三色方块，助手拿着空白剪贴板看着一张像素画"></div></div><main class="wrap"><header class="hero"><span class="kicker">第1部分 · 作画老师 + 博士</span><h1>第1部分 · 本地绘图</h1><p class="lead">作画老师负责画面，博士负责机器，一起跟着一张图诞生的路径走。</p><p class="byline">撰文 · 安相善（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a> · 2026-12-17 · v1.0</p></header>
+<section id="three"><div class="box teal"><h4>初次来访者 — 三句话看懂本页</h4><ol><li><b>内容</b> · 使用 Qwen 的三种方式，以及在我的电脑上生成一张图的六个步骤</li><li><b>为什么要了解</b> · 知道结构，遇到变慢或卡住时才知道去哪里看，也才能选对路线</li><li><b>用在哪里</b> · 安装、运行、故障处理，以及在网页、API、本地之间做选择</li></ol>
+<p class="lead">不懂命令和公式也能读完。命令只放在折叠框里。</p><details><summary>术语与缩写</summary><ul><li><b>本地</b> — 不用网络服务，直接在我自己的电脑上运行</li><li><b>引擎（模型）</b> — 负责画图的核心文件。本篇涉及 2511 和 2.1 两种</li><li><b>2511</b> — Qwen-Image-Edit-2511。2025 年末发布的编辑模型，可用于商业（Apache 2.0）</li><li><b>2.1</b> — Qwen-Image-2.1。生成与编辑合一的新模型，仅限研究·评估用途</li><li><b>ComfyUI</b> — 运行图像模型的免费程序。本篇中不用界面，只在命令窗口发送请求</li><li><b>参考图</b> — 为了告诉模型人物长相而一起附上的图片。设定表是把多个方向的样子与色板集中在一张图里</li><li><b>种子（seed）</b> — 决定同一句话会生成什么图的编号。种子相同，就会生成相同的图</li><li><b>步数</b> — 把图从模糊逐步细化的次数</li><li><b>显存（VRAM）</b> — 显卡内的工作台。本服务器为 16GB</li><li><b>1:1 对比</b> — 文字、参考图、种子、尺寸全部相同，只换一个引擎进行的对比</li><li><b>API</b> — 程序之间收发请求的窗口。通过密钥（密码）确认身份</li><li><b>VAE</b> — 把压缩后的图展开成人眼可见颜色的部件。本篇称为“颜色还原”</li><li><b>作画老师</b> — 教授绘画方法的老师。本部分负责讲解画面</li></ul></details></div></section>
+<section id="task"><h2>本次作业</h2><div class="talk anim"><div class="line pop"><img src="assets/chars/doctor_e01.webp" alt="博士（开心）"><div class="bub"><span class="nm">博士</span><span class="tx">今天不花钱，用这台服务器把小夏画出来。</span></div></div><div class="line pop"><img src="assets/chars/teacher_e07.webp" alt="作画老师（讲解）"><div class="bub"><span class="nm">作画老师</span><span class="tx">等一下，博士。在那之前，先看看使用 Qwen 的方式有三种。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="算盘宝（闪亮）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">三种都试试吧！我速度快三倍。</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e23.webp" alt="果蝇（发愣）"><div class="bub"><span class="nm">果蝇</span><span class="tx">快三倍，也会错三倍吧……</span></div></div><div class="line pop"><img src="assets/chars/haru_e01.webp" alt="Haru（开心）"><div class="bub"><span class="nm">Haru</span><span class="tx">顺序是三种方式 → 六个步骤 → 25 次修改 → 工作台 → 新房间！</span></div></div></div></section>
+<section id="ways"><h2>使用 Qwen 的三种方式——网页、API、本地</h2>
+<div class="box teal"><h4>为什么是三条路</h4><p>即使是同一个 Qwen 图像模型，<b>图是谁画的</b>（Qwen 的服务器，还是我的显卡）决定了所需的准备、成本和自由度。本篇讲的是第三种：本地。</p></div>
+<div class="talk anim"><div class="line pop"><img src="assets/chars/teacher_e07.webp" alt="作画老师（讲解）"><div class="bub"><span class="nm">作画老师</span><span class="tx">从画的角度看，区别只有一个：<b>笔由谁握着</b>。网页和 API 是别人的画室，本地是我自己的画室。</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（讲解）"><div class="bub"><span class="nm">博士</span><span class="tx">从机器的角度看，网页是通过画面、API 是通过程序，向同一个云服务器下单。只有本地是我的显卡直接动笔。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="算盘宝（闪亮）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">别人的画室多舒服啊，也不用打扫！</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇（思考）"><div class="bub"><span class="nm">果蝇</span><span class="tx">代价是参考图得跑到别人的画室去。而且每次下单可能都要花钱。</span></div></div></div>
+<div class="panel" id="p-ways"><div class="ttl">动画 · 使用 Qwen 的三种方式</div>
+<svg viewBox="0 0 960 260" class="waysvg" role="img" aria-label="网页、API、本地三种使用方式的数据流">
+<g class="wl"><text x="20" y="30" class="wt">① 网页</text><rect x="20" y="42" width="130" height="44" rx="10" class="wb"/><text x="85" y="69" text-anchor="middle" class="ws">我的浏览器</text>
+<path id="w1" d="M150 64 L520 64" class="wp"/><rect x="520" y="42" width="190" height="44" rx="10" class="wc"/><text x="615" y="69" text-anchor="middle" class="ws">qwen.ai（云端）</text><text x="330" y="56" text-anchor="middle" class="wn">互联网</text></g>
+<g class="wl"><text x="20" y="116" class="wt">② API</text><rect x="20" y="128" width="130" height="44" rx="10" class="wb"/><text x="85" y="155" text-anchor="middle" class="ws">我的程序</text>
+<path id="w2" d="M150 150 L520 150" class="wp"/><rect x="520" y="128" width="190" height="44" rx="10" class="wc"/><text x="615" y="155" text-anchor="middle" class="ws">Model Studio（云端）</text><text x="330" y="142" text-anchor="middle" class="wn">互联网 + API 密钥</text></g>
+<g class="wl"><text x="20" y="202" class="wt">③ 本地（本篇）</text><rect x="20" y="214" width="130" height="44" rx="10" class="wb"/><text x="85" y="241" text-anchor="middle" class="ws">请求窗口</text>
+<path id="w3" d="M150 236 L300 236" class="wp loc"/><rect x="300" y="214" width="190" height="44" rx="10" class="wg"/><text x="395" y="241" text-anchor="middle" class="ws">我的显卡</text><text x="225" y="228" text-anchor="middle" class="wn">不会外传</text></g>
+<circle r="7" class="wdot" id="wd1"/><circle r="7" class="wdot" id="wd2"/><circle r="7" class="wdot g" id="wd3"/></svg>
+<div class="ctrl me"><label>比较项 <select name="k"><option value="0">是否容易开始</option><option value="1">费用</option><option value="2">我的图去哪里</option><option value="3">能修改的范围</option><option value="4">可用的模型</option></select></label></div>
+<div class="readout" id="ways-out"></div></div><div class="tblwrap"><table class="tbl"><tr><th></th><th>① 网页</th><th>② API</th><th>③ 本地（本篇）</th></tr>
+<tr><td>做法</td><td>访问 Qwen 官网（<a href="https://qwen.ai">qwen.ai</a>），在对话框中输入文字</td><td>注册 Alibaba Cloud Model Studio 获取 API 密钥，我的程序按地址发送请求</td><td>下载模型文件，在我的电脑上的 ComfyUI 中运行</td></tr>
+<tr><td>准备</td><td>只需账号</td><td>账号 + API 密钥 + 简短代码</td><td>显卡（本服务器为 16GB） + 安装 + 约 17GB 模型文件</td></tr>
+<tr><td>费用</td><td>按服务政策</td><td>按张数收费</td><td>除电费外无其他费用</td></tr>
+<tr><td>我的图·参考图</td><td>上传到服务器</td><td>上传到服务器</td><td>不会离开我的电脑</td></tr>
+<tr><td>能修改的范围</td><td>只有文字</td><td>文字 + 固定设定值</td><td>步数·种子·尺寸·节点全部</td></tr>
+<tr><td>模型</td><td>服务选定的最新模型</td><td>按文档中写的名称选择（例：qwen-image-2.0-pro、qwen-image-3.0-pro）</td><td>只有公开的模型文件（2.1、2511 等）</td></tr></table></div>
+<div class="box orange"><h4>AI 的结果，直接相信可以吗？</h4><p>AI 说“通过 API 调用会得到 Qwen-Image-2.1”。可以直接相信吗？</p><details><summary>查看答案</summary><p>需要确认。API 只能用 API 文档中写的模型名称（例：qwen-image-2.0-pro、qwen-image-3.0-pro）调用，2.1 是作为公开模型文件在本地运行的。具体调用的是哪个模型，请在每次使用时到官方文档的模型列表中确认（以 2026-12 查到的内容为准）。</p></details></div>
+<div class="box"><h4>官方出处 — Qwen 与 ComfyUI 直接发布的文档</h4><ul><li><a href="https://qwen.ai">Qwen 官网</a> — 网页使用方式的入口</li><li><a href="https://github.com/QwenLM/Qwen-Image-2.1">Qwen-Image-2.1 官方仓库（GitHub, QwenLM）</a> — 模型介绍、支持尺寸、发布日期（2026-09-20）、许可证</li><li><a href="https://huggingface.co/Qwen/Qwen-Image-2.1">Qwen-Image-2.1 模型文件（Hugging Face, Qwen）</a> — 原始权重（图像模型文件）</li><li><a href="https://qwen.ai/blog?id=qwen-image-2.1">Qwen 官方博客 — Qwen-Image-2.1</a> — 发布文章</li><li><a href="https://docs.comfy.org/tutorials/image/qwen/qwen-image-2-1">ComfyUI 官方文档 — Qwen-Image-2.1 基础工作流</a> — 本服务器所用节点结构与默认 25 步的出处</li><li><a href="https://huggingface.co/Comfy-Org/Qwen-Image-2.1">ComfyUI 用模型文件（Hugging Face, Comfy-Org）</a> — ComfyUI 可直接读取的一组文件</li><li><a href="https://www.alibabacloud.com/help/en/model-studio/qwen-image-api">Alibaba Cloud Model Studio — Qwen-Image API 文档</a> — 通过 API 调用时的地址、认证与模型名称</li></ul><p class="lead">许可：Qwen-Image-2.1 为 Qwen Research License（仅限研究·评估用途），Qwen-Image-Edit-2511 为 Apache 2.0。网页与 API 按各服务的使用条款执行。</p></div></section>
+
+<section id="s1"><h2>第1步 · 一张图要经过六个步骤</h2><div class="tags"><span class="tag">方法：服务器窗口 + 请求窗口</span><span class="tag">日常：餐厅厨房</span></div>
+<div class="box teal"><h4>为什么要这样分工</h4><p>图像模型每次加载要 1~2 分钟。每画一张都重新加载的话，124 张就要多花几个小时。</p><p>所以把保持模型开着的 <b>服务器</b>（ComfyUI）与只负责发送请求的 <b>请求窗口</b>（qwen_local.py）分开。<b>简单说</b>，厨房一直开着火，只管不停地送订单，就是这个餐厅。</p></div>
+<div class="talk anim"><div class="line pop"><img src="assets/chars/haru_e01.webp" alt="Haru（开心）"><div class="bub"><span class="nm">Haru</span><span class="tx">三种方式里我们用的是③本地。那在我的电脑里，到底发生了什么？</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（讲解）"><div class="bub"><span class="nm">博士</span><span class="tx">好问题。今天我们跟着一张图的路径走一遍。机器部分由我来讲。</span></div></div><div class="line pop"><img src="assets/chars/teacher_e01.webp" alt="作画老师（开心）"><div class="bub"><span class="nm">作画老师</span><span class="tx">画面部分交给我！每一步我都会讲“这一步画面上发生了什么”。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="算盘宝（闪亮）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">图不是按个按钮就出来的吗？看到这里就结束了！</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e23.webp" alt="果蝇（发愣）"><div class="bub"><span class="nm">果蝇</span><span class="tx">按钮后面有六个步骤。先按下面的播放按钮。</span></div></div></div>
+<div class="panel" id="p-flow"><div class="ttl">动画 · 生成一张图的六个步骤</div>
+<div class="tblwrap"><svg viewBox="0 0 960 200" class="flowsvg" role="img" aria-label="从请求窗口到保存，六步流程图">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f8f84"/></marker></defs>
+<text x="12" y="40" class="fnz">我的电脑内（不会连接互联网）</text><rect x="4" y="52" width="952" height="110" rx="18" class="zone"/>
+<path d="M152 107 L170 107" class="fa" marker-end="url(#ah)"/><path d="M310 107 L328 107" class="fa" marker-end="url(#ah)"/><path d="M468 107 L486 107" class="fa" marker-end="url(#ah)"/><path d="M626 107 L644 107" class="fa" marker-end="url(#ah)"/><path d="M784 107 L802 107" class="fa" marker-end="url(#ah)"/><g class="fn" data-i="0"><rect x="12" y="70" width="140" height="74" rx="14"/><text x="82" y="104" text-anchor="middle" class="fnt">① 请求窗口</text><text x="82" y="126" text-anchor="middle" class="fns">订单</text></g><g class="fn" data-i="1"><rect x="170" y="70" width="140" height="74" rx="14"/><text x="240" y="104" text-anchor="middle" class="fnt">② ComfyUI 服务器</text><text x="240" y="126" text-anchor="middle" class="fns">厨师长</text></g><g class="fn" data-i="2"><rect x="328" y="70" width="140" height="74" rx="14"/><text x="398" y="104" text-anchor="middle" class="fnt">③ 文字理解模型</text><text x="398" y="126" text-anchor="middle" class="fns">翻译</text></g><g class="fn" data-i="3"><rect x="486" y="70" width="140" height="74" rx="14"/><text x="556" y="104" text-anchor="middle" class="fnt">④ 绘图模型 25 步</text><text x="556" y="126" text-anchor="middle" class="fns">画师</text></g><g class="fn" data-i="4"><rect x="644" y="70" width="140" height="74" rx="14"/><text x="714" y="104" text-anchor="middle" class="fnt">⑤ 还原颜色</text><text x="714" y="126" text-anchor="middle" class="fns">冲印</text></g><g class="fn" data-i="5"><rect x="802" y="70" width="140" height="74" rx="14"/><text x="872" y="104" text-anchor="middle" class="fnt">⑥ 保存</text><text x="872" y="126" text-anchor="middle" class="fns">保管</text></g><circle r="9" class="pk" cx="82" cy="170"/></svg></div>
+<div class="ctrl me"><button class="btn" id="fl-prev">◀ 上一步</button><button class="btn on" id="fl-play">▶ 自动播放</button><button class="btn" id="fl-next">下一步 ▶</button><span id="fl-no"></span></div>
+<div class="readout"><b id="fl-t"></b> — <span id="fl-d"></span></div><div class="talk" id="fl-talk"></div></div>
+<script>window.FLOW=[{"t": "① 请求窗口", "d": "qwen_local.py 整理文字、参考图和种子后发送到服务器。", "who": [{"n": "博士", "f": "assets/chars/doctor_e07.webp", "e": "讲解", "t": "请求窗口只写订单。比如“小春，微笑，种子 1234”这样。"}, {"n": "作画老师", "f": "assets/chars/teacher_e07.webp", "e": "讲解", "t": "从画图的角度看，这就是<b>分镜</b>。连一根线都还没画。"}, {"n": "算盘宝", "f": "assets/chars/jupanbot_e19.webp", "e": "闪亮", "t": "写订单我有信心。用我的算盘一秒钟就帮你写好！"}, {"n": "果蝇", "f": "assets/chars/fruitfly_e09.webp", "e": "思考", "t": "写得快是快，但种子漏掉了就没法重新生成。"}]}, {"t": "② ComfyUI 服务器", "d": "接收订单，按节点顺序分配工作。模型已经加载好了。", "who": [{"n": "博士", "f": "assets/chars/doctor_e07.webp", "e": "讲解", "t": "服务器就是厨师长。看了订单，决定让谁做什么。"}, {"n": "作画老师", "f": "assets/chars/teacher_e01.webp", "e": "开心", "t": "要说画室里的话，就是班长。画笔不拿，只下指令！"}, {"n": "算盘宝", "f": "assets/chars/jupanbot_e16.webp", "e": "得意", "t": "我也能当班长。只要下指令就行。"}, {"n": "果蝇", "f": "assets/chars/fruitfly_e23.webp", "e": "发呆", "t": "……上次把订单倒着贴的是谁来着。"}]}, {"t": "③ 文字理解模型", "d": "读取文字和参考图，转成绘图模型能理解的数字组。", "who": [{"n": "博士", "f": "assets/chars/doctor_e07.webp", "e": "讲解", "t": "名为 Qwen3-VL 的模型一起读取文字和参考图，并转换为数字。"}, {"n": "作画老师", "f": "assets/chars/teacher_e07.webp", "e": "讲解", "t": "这里确定<b>发色·眼镜·衣服</b>等设定。这就是为什么要附上参考图。"}, {"n": "果蝇", "f": "assets/chars/fruitfly_e09.webp", "e": "思考", "t": "所以参考图每多一张，每张就多花13~14秒。因为要读的东西变多了。"}, {"n": "算盘宝", "f": "assets/chars/jupanbot_e20.webp", "e": "汗", "t": "读取也要花时间啊。我直接画，不读……"}]}, {"t": "④ 绘图模型 25 步", "d": "从噪声开始，改 25 次，逐渐变得清晰。", "who": [{"n": "博士", "f": "assets/chars/doctor_e07.webp", "e": "讲解", "t": "绘图模型一开始铺上像沙粒一样的噪声，然后分 25 次慢慢修改。"}, {"n": "作画老师", "f": "assets/chars/teacher_e19.webp", "e": "闪亮", "t": "用画画来比喻就是把<b>草稿 → 底稿 → 墨线 → 上色</b>分成 25 次来做。前面几步就决定了构图。"}, {"n": "算盘宝", "f": "assets/chars/jupanbot_e19.webp", "e": "闪亮", "t": "那一次性完成不就快 25 倍了吗！"}, {"n": "果蝇", "f": "assets/chars/fruitfly_e13.webp", "e": "一般", "t": "一次完成只会出来一团。往下看步骤 2 的实验页就知道了。"}]}, {"t": "⑤ 还原颜色", "d": "把压缩后的结果展开成人眼能看到的颜色和尺寸。", "who": [{"n": "博士", "f": "assets/chars/doctor_e07.webp", "e": "讲解", "t": "绘图模型是以压缩的状态绘制的。VAE 把它展开，变成真正的颜色。"}, {"n": "作画老师", "f": "assets/chars/teacher_e07.webp", "e": "讲解", "t": "这就像冲洗胶片照片。这一步出错的话，颜色会变浑浊。"}, {"n": "果蝇", "f": "assets/chars/fruitfly_e09.webp", "e": "思考", "t": "缺了这个文件，服务器连启动都启动不了。"}]}, {"t": "⑥ 保存", "d": "保存 PNG 文件和一行 log（时间·种子·参考图）。", "who": [{"n": "博士", "f": "assets/chars/doctor_e16.webp", "e": "得意", "t": "最后保存图片文件和一行记录。多亏这些记录，第二部分的时间对比才能进行。"}, {"n": "作画老师", "f": "assets/chars/teacher_e01.webp", "e": "开心", "t": "完成！但是不能只看图就结束。先数一数手指吧。"}, {"n": "算盘宝", "f": "assets/chars/jupanbot_e19.webp", "e": "闪亮", "t": "手指的话交给我的算盘……"}, {"n": "果蝇", "f": "assets/chars/fruitfly_e23.webp", "e": "发呆", "t": "那个我也能数。"}]}];</script>
+<div class="box blue"><h4>解读</h4><p>① 请求窗口只写订单。② 服务器按文字理解 → 绘图 → 颜色还原的顺序安排工作。③ 所有步骤都在我的电脑内进行，因此图和参考图不会外传。操作要点：不要关闭服务器窗口，只多次使用请求窗口。在 124 张的记录中，每张平均耗时 45.2 秒。</p></div>
+<div class="box orange"><h4>AI 的结果，直接相信可以吗？</h4><p>“保持服务器开着，图就会更好”——如果 AI 这样解释，对吗？</p><details><summary>查看答案</summary><p>不对。开着只会减少<b>等待时间</b>。图的质量取决于引擎、文字、参考图和步数。</p></details></div>
+<div class="box"><h4>注意事项</h4><p>六个步骤是为了方便理解而简化的划分。ComfyUI 内部的节点会分得更细（参见官方文档的工作流）。</p></div>
+<div class="quiz" data-exp="글 이해 모델이 문장과 참고 그림을 읽어 설정을 숫자로 바꿉니다."><b>确认小测验</b><p>图中的发色、眼镜之类的设定，主要是在哪一步决定的？</p><button type="button" data-ok="0">① 请求窗口</button><button type="button" data-ok="1">③ 文字理解模型</button><button type="button" data-ok="0">⑥ 保存</button><details><summary>提示</summary>找一找读取参考图的那一步。</details><div class="fb"></div></div></section>
+
+<section id="s2"><h2>第2步 · 把噪点修改 25 次，画出图</h2><div class="tags"><span class="tag">设定：步数 25 · 种子</span><span class="tag">日常：从草稿到完成</span></div>
+<div class="pair2"><div class="box teal"><h4>为什么不一次画完</h4><p>模型不是从空白画布开始，而是从<b>噪点</b>（像沙粒一样的花纹）开始。如果想一次完成，只会得到一团色块。</p><p>所以要一点点修改 25 次。前面决定构图，中间勾出轮廓，后面细化细节。<b>简单说</b>，就是把草稿描了 25 遍。</p></div>
+<div class="box"><h4>种子是什么</h4><p>种子是决定最初铺的噪点形状的编号。种子相同，就从相同的噪点开始，因此会得到相同的图。第2部分的 1:1 对比就利用了这一性质。</p><p class="lead">实验版中的完成图，是第2部分 1:1 对比中 2.1 实际画出的 Haru（m1_3a）。噪点逐渐消失的过程是为了说明原理而做的模拟。</p><p class="lead">ComfyUI 官方文档把 2.1 基础工作流设为 25 步，并写明原本公开的设定为 40~50 步。本实验室的高画质设定（max）为 40 步。</p></div></div>
+<div class="talk anim"><div class="line pop"><img src="assets/chars/haru_e04.webp" alt="Haru（惊讶）"><div class="bub"><span class="nm">Haru</span><span class="tx">刚才第④步果蝇说“你自己看”，对吧？我想知道修改 25 次到底是什么样的。</span></div></div><div class="line pop"><img src="assets/chars/teacher_e07.webp" alt="作画老师（讲解）"><div class="bub"><span class="nm">作画老师</span><span class="tx">从画家的眼光看，这是很熟悉的顺序。先大块，细节最后再画。</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（讲解）"><div class="bub"><span class="nm">博士</span><span class="tx">模型也一样。每一步都预先定好了“要去掉多少噪点”。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="算盘宝（闪亮）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">25 次很花时间，只做 1 次就行了吧。效率最高！</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇（思考）"><div class="bub"><span class="nm">果蝇</span><span class="tx">把实验版的步数设为 1 再看看。看看是不是你想要的图。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e21.webp" alt="算盘宝（流泪）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">……我分不清这是土豆还是 Haru。</span></div></div></div>
+<div class="panel" id="p-noise"><div class="ttl">实验 · 从噪点到图像（25 步）</div>
+<div class="pair2"><div><canvas id="nz" width="240" height="351" style="width:100%;max-width:300px;border-radius:12px;border:1px solid #d5dbe2;background:#fff"></canvas></div>
+<div><div class="ctrl env"><label>种子 <input type="number" name="seed" value="1234" min="0" max="99999" style="width:90px"></label></div>
+<div class="ctrl me"><label>步数 <input type="range" name="st" min="0" max="25" value="0"></label><button class="btn" id="nz-play">▶ 播放 25 步</button></div>
+<div class="readout" id="nz-out"></div></div></div></div>
+<div class="box blue"><h4>解读</h4><p>① 前几步决定构图（头和身体的位置）。② 中间出现轮廓，最后出现眼睛、嘴巴等细节。③ 操作要点：如果构图不满意，比起增加步数，不如更换种子。因为构图在前面就已经定下来了。</p></div>
+<div class="box orange"><h4>AI 的结果，直接相信可以吗？</h4><p>“把步数提到 100 就一定更好”——如果 AI 这样回答呢？</p><details><summary>查看答案</summary><p>并非如此。超过一定程度后，只是时间增加，图几乎没有变化。这就是官方文档要分别列出不同步数和设定值对比表的原因。</p></details></div>
+<div class="box"><h4>注意事项</h4><p>实验版的图是为说明原理而做的模拟。实际模型是在压缩后的空间里修改，因此样子不同。</p></div>
+<div class="quiz" data-exp="구도는 앞쪽 단계에서 정해지고, 그 출발점은 시드가 정합니다."><b>确认小测验</b><p>如果构图不满意，应该先做什么？</p><button type="button" data-ok="0">大幅增加步数</button><button type="button" data-ok="1">更换种子</button><button type="button" data-ok="0">更换颜色还原文件</button><div class="fb"></div></div></section>
+
+<section id="s3"><h2>第3步 · 16GB 工作台上轮流放入</h2><div class="tags"><span class="tag">设定：显存 16GB</span><span class="tag">日常：小桌子</span></div>
+<div class="pair2"><div class="box teal"><h4>为什么要轮流放</h4><p>显存是绘画用的工作台。2.1 的三个文件加起来是 17.28GB，超过了 16GB 的工作台。</p><p>因此先用文字理解模型，用完后收起，再放上绘图模型。<b>简单说</b>，就像在小桌子上先查完字典、合上，再铺开画纸。</p></div>
+<div class="box"><h4>让不擅长算式的助手来问</h4><div class="talk anim"><div class="line pop"><img src="assets/chars/haru_e04.webp" alt="Haru（惊讶）"><div class="bub"><span class="nm">Haru</span><span class="tx">加起来超过 16GB，怎么还能运行呢？</span></div></div></div>
+<p><b>用数字算一下</b><br>① 7.26 + 9.35 + 0.68 = 17.28GB<br>② 17.28 − 16 = 超出 1.28GB<br>③ 收起文字理解模型后为 7.94GB → 在 16GB 之内</p>
+<p><b>用初中数学看</b>：同时放入的文件总和 ≤ 16</p><div class="talk anim"><div class="line pop"><img src="assets/chars/haru_e01.webp" alt="Haru（开心）"><div class="bub"><span class="nm">Haru</span><span class="tx">不是一起放，而是依次放，所以能行！</span></div></div></div></div></div>
+<div class="talk anim"><div class="line pop"><img src="assets/chars/haru_e09.webp" alt="Haru（思考）"><div class="bub"><span class="nm">Haru</span><span class="tx">如果桌子小……2511 服务器和 2.1 服务器能同时开吗？</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（讲解）"><div class="bub"><span class="nm">博士</span><span class="tx">正是这个问题。同样的原因，同时开 2511 服务器和 2.1 服务器，工作台就不够了。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e16.webp" alt="算盘宝（得意）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">16GB 很宽裕嘛。我的算盘珠也是 16 颗，全都放得下。</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e23.webp" alt="果蝇（发愣）"><div class="bub"><span class="nm">果蝇</span><span class="tx">算盘珠不是显存啊……</span></div></div><div class="line pop"><img src="assets/chars/teacher_e01.webp" alt="作画老师（开心）"><div class="bub"><span class="nm">作画老师</span><span class="tx">小桌子的画家都知道。摊开调色盘，就得先把素描本合上！</span></div></div></div>
+<div class="panel" id="p-mem2"><div class="ttl">动画 · 在 16GB 工作台上轮流放入</div>
+<div class="ctrl me"><button class="btn on" data-m="swap">轮流放入（实际方式）</button><button class="btn" data-m="all">一次全部放入</button><button class="btn" id="mem-play">▶ 播放</button></div>
+<svg viewBox="0 0 960 150" class="memsvg" role="img" aria-label="显存 16GB 的条上文件放上又取下的样子">
+<rect x="20" y="40" width="800" height="56" rx="10" class="mbg"/><line x1="820" y1="30" x2="820" y2="110" class="mlim"/><text x="826" y="28" class="mtx">16GB 上限</text>
+<rect id="mb-clip" x="20" y="40" width="0" height="56" class="mclip"/><rect id="mb-unet" x="20" y="40" width="0" height="56" class="munet"/><rect id="mb-vae" x="20" y="40" width="0" height="56" class="mvae"/>
+<text x="20" y="128" class="mtx" id="mb-lab"></text></svg>
+<div class="readout" id="mem2-out"></div>
+<p class="lead">文件大小 · 文字理解 9.35GB，绘图模型 7.26GB，颜色还原 0.68GB（本服务器上下载文件的实际字节数）</p></div>
+<div class="box blue"><h4>解读</h4><p>① 一次全部放入会超出 1.28GB。② 轮流放入时，最大也只有 9.35GB 或 7.94GB。③ 操作要点：不要同时运行占用显存的其他程序以及两个服务器。</p></div>
+<div class="box orange"><h4>AI 的结果，直接相信可以吗？</h4><p>“16GB 不够，这个模型跑不了”——AI 的回答对吗？</p><details><summary>查看答案</summary><p>不对。轮流放入就能运行。在本服务器上，124 张全部无错误地生成了。</p></details></div>
+<div class="box"><h4>注意事项</h4><p>条形图只是把文件大小相加的简单计算。实际计算时还会额外占用一些内存。</p></div>
+<div class="quiz" data-exp="글 이해 모델을 쓰고 내린 뒤 그림 모델을 올립니다."><b>确认小测验</b><p>文件总和超过 16GB，为什么还能出图？</p><button type="button" data-ok="0">因为文件被压缩了</button><button type="button" data-ok="1">因为轮流放入</button><button type="button" data-ok="0">因为显卡扩展了显存</button><div class="fb"></div></div></section>
+
+<section id="s4"><h2>第4步 · 保留旧房间，再开一个新房间</h2><div class="tags"><span class="tag">方法：文件夹·环境·端口分开</span><span class="tag">日常：不搬家，多开一间房</span></div>
+<div class="box teal"><h4>为什么要分开安装</h4><p>如果把 2.1 装到 2511 的文件夹里覆盖，可用于商业的 2511 环境可能会被破坏。2.1 的文字理解模型、颜色还原以及节点都与之不同。</p><p>因此把文件夹（<code>ComfyUI_21</code>）、虚拟环境（<code>comfyui21</code>）、端口（8189）分开设置。<b>简单说</b>，就是保留原来住的房间，再布置一个隔壁的房间。</p></div>
+<div class="talk anim"><div class="line pop"><img src="assets/chars/haru_e04.webp" alt="Haru（惊讶）"><div class="bub"><span class="nm">Haru</span><span class="tx">如果两个服务器不能同时开，2511 和 2.1 要怎么共存？</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（讲解）"><div class="bub"><span class="nm">博士</span><span class="tx">分房间。请求窗口中加上 <code>--engine 2.1</code>，订单就送到 8189 号房间；加上 <code>--engine 2511</code>，订单就送到 8188 号房间。</span></div></div><div class="line pop"><img src="assets/chars/teacher_e07.webp" alt="作画老师（讲解）"><div class="bub"><span class="nm">作画老师</span><span class="tx">就像把水彩房和油画房分开。颜料混在一起，两边都会毁掉的。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e14.webp" alt="算盘宝（不好意思）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">我以前把所有东西都放在一个房间里，结果算盘珠混在一起了……</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e01.webp" alt="果蝇（开心）"><div class="bub"><span class="nm">果蝇</span><span class="tx">所以才要分开放。</span></div></div></div>
+<div class="panel" id="p-room"><div class="ttl">动画 · 订单送到哪个房间？</div>
+<div class="ctrl me"><button class="btn on" data-e="21">--engine 2.1</button><button class="btn" data-e="2511">--engine 2511</button></div>
+<svg viewBox="0 0 960 190" class="roomsvg" role="img" aria-label="请求窗口通往端口 8188 和 8189 两个服务器的路径">
+<rect x="20" y="70" width="170" height="54" rx="12" class="wb"/><text x="105" y="102" text-anchor="middle" class="ws">请求窗口</text>
+<path id="r21" d="M190 97 C 400 97, 430 40, 620 40" class="wp"/><path id="r25" d="M190 97 C 400 97, 430 150, 620 150" class="wp"/>
+<rect x="620" y="14" width="320" height="54" rx="12" class="wg" id="room21"/><text x="780" y="46" text-anchor="middle" class="ws">2.1 房间 · ComfyUI_21 · 8189 · 研究·评估</text>
+<rect x="620" y="124" width="320" height="54" rx="12" class="wc" id="room25"/><text x="780" y="156" text-anchor="middle" class="ws">2511 房间 · ComfyUI · 8188 · 可用于商业</text>
+<circle r="8" class="wdot" id="rdot"/></svg><div class="readout" id="room-out"></div></div>
+<details><summary>查看启动 2.1 服务器的命令（cmd）</summary><pre>conda activate D:\users\mrobo\comfyui21
+cd /d I:\AI\ComfyUI_21
+python main.py --listen 127.0.0.1 --port 8189</pre></details>
+<div class="box blue"><h4>解读</h4><p>① 分开房间后，一个出故障，另一个不受影响。② 通过端口号选择订单送往哪个房间。③ 操作要点：商业用图只在 2511 房间中制作（许可证，参见第3部分限制10）。</p></div>
+<div class="box orange"><h4>AI 的结果，直接相信可以吗？</h4><p>AI 说“安装完成了”。用什么确认？</p><details><summary>查看答案</summary><p>用文件大小（字节）和实际生成的一张图来确认。在本服务器上，用 1 张猫的图和 1 次编辑进行了确认。</p></details></div>
+<div class="box"><h4>注意事项</h4><p>路径和端口为本服务器的设定值。在其他电脑上请自行更改。</p></div>
+<div class="quiz" data-exp="2511은 상업용으로 쓸 수 있으므로 망가지지 않게 따로 둡니다."><b>确认小测验</b><p>把 2.1 单独安装到新文件夹的最大理由是什么？</p><button type="button" data-ok="0">因为更快</button><button type="button" data-ok="1">为了保护商业用的 2511 环境</button><button type="button" data-ok="0">因为文件大小小</button><div class="fb"></div></div></section>
+<section id="sum"><h2>总结</h2><div class="tblwrap"><table class="tbl"><tr><th>位置</th><th>一句话</th><th>操作要点</th></tr>
+<tr><td>三种方式</td><td>网页·API 是别人的服务器，本地是我的显卡</td><td>如果不想让参考图外传，就用本地</td></tr>
+<tr><td>第1步</td><td>六个步骤，全部在我的电脑内</td><td>保持服务器窗口开着</td></tr><tr><td>第2步</td><td>把噪点修改 25 次，画出图</td><td>构图不对就从种子开始</td></tr>
+<tr><td>第3步</td><td>在 16GB 上轮流放入（文件总和 17.28GB）</td><td>禁止同时运行两个服务器</td></tr><tr><td>第4步</td><td>新引擎放到隔壁房间</td><td>用端口选择引擎</td></tr></table></div>
+<div class="talk anim"><div class="line pop"><img src="assets/chars/doctor_e09.webp" alt="博士（思考）"><div class="bub"><span class="nm">博士</span><span class="tx">现在已经能运行了。但 2.1 真的比 2511 更好吗？</span></div></div><div class="line pop"><img src="assets/chars/teacher_e19.webp" alt="作画老师（闪亮）"><div class="bub"><span class="nm">作画老师</span><span class="tx">画家的眼睛看，线条很干净。不过只用眼睛看，很容易上当。</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e01.webp" alt="果蝇（开心）"><div class="bub"><span class="nm">果蝇</span><span class="tx">把条件完全统一后再比较吧。<a href="02_compare.html">前往第2部分</a></span></div></div></div></section><section id="kg"><h2>知识索引</h2><ul class="kg"><li><b>Concept</b> · 网页·API·本地 — 根据由谁来画图而区分的三种用法</li><li><b>Concept</b> · 修改噪点绘图 — 从噪点开始，经过多步逐步生成图像的方式</li><li><b>Concept</b> · 种子 — 决定最初噪点形状的编号</li><li><b>Method</b> · 轮流放入 — 在 16GB 上依次放入文字理解模型与绘图模型</li><li><b>Application</b> · 独立环境安装 — 分离文件夹·虚拟环境·端口</li><li><b>Analogy</b> · 餐厅厨房 — 服务器保持开启，只发送订单</li></ul></section><section id="export"><h2>本体·文献包</h2><p class="lead">可以复制下面的 JSON-LD 放入其他索引中。</p><details><summary>查看数据包</summary><pre>{
+ &quot;@context&quot;: &quot;https://schema.org&quot;,
+ &quot;@type&quot;: &quot;LearningResource&quot;,
+ &quot;name&quot;: &quot;第1部分 · 本地绘图&quot;,
+ &quot;inLanguage&quot;: &quot;zh&quot;,
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;Ahn Sangsun&quot;
+ },
+ &quot;about&quot;: [
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;网页·API·本地&quot;,
+   &quot;description&quot;: &quot;根据谁来绘图区分的三种用法&quot;,
+   &quot;additionalType&quot;: &quot;Concept&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;噪声逐步去噪&quot;,
+   &quot;description&quot;: &quot;从噪声开始，经过多个步骤逐渐生成图像的方式&quot;,
+   &quot;additionalType&quot;: &quot;Concept&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;种子&quot;,
+   &quot;description&quot;: &quot;决定初始噪声形状的编号&quot;,
+   &quot;additionalType&quot;: &quot;Concept&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;轮流加载&quot;,
+   &quot;description&quot;: &quot;在16GB内存中依次加载文本理解模型和绘图模型&quot;,
+   &quot;additionalType&quot;: &quot;Method&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;独立环境安装&quot;,
+   &quot;description&quot;: &quot;文件夹、虚拟环境和端口分开&quot;,
+   &quot;additionalType&quot;: &quot;Application&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;餐厅后厨&quot;,
+   &quot;description&quot;: &quot;服务器保持开启，只发送点餐单&quot;,
+   &quot;additionalType&quot;: &quot;Analogy&quot;
+  }
+ ]
+}</pre></details><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "1부 · 로컬로 그리기",
+ "inLanguage": "ko",
+ "author": {
+  "@type": "Person",
+  "name": "안상선"
+ },
+ "about": [
+  {
+   "@type": "DefinedTerm",
+   "name": "웹·API·로컬",
+   "description": "그림을 누가 그리느냐에 따른 세 가지 사용법",
+   "additionalType": "Concept"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "잡음 고쳐 그리기",
+   "description": "잡음에서 시작해 여러 단계에 걸쳐 그림을 만드는 방식",
+   "additionalType": "Concept"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "시드",
+   "description": "처음 잡음의 모양을 정하는 번호",
+   "additionalType": "Concept"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "번갈아 올리기",
+   "description": "16GB에 글 이해 모델과 그림 모델을 차례로 올림",
+   "additionalType": "Method"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "별도 환경 설치",
+   "description": "폴더·가상환경·포트 분리",
+   "additionalType": "Application"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "식당 주방",
+   "description": "서버는 켜 두고 주문서만 보냄",
+   "additionalType": "Analogy"
+  }
+ ]
+}</script></section></main>
+<footer><div class="wrap"><p>撰文 · Ahn Sangsun（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a></p><p>来源 · Qwen-Image-Edit-2511（Apache 2.0）、Qwen-Image-2.1（Qwen Research License，仅限研究与评估用途）、ComfyUI。对比图共248张（2511 124张 + 2.1 124张）是在 2026-12-12·12-17 用会员服务器（RTX 5060 Ti 16GB）生成的实际结果，图下说明依据实际图片撰写。时间为 log 记录的实测值，内存条中“一次性加载”为简化计算。练习册的判定标准是根据该服务器上的结果得出的示例值。</p></div></footer>
+<script>window.LAB={"S25": {"n": 124, "mean": 47.5, "mn": 36.2, "mx": 50.0, "total": 98, "one": 36.3, "two": 49.7, "n1": 20, "n2": 104}, "S21": {"n": 124, "mean": 45.2, "mn": 30.4, "mx": 56.5, "total": 93, "one": 33.1, "two": 47.5, "n1": 20, "n2": 104}, "CNT": {"sheet": 24, "cut_float": 9, "prop_drop": 7, "face_color": 2, "color_swatch": 2}, "GBs": {"unet": 7.26, "clip": 9.35, "vae": 0.68}, "GBsum": 17.28, "GBb": {"unet": 7256783064, "clip": 9350798360, "vae": 675509688}};</script><script src="assets/panels.js"></script><script src="assets/credits.js" defer></script></body></html>

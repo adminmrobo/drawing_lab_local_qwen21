@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "drawing_lab_local_qwen21_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drawing a Character on My Own Computer — Table of Contents for the Local Drawing Part — Drawing Lab · Local Drawing</title><meta name="description" content="A commentary comparing 2511 and 2.1 under the same conditions across 124 pairs and summarizing ten limits of local drawing">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="Drawing a Character on My Own Computer — Table of Contents for the Local Drawing Part"><meta property="og:description" content="A commentary comparing 2511 and 2.1 under the same conditions across 124 pairs and summarizing ten limits of local drawing"><meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_local_qwen21/assets/og/cover_index.jpg">
+<link rel="stylesheet" href="assets/series.css"><link rel="stylesheet" href="assets/lab.css"><link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<div id="prog"></div><nav class="top"><div class="row"><a class="logo" href="index.html">Drawing Lab <i>· Local Image Edition</i></a><div class="links"><a href="#order">Reading order</a><a href="#flow">Overall flow</a><a href="#cast">Characters</a><a href="#src">Sources</a><a href="01_local.html">Next →</a></div></div></nav><div class="cover"><div class="frame"><img class="art" src="assets/img/cover/cover_index.webp" width="1600" height="900" alt="Pixel art of a bright lab where the Doctor points at two monitors, Haru types, Moa and Sia compare pictures, and AbaBot and the fruit fly watch"></div></div><main class="wrap"><header class="hero"><span class="kicker">Contents</span><h1>Drawing a Character on My Own Computer — Comparing 2511 and 2.1 One-to-One and Summarizing Local's Limits</h1><p class="lead">This records the process of making lab character pictures for free on my own computer (RTX 5060 Ti 16GB). With the same sentence, the same reference images, and the same seed, I asked both engines for 124 pictures each, and summarize what improved and where it gets stuck.</p><p class="byline">Written by Ahn Sangsun (CEO, M-Robo Inc.) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About the author</a> · 2026-12-17 · v1.0</p></header>
+<section id="three"><div class="box teal"><h4>If this is your first visit — this page in three lines</h4><ol><li><b>What</b> · The principle of running an image model on your own computer, and how to compare two engines under the same conditions</li><li><b>Why it matters</b> · Local is free, but its limits are clear. Knowing where it gets stuck lets you choose between local and GPT</li><li><b>Where it's used</b> · When making commentary pictures for the lab, to decide which scenes go to local and which to GPT</li></ol>
+<p class="lead">You can read to the end without knowing commands or formulas. Commands appear only in the collapsible boxes.</p><p class="gen-key" style="font-size:13px;color:#555;margin:.4em 0 1em">이 편의 그림 꼬리표 — <span style="background:#7c3aed;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:3px 6px;border-radius:3px">LOCAL · Qwen 2511</span> Qwen-Image-Edit-2511로 만든 비교 그림 124장 · <span style="background:#0f766e;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:3px 6px;border-radius:3px">LOCAL · Qwen 2.1</span> Qwen-Image-2.1로 만든 그림(같은 조건 124장, 참고 그림을 바꾼 보조 판 후보 248장, 시험 8장) · <span style="background:#1d4ed8;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:3px 6px;border-radius:3px">GPT 이미지 API</span> 표지 5장. 로컬 그림은 모두 RTX 5060 Ti 16GB·ComfyUI에서 만들었습니다.</p><details><summary>Glossary of words and abbreviations</summary><ul><li><b>Local</b> — running it directly on your own computer instead of using an internet service</li><li><b>Engine (model)</b> — the core file of the program that draws images. This part uses two: 2511 and 2.1</li><li><b>2511</b> — Qwen-Image-Edit-2511. An editing model released at the end of 2025, usable commercially (Apache 2.0)</li><li><b>2.1</b> — Qwen-Image-2.1. A new model that handles both generation and editing, for research and evaluation only</li><li><b>ComfyUI</b> — a free program that runs image models. In this part we send requests from a command window instead of its screen</li><li><b>Reference image</b> — an image attached to show a character's appearance. A settings sheet is one image gathering views from several angles and color swatches</li><li><b>Seed</b> — a number that determines which image comes out from the same sentence. The same seed gives the same image again</li><li><b>Step count</b> — how many times the image is refined from blurry to sharp</li><li><b>Graphics memory (VRAM)</b> — the workbench inside the graphics card. This server has 16GB</li><li><b>1:1 comparison</b> — a comparison where the sentence, reference image, seed, and size are all kept identical and only the engine is changed</li></ul></details></div></section>
+<section id="order"><h2>Reading order and time</h2><div class="navgrid">
+<a href="01_local.html"><b>Part 1 Drawing Locally</b><br>Two windows, three files, 16GB of memory · 15 min</a>
+<a href="02_compare.html"><b>Part 2 2511 and 2.1 Side by Side</b><br>124-pair one-to-one comparison · 20 min</a>
+<a href="03_limits.html"><b>Part 3 Ten Limits of Local</b><br>Where it gets stuck, shown with real pictures · 25 min</a>
+<a href="04_choose.html"><b>Part 4 When Local, When GPT</b><br>Criteria for choosing a tool · 10 min</a>
+<a href="practice/index.html"><b>Practice Room</b><br>Where should my picture go? · 10 min</a></div></section>
+<section id="flow"><h2>Overall flow — the sequence from Part 1 through the practice room</h2><div class="tblwrap"><table class="tbl"><tr><th>Part</th><th>What you learn</th><th>Where it gets stuck → next part</th></tr>
+<tr><td>Part 1</td><td>How pictures come out of local</td><td>You can run it, but don't know if the new engine is really better → Part 2</td></tr>
+<tr><td>Part 2</td><td>One-to-one comparison under matched conditions</td><td>Lines improved, but many odd pictures → Part 3</td></tr>
+<tr><td>Part 3</td><td>Ten limits and how to reduce them</td><td>So which picture goes where? → Part 4</td></tr>
+<tr><td>Part 4</td><td>Choosing local or GPT</td><td>You get used to it only by choosing yourself → practice room</td></tr></table></div></section>
+<section id="cast"><h2>Characters</h2><div class="talk anim"><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="Doctor (explaining)"><div class="bub"><span class="nm">Doctor</span><span class="tx">Head of the lab. In this part, the <b>machine side</b>, how it actually works, is theirs.</span></div></div><div class="line pop"><img src="assets/chars/teacher_e01.webp" alt="Illustrator (joyful)"><div class="bub"><span class="nm">Artist Sensei</span><span class="tx">The drawing teacher. The <b>picture side</b>: what is good and what looks off in the results.</span></div></div><div class="line pop"><img src="assets/chars/haru_e19.webp" alt="Haru (sparkle)"><div class="bub"><span class="nm">Haru</span><span class="tx">The assistant. Asks "what does that mean?" on your behalf.</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="AbaBot (sparkling)"><div class="bub"><span class="nm">AbaBot</span><span class="tx">Rushes to results and often gets things wrong. Champion of counting beads on an abacus.</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e09.webp" alt="Fruit Fly (thinking)"><div class="bub"><span class="nm">Fruit Fly</span><span class="tx">Doubts the principle first and checks by experiment. Terse and precise.</span></div></div><div class="line pop"><img src="assets/chars/x1_e01.webp" alt="X1 (ordinary)"><div class="bub"><span class="nm">X1</span><span class="tx">Panel of judges (X1·X2·X3). In Part 2 they score the two engines.</span></div></div></div></section>
+<section id="src"><h2>Principle and sources</h2><ul>
+<li>Two engines: Qwen-Image-Edit-2511 (Apache 2.0), Qwen-Image-2.1 (Qwen Research License, limited to research and evaluation). Qwen-Image-2.0 is only offered through an API, so it was left out of the local comparison.</li>
+<li>비교 자료: 드로잉 연구실 13편 그림 124장을 2026-12-12 2511로 만든 기록(문장·참고 그림·시드)을 그대로 2.1에 다시 넣어 2026-12-17 만들었습니다. 짝 목록은 저장소 <code>data/pairs_124.csv</code>.</li>
+<li>This part makes no academic claims. It only reports "on this server, under these conditions, this is what came out."</li></ul></section><section id="kg"><h2>Knowledge index</h2><ul class="kg"><li><b>Concept</b> · Local image generation — running an image model on your own computer instead of an online service</li><li><b>Method</b> · One-to-one comparison — change only the engine and fix all other conditions</li><li><b>Application</b> · Choosing a tool — pick local or GPT for each scene</li><li><b>OpenQuestion</b> · Copying the settings sheet — attaching a reference sheet makes each engine copy it in its own way</li></ul></section><section id="export"><h2>Ontology & bibliography package</h2><p class="lead">You can copy the JSON-LD below into another index.</p><details><summary>View package</summary><pre>{
+ &quot;@context&quot;: &quot;https://schema.org&quot;,
+ &quot;@type&quot;: &quot;LearningResource&quot;,
+ &quot;name&quot;: &quot;Drawing a Character on My Own Computer — Table of Contents for the Local Drawing Part&quot;,
+ &quot;inLanguage&quot;: &quot;en&quot;,
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;Ahn Sangsun&quot;
+ },
+ &quot;about&quot;: [
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;Local Image Generation&quot;,
+   &quot;description&quot;: &quot;Running an image model on my own computer instead of an online service&quot;,
+   &quot;additionalType&quot;: &quot;Concept&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;One-to-One Comparison&quot;,
+   &quot;description&quot;: &quot;Change only the engine and fix all other conditions&quot;,
+   &quot;additionalType&quot;: &quot;Method&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;Choosing a Tool&quot;,
+   &quot;description&quot;: &quot;Pick local or GPT for each scene&quot;,
+   &quot;additionalType&quot;: &quot;Application&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;Copying the Settings Sheet&quot;,
+   &quot;description&quot;: &quot;Attaching a reference sheet makes each engine copy it in its own way&quot;,
+   &quot;additionalType&quot;: &quot;OpenQuestion&quot;
+  }
+ ]
+}</pre></details><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "내 컴퓨터로 캐릭터 그리기 — 로컬 그림편 목차",
+ "inLanguage": "ko",
+ "author": {
+  "@type": "Person",
+  "name": "안상선"
+ },
+ "about": [
+  {
+   "@type": "DefinedTerm",
+   "name": "로컬 그림 생성",
+   "description": "인터넷 서비스 대신 내 컴퓨터에서 그림 모델을 돌림",
+   "additionalType": "Concept"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "1:1 비교",
+   "description": "엔진 하나만 바꾸고 나머지 조건을 고정",
+   "additionalType": "Method"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "도구 고르기",
+   "description": "장면마다 로컬과 GPT 중 하나를 고름",
+   "additionalType": "Application"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "설정 시트 베끼기",
+   "description": "참고 시트를 붙이면 엔진마다 다른 방식으로 따라 그림",
+   "additionalType": "OpenQuestion"
+  }
+ ]
+}</script></section></main>
+<footer><div class="wrap"><p>Written by Ahn Sangsun (CEO, M-Robo Inc.) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About the author</a></p><p>출처 · Qwen-Image-Edit-2511(Apache 2.0), Qwen-Image-2.1(Qwen Research License — 연구·평가 목적), ComfyUI. 비교 그림 248장(2511 124장 + 2.1 124장)은 2026-12-12·12-17 회원님 서버(RTX 5060 Ti 16GB)에서 만든 실제 결과이며, 그림 아래 설명은 실제 그림에 맞춰 적었습니다. 시간은 log 기록의 실측값이고, 메모리 막대의 “한꺼번에 올린다”는 단순화한 계산입니다. 연습장의 판정 기준은 이 서버에서 본 결과를 바탕으로 한 예시값입니다.</p></div></footer>
+<script>window.LAB={"S25": {"n": 124, "mean": 47.5, "mn": 36.2, "mx": 50.0, "total": 98, "one": 36.3, "two": 49.7, "n1": 20, "n2": 104}, "S21": {"n": 124, "mean": 45.2, "mn": 30.4, "mx": 56.5, "total": 93, "one": 33.1, "two": 47.5, "n1": 20, "n2": 104}, "CNT": {"sheet": 24, "cut_float": 9, "prop_drop": 7, "face_color": 2, "color_swatch": 2}, "GBs": {"unet": 7.26, "clip": 9.35, "vae": 0.68}, "GBsum": 17.28, "GBb": {"unet": 7256783064, "clip": 9350798360, "vae": 675509688}};</script><script src="assets/panels.js"></script><script src="assets/credits.js" defer></script></body></html>

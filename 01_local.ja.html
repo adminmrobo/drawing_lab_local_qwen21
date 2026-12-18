@@ -1,0 +1,237 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "01_local.html", "en": "01_local.en.html", "zh": "01_local.zh.html", "ja": "01_local.ja.html", "uz": "01_local.uz.html", "ru": "01_local.ru.html", "vi": "01_local.vi.html"}, "cur": "ja", "auto": true, "key": "drawing_lab_local_qwen21_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1部 · ローカルで描く — ドローイング研究室 · ローカル作画編</title><meta name="description" content="Qwenを使う三つの道（Web・API・ローカル）と、ローカルで絵が一枚できる六つの段階をアニメーションで見る解説">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="1部 · ローカルで描く"><meta property="og:description" content="Qwenを使う三つの道（Web・API・ローカル）と、ローカルで絵が一枚できる六つの段階をアニメーションで見る解説"><meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_local_qwen21/assets/og/cover_01.jpg">
+<link rel="stylesheet" href="assets/series.css"><link rel="stylesheet" href="assets/lab.css"><link rel="alternate" hreflang="ko" href="01_local.html"><link rel="alternate" hreflang="en" href="01_local.en.html"><link rel="alternate" hreflang="zh-CN" href="01_local.zh.html"><link rel="alternate" hreflang="ja" href="01_local.ja.html"><link rel="alternate" hreflang="uz" href="01_local.uz.html"><link rel="alternate" hreflang="ru" href="01_local.ru.html"><link rel="alternate" hreflang="vi" href="01_local.vi.html"><link rel="alternate" hreflang="x-default" href="01_local.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<div id="prog"></div><nav class="top"><div class="row"><a class="logo" href="index.html">ドローイング研究室 <i>· ローカル作画編</i></a><div class="links"><a href="#ways">三つの道</a><a href="#s1">1段階</a><a href="#s2">2段階</a><a href="#s3">3段階</a><a href="#s4">4段階</a><a href="#sum">まとめ</a><a href="index.html">目次</a><a href="02_compare.html">次 →</a></div></div></nav><div class="cover"><div class="frame"><img class="art" src="assets/img/cover/cover_01.webp" width="1600" height="900" alt="博士がサーバーラックを開けてグラフィックカードを指し、その上に三色のキューブが浮かび、ハルが空のクリップボードを持って見るピクセル絵"></div></div><main class="wrap"><header class="hero"><span class="kicker">1部 · 作画先生 + 博士</span><h1>1部 · ローカルで描く</h1><p class="lead">作画先生は絵の側を、博士は機械の側を担当し、絵が一枚できる道をたどります。</p><p class="byline">文 · アンサンスン（(株)M-Robo 代表） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> · 2026-12-17 · v1.0</p></header>
+<section id="three"><div class="box teal"><h4>初めての方へ — このページを3行で</h4><ol><li><b>何を</b> · Qwenを使う三つの道と、自分のパソコンで絵が一枚できる六つの段階</li><li><b>なぜ知るのか</b> · 構造を知れば、遅い・止まるときにどこを見るか、どの道を選ぶかが分かります</li><li><b>どこに使うか</b> · インストール・実行・トラブル対処、そしてWeb・API・ローカルの選び方</li></ol>
+<p class="lead">コマンドや数式を知らなくても最後まで読めます。コマンドは折りたたみの箱にだけあります。</p><details><summary>用語・略語の説明</summary><ul><li><b>ローカル</b> — インターネットのサービスではなく、自分のパソコンで直接動かすこと</li><li><b>エンジン（モデル）</b> — 絵を描くプログラムの中核ファイル。この編では2511と2.1の二種類</li><li><b>2511</b> — Qwen-Image-Edit-2511。2025年末に出た編集モデル、商用利用も可（Apache 2.0）</li><li><b>2.1</b> — Qwen-Image-2.1。生成と編集を一つのモデルで行う新しいモデル、研究・評価目的に限る</li><li><b>ComfyUI</b> — 絵のモデルを動かす無料プログラム。この編では画面ではなくコマンドプロンプトで依頼だけを送る</li><li><b>参考画像</b> — 人物の見た目を伝えるために一緒に付ける絵。設定シートは複数の向きや色見本を一枚にまとめた絵</li><li><b>シード</b> — 同じ文でどんな絵が出るかを決める番号。シードが同じなら同じ絵が再び出る</li><li><b>ステップ数</b> — 絵をぼんやりした状態からはっきりさせる回数</li><li><b>グラフィックメモリ（VRAM）</b> — グラフィックカード内の作業台。このサーバーは16GB</li><li><b>1:1比較</b> — 文・参考画像・シード・サイズを全部同じにして、エンジンだけ変えた比較</li><li><b>API</b> — プログラム同士が注文をやり取りする窓口。キー（パスワード）で本人確認をする</li><li><b>VAE</b> — 小さく畳まれた絵を人の目に見える色に広げる部品。この編では「色の復元」</li><li><b>作画先生</b> — 絵の描き方を教える先生。この部で絵の側の解説を担当</li></ul></details></div></section>
+<section id="task"><h2>今日の課題</h2><div class="talk anim"><div class="line pop"><img src="assets/chars/doctor_e01.webp" alt="博士（喜び）"><div class="bub"><span class="nm">博士</span><span class="tx">今日はお金を払わず、このサーバーでハルを描いてみます。</span></div></div><div class="line pop"><img src="assets/chars/teacher_e07.webp" alt="作画先生（説明）"><div class="bub"><span class="nm">作画先生</span><span class="tx">ちょっと待ってください、博士。その前に、Qwenを使う道が三つあることを押さえておきましょう。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="アバボット（きらり）"><div class="bub"><span class="nm">アバボット</span><span class="tx">三つとも試しましょう！ 私は三倍速いですから。</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e23.webp" alt="ショウジョウバエ（むっ）"><div class="bub"><span class="nm">ショウジョウバエ</span><span class="tx">三倍速く三倍間違うだろうな…</span></div></div><div class="line pop"><img src="assets/chars/haru_e01.webp" alt="ハル（喜び）"><div class="bub"><span class="nm">ハル</span><span class="tx">順番は三つの道 → 六つの段階 → 25回の修正 → 作業台 → 新しい部屋ですね！</span></div></div></div></section>
+<section id="ways"><h2>Qwenを使う三つの道 — Web、API、ローカル</h2>
+<div class="box teal"><h4>なぜ道が三つあるのか</h4><p>同じQwenの絵モデルでも<b>絵を誰が描くか</b>（Qwenのサーバーか、自分のグラフィックカードか）によって、必要な物・費用・自由度が変わります。この編では三つ目のローカルを扱います。</p></div>
+<div class="talk anim"><div class="line pop"><img src="assets/chars/teacher_e07.webp" alt="作画先生（説明）"><div class="bub"><span class="nm">作画先生</span><span class="tx">絵の側から見ると違いは一つです。<b>筆を誰が握るか</b>。WebサイトとAPIは他人のアトリエ、ローカルは自分のアトリエです。</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（説明）"><div class="bub"><span class="nm">博士</span><span class="tx">機械の側から見ると、Webサイトは画面で、APIはプログラムで、同じクラウドサーバーに依頼します。ローカルだけは自分のグラフィックカードが直接描きます。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="アバボット（きらり）"><div class="bub"><span class="nm">アバボット</span><span class="tx">他人のアトリエは楽ですよね。掃除もしなくていいし！</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e09.webp" alt="ショウジョウバエ（考え中）"><div class="bub"><span class="nm">ショウジョウバエ</span><span class="tx">そのかわり参考画像が他人のアトリエに渡るぞ。しかも依頼するたびに金がかかるかもしれないし。</span></div></div></div>
+<div class="panel" id="p-ways"><div class="ttl">アニメーション · Qwenを使う三つの道</div>
+<svg viewBox="0 0 960 260" class="waysvg" role="img" aria-label="Web、API、ローカルの三つの使い方のデータの流れ">
+<g class="wl"><text x="20" y="30" class="wt">① Webサイト</text><rect x="20" y="42" width="130" height="44" rx="10" class="wb"/><text x="85" y="69" text-anchor="middle" class="ws">自分のブラウザ</text>
+<path id="w1" d="M150 64 L520 64" class="wp"/><rect x="520" y="42" width="190" height="44" rx="10" class="wc"/><text x="615" y="69" text-anchor="middle" class="ws">qwen.ai（クラウド）</text><text x="330" y="56" text-anchor="middle" class="wn">インターネット</text></g>
+<g class="wl"><text x="20" y="116" class="wt">② API</text><rect x="20" y="128" width="130" height="44" rx="10" class="wb"/><text x="85" y="155" text-anchor="middle" class="ws">自分のプログラム</text>
+<path id="w2" d="M150 150 L520 150" class="wp"/><rect x="520" y="128" width="190" height="44" rx="10" class="wc"/><text x="615" y="155" text-anchor="middle" class="ws">Model Studio（クラウド）</text><text x="330" y="142" text-anchor="middle" class="wn">インターネット + APIキー</text></g>
+<g class="wl"><text x="20" y="202" class="wt">③ ローカル（この編）</text><rect x="20" y="214" width="130" height="44" rx="10" class="wb"/><text x="85" y="241" text-anchor="middle" class="ws">依頼窓口</text>
+<path id="w3" d="M150 236 L300 236" class="wp loc"/><rect x="300" y="214" width="190" height="44" rx="10" class="wg"/><text x="395" y="241" text-anchor="middle" class="ws">自分のグラフィックカード</text><text x="225" y="228" text-anchor="middle" class="wn">外に出ない</text></g>
+<circle r="7" class="wdot" id="wd1"/><circle r="7" class="wdot" id="wd2"/><circle r="7" class="wdot g" id="wd3"/></svg>
+<div class="ctrl me"><label>比べる点 <select name="k"><option value="0">始めやすさ</option><option value="1">費用</option><option value="2">自分の絵がどこへ行くか</option><option value="3">直せる範囲</option><option value="4">使えるモデル</option></select></label></div>
+<div class="readout" id="ways-out"></div></div><div class="tblwrap"><table class="tbl"><tr><th></th><th>① Webサイト</th><th>② API</th><th>③ ローカル（この編）</th></tr>
+<tr><td>やり方</td><td>Qwen公式サイト（<a href="https://qwen.ai">qwen.ai</a>）にアクセスして、対話画面に文を入れる</td><td>Alibaba Cloud Model Studioに登録してAPIキーを受け取り、自分のプログラムがアドレスに要求を送る</td><td>モデルファイルを受け取り、自分のパソコンのComfyUIで動かす</td></tr>
+<tr><td>準備</td><td>アカウントだけ</td><td>アカウント + APIキー + 短いコード</td><td>グラフィックカード（このサーバーは16GB） + インストール + モデルファイル約17GB</td></tr>
+<tr><td>費用</td><td>サービスの規約による</td><td>枚数ぶんの料金</td><td>電気代以外はかからない</td></tr>
+<tr><td>自分の絵・参考画像</td><td>サーバーへ上がる</td><td>サーバーへ上がる</td><td>自分のパソコンの外に出ない</td></tr>
+<tr><td>直せる範囲</td><td>文だけ</td><td>文 + 決まった設定値</td><td>ステップ数・シード・サイズ・ノードまで全部</td></tr>
+<tr><td>モデル</td><td>サービスが決めた最新モデル</td><td>文書に書かれた名前で選ぶ（例: qwen-image-2.0-pro, qwen-image-3.0-pro）</td><td>公開されたモデルファイルだけ（2.1、2511など）</td></tr></table></div>
+<div class="box orange"><h4>AIの結果、そのまま使ってよいか？</h4><p>AIが「APIで呼べばQwen-Image-2.1が出る」と言いました。そのまま信じてよいでしょうか？</p><details><summary>答えを見る</summary><p>確認が必要です。API文書に書かれたモデル名（例: qwen-image-2.0-pro, qwen-image-3.0-pro）でしか呼べず、2.1は公開されたモデルファイルでローカルで動かしたものです。どのモデルが呼ばれるかは、その時点の公式文書のモデル一覧で確認してください（2026-12時点で確認した内容）。</p></details></div>
+<div class="box"><h4>公式の出典 — QwenとComfyUIが直接出した文書</h4><ul><li><a href="https://qwen.ai">Qwen公式サイト</a> — Webサイトで使う道の入口</li><li><a href="https://github.com/QwenLM/Qwen-Image-2.1">Qwen-Image-2.1 公式リポジトリ（GitHub, QwenLM）</a> — モデル紹介、対応サイズ、公開日（2026-09-20）、ライセンス</li><li><a href="https://huggingface.co/Qwen/Qwen-Image-2.1">Qwen-Image-2.1 モデルファイル（Hugging Face, Qwen）</a> — 元の重み（絵のモデルファイル）</li><li><a href="https://qwen.ai/blog?id=qwen-image-2.1">Qwen公式ブログ — Qwen-Image-2.1</a> — 発表記事</li><li><a href="https://docs.comfy.org/tutorials/image/qwen/qwen-image-2-1">ComfyUI公式文書 — Qwen-Image-2.1 基本ワークフロー</a> — このサーバーが使ったノード構成と基本25ステップの出典</li><li><a href="https://huggingface.co/Comfy-Org/Qwen-Image-2.1">ComfyUI用モデルファイル（Hugging Face, Comfy-Org）</a> — ComfyUIですぐ読める一まとめのファイル</li><li><a href="https://www.alibabacloud.com/help/en/model-studio/qwen-image-api">Alibaba Cloud Model Studio — Qwen-Image API文書</a> — APIで呼ぶときのアドレス・認証・モデル名</li></ul><p class="lead">ライセンス: Qwen-Image-2.1はQwen Research License（研究・評価目的に限る）、Qwen-Image-Edit-2511はApache 2.0。Webサイト・APIは各サービスの利用規約に従います。</p></div></section>
+
+<section id="s1"><h2>段階1 · 絵一枚は六つの段階を通る</h2><div class="tags"><span class="tag">方法: サーバー窓 + 依頼窓</span><span class="tag">日常: 食堂の厨房</span></div>
+<div class="box teal"><h4>なぜこう分けて働くのか</h4><p>絵のモデルは一度読み込むのに1〜2分かかります。絵のたびに新しく読み込むと、124枚では数時間余計にかかります。</p><p>そこでモデルを付けたままにしておく<b>サーバー</b>（ComfyUI）と、注文書だけ送る<b>依頼窓</b>（qwen_local.py）を分けます。<b>簡単に言えば</b>厨房は火を付けたままにしておき、注文書だけをどんどん入れる食堂です。</p></div>
+<div class="talk anim"><div class="line pop"><img src="assets/chars/haru_e01.webp" alt="ハル（喜び）"><div class="bub"><span class="nm">ハル</span><span class="tx">三つの道のうち、私たちは③ローカルですね。では自分のパソコンの中で何が起きるんですか？</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（説明）"><div class="bub"><span class="nm">博士</span><span class="tx">良い質問です。今日は絵一枚がどこを通って出てくるかをたどります。私は機械の側を担当します。</span></div></div><div class="line pop"><img src="assets/chars/teacher_e01.webp" alt="作画先生（喜び）"><div class="bub"><span class="nm">作画先生</span><span class="tx">私は絵の側です！ 段階ごとに「絵の上では何が起きているか」をお話しします。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="アバボット（きらり）"><div class="bub"><span class="nm">アバボット</span><span class="tx">絵はボタンを押せば出てくるものじゃないんですか？ このページはここで終わり！</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e23.webp" alt="ショウジョウバエ（むっ）"><div class="bub"><span class="nm">ショウジョウバエ</span><span class="tx">ボタンの裏に六つの段階があるんだ。下の再生ボタンから押せ。</span></div></div></div>
+<div class="panel" id="p-flow"><div class="ttl">アニメーション · 絵一枚ができる六つの段階</div>
+<div class="tblwrap"><svg viewBox="0 0 960 200" class="flowsvg" role="img" aria-label="依頼窓から保存まで六つの段階のフロー図">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f8f84"/></marker></defs>
+<text x="12" y="40" class="fnz">自分のパソコンの中（インターネットには出ない）</text><rect x="4" y="52" width="952" height="110" rx="18" class="zone"/>
+<path d="M152 107 L170 107" class="fa" marker-end="url(#ah)"/><path d="M310 107 L328 107" class="fa" marker-end="url(#ah)"/><path d="M468 107 L486 107" class="fa" marker-end="url(#ah)"/><path d="M626 107 L644 107" class="fa" marker-end="url(#ah)"/><path d="M784 107 L802 107" class="fa" marker-end="url(#ah)"/><g class="fn" data-i="0"><rect x="12" y="70" width="140" height="74" rx="14"/><text x="82" y="104" text-anchor="middle" class="fnt">① Request window</text><text x="82" y="126" text-anchor="middle" class="fns">注文書</text></g><g class="fn" data-i="1"><rect x="170" y="70" width="140" height="74" rx="14"/><text x="240" y="104" text-anchor="middle" class="fnt">② ComfyUI server</text><text x="240" y="126" text-anchor="middle" class="fns">厨房長</text></g><g class="fn" data-i="2"><rect x="328" y="70" width="140" height="74" rx="14"/><text x="398" y="104" text-anchor="middle" class="fnt">③ Text-understanding model</text><text x="398" y="126" text-anchor="middle" class="fns">通訳</text></g><g class="fn" data-i="3"><rect x="486" y="70" width="140" height="74" rx="14"/><text x="556" y="104" text-anchor="middle" class="fnt">④ Image model, 25 steps</text><text x="556" y="126" text-anchor="middle" class="fns">画家</text></g><g class="fn" data-i="4"><rect x="644" y="70" width="140" height="74" rx="14"/><text x="714" y="104" text-anchor="middle" class="fnt">⑤ Restoring color</text><text x="714" y="126" text-anchor="middle" class="fns">現像</text></g><g class="fn" data-i="5"><rect x="802" y="70" width="140" height="74" rx="14"/><text x="872" y="104" text-anchor="middle" class="fnt">⑥ Saving</text><text x="872" y="126" text-anchor="middle" class="fns">保管</text></g><circle r="9" class="pk" cx="82" cy="170"/></svg></div>
+<div class="ctrl me"><button class="btn" id="fl-prev">◀ 前へ</button><button class="btn on" id="fl-play">▶ 自動再生</button><button class="btn" id="fl-next">次へ ▶</button><span id="fl-no"></span></div>
+<div class="readout"><b id="fl-t"></b> — <span id="fl-d"></span></div><div class="talk" id="fl-talk"></div></div>
+<script>window.FLOW=[{"t": "① Request window", "d": "qwen_local.py organizes the sentence, reference images, and seed and sends them to the server.", "who": [{"n": "Doctor", "f": "assets/chars/doctor_e07.webp", "e": "Explanation", "t": "The request window only writes the order sheet. Something like \"Haru, smiling face, seed 1234\"."}, {"n": "Illustrator", "f": "assets/chars/teacher_e07.webp", "e": "Explanation", "t": "From the drawing side, this is the <b>thumbnail</b>. Not a single line has been drawn yet."}, {"n": "Abacusbot", "f": "assets/chars/jupanbot_e19.webp", "e": "Sparkle", "t": "If it's an order sheet, I'm confident. I'll write one in a second with my abacus!"}, {"n": "ショウジョウバエ", "f": "assets/chars/fruitfly_e09.webp", "e": "Thinking", "t": "Writing is fast, but if you leave out the seed, you can't reproduce it."}]}, {"t": "② ComfyUI server", "d": "It receives the order sheet and splits the work by node order. The models are already loaded.", "who": [{"n": "Doctor", "f": "assets/chars/doctor_e07.webp", "e": "Explanation", "t": "The server is the head chef. It reads the order sheet and decides what to assign to whom."}, {"n": "Illustrator", "f": "assets/chars/teacher_e01.webp", "e": "Joy", "t": "In studio terms, that's the team leader. No brush in hand, just giving instructions!"}, {"n": "Abacusbot", "f": "assets/chars/jupanbot_e16.webp", "e": "Proud", "t": "I can be a team leader too. All I have to do is give instructions."}, {"n": "ショウジョウバエ", "f": "assets/chars/fruitfly_e23.webp", "e": "Dazed", "t": "...wasn't it someone who once pasted the order sheet upside down last time?"}]}, {"t": "③ Text-understanding model", "d": "It reads the sentence and reference images and converts them into a number set that the image model understands.", "who": [{"n": "Doctor", "f": "assets/chars/doctor_e07.webp", "e": "Explanation", "t": "A model called Qwen3-VL reads the sentence and reference images together and turns them into numbers."}, {"n": "Illustrator", "f": "assets/chars/teacher_e07.webp", "e": "Explanation", "t": "Settings like <b>hair color, glasses, and clothes</b> are decided here. That's why reference images are attached."}, {"n": "ショウジョウバエ", "f": "assets/chars/fruitfly_e09.webp", "e": "Thinking", "t": "So each extra reference image added 13–14 seconds per image. There's more to read."}, {"n": "Abacusbot", "f": "assets/chars/jupanbot_e20.webp", "e": "Sweat", "t": "So reading also takes time. I just draw without reading..."}]}, {"t": "④ Image model, 25 steps", "d": "It starts from noise and refines 25 times to make it clear.", "who": [{"n": "Doctor", "f": "assets/chars/doctor_e07.webp", "e": "Explanation", "t": "The image model first lays down noise like grains of sand, then refines it little by little over 25 passes."}, {"n": "Illustrator", "f": "assets/chars/teacher_e19.webp", "e": "Sparkle", "t": "In drawing terms, it's <b>rough → underdrawing → inking → coloring</b> split across 25 passes. The composition is mostly set in the first few."}, {"n": "Abacusbot", "f": "assets/chars/jupanbot_e19.webp", "e": "Sparkle", "t": "Then if you finish in one pass, it'd be 25 times faster!"}, {"n": "ショウジョウバエ", "f": "assets/chars/fruitfly_e13.webp", "e": "Normal", "t": "In one pass you only get a blob. See it for yourself in the step 2 experiment below."}]}, {"t": "⑤ Restoring color", "d": "It unfolds the compressed result into the colors and size that human eyes see.", "who": [{"n": "Doctor", "f": "assets/chars/doctor_e07.webp", "e": "Explanation", "t": "The image model draws in a folded-up state. The VAE unfolds it and turns it into real colors."}, {"n": "Illustrator", "f": "assets/chars/teacher_e07.webp", "e": "Explanation", "t": "This is like developing a film photo. If something goes wrong here, the colors turn muddy."}, {"n": "ショウジョウバエ", "f": "assets/chars/fruitfly_e09.webp", "e": "Thinking", "t": "When this file was missing, the server couldn't even start."}]}, {"t": "⑥ Saving", "d": "It saves a PNG file and one line of log (time, seed, reference images).", "who": [{"n": "Doctor", "f": "assets/chars/doctor_e16.webp", "e": "Proud", "t": "Finally, it saves the image file and one line of record. Thanks to this record, the time comparison in Part 2 was possible."}, {"n": "Illustrator", "f": "assets/chars/teacher_e01.webp", "e": "Joy", "t": "Done! But don't finish just by looking at the picture. Count the fingers first."}, {"n": "Abacusbot", "f": "assets/chars/jupanbot_e19.webp", "e": "Sparkle", "t": "If it's fingers, I can count them with my abacus..."}, {"n": "ショウジョウバエ", "f": "assets/chars/fruitfly_e23.webp", "e": "Dazed", "t": "Well, those you can count."}]}];</script>
+<div class="box blue"><h4>解説</h4><p>① 依頼窓は注文書だけを書きます。② サーバーが文の理解 → 絵 → 色の復元の順に仕事を回します。③ すべての段階が自分のパソコンの中で起きるので、絵と参考画像は外に出ません。作業のコツ: サーバー窓は消さず、依頼窓だけを何度も使ってください。124枚の記録では一枚あたりの平均は45.2秒でした。</p></div>
+<div class="box orange"><h4>AIの結果、そのまま使ってよいか？</h4><p>「サーバーを付けたままにすると絵がもっと良くなる」というAIの説明は正しいでしょうか？</p><details><summary>答えを見る</summary><p>違います。付けたままにすると<b>待つ時間</b>が減るだけです。絵の品質はエンジン・文・参考画像・ステップ数で決まります。</p></details></div>
+<div class="box"><h4>注意点</h4><p>六つの段階は単純に分けた図です。実際のComfyUIの中ではノードがもっと細かく分かれます（公式文書のワークフローを参照）。</p></div>
+<div class="quiz" data-exp="글 이해 모델이 문장과 참고 그림을 읽어 설정을 숫자로 바꿉니다."><b>確認クイズ</b><p>絵の髪色・メガネのような設定は、主にどの段階で決まるでしょうか？</p><button type="button" data-ok="0">① Request window</button><button type="button" data-ok="1">③ Text-understanding model</button><button type="button" data-ok="0">⑥ Saving</button><details><summary>ヒント</summary>参考画像を「読む」段階を探してみてください。</details><div class="fb"></div></div></section>
+
+<section id="s2"><h2>段階2 · ノイズを25回直して絵を作る</h2><div class="tags"><span class="tag">設定: ステップ数 25 · シード</span><span class="tag">日常: ラフから完成まで</span></div>
+<div class="pair2"><div class="box teal"><h4>なぜ一度に描かないのか</h4><p>モデルは白紙の代わりに<b>ノイズ</b>（砂粒のような模様）から始めます。一度で完成させようとすると、塊しか出てきません。</p><p>そこで少しずつ25回直します。前半は構図、中盤は輪郭、後半は細部を仕上げます。<b>簡単に言えば</b>ラフを25回描き重ねるということです。</p></div>
+<div class="box"><h4>シードとは何か</h4><p>最初に敷くノイズの形を決める番号です。シードが同じなら同じノイズから始まるので、同じ絵が再び出ます。2部の1:1比較はこの性質を使いました。</p><p class="lead">試作版の完成画は、2部の1:1比較で2.1が実際に描いたハル（m1_3a）です。ノイズが晴れる様子は仕組みを示す模擬です。</p><p class="lead">ComfyUI公式文書は2.1の基本ワークフローを25ステップとし、元の公開設定は40〜50ステップと書いています。この研究室の高画質設定（max）は40ステップです。</p></div></div>
+<div class="talk anim"><div class="line pop"><img src="assets/chars/haru_e04.webp" alt="ハル（驚き）"><div class="bub"><span class="nm">ハル</span><span class="tx">さっき④でショウジョウバエが「直接見ろ」と言いましたよね？ 25回直すというのがどういうことか気になります。</span></div></div><div class="line pop"><img src="assets/chars/teacher_e07.webp" alt="作画先生（説明）"><div class="bub"><span class="nm">作画先生</span><span class="tx">絵描きの目で見ると、これは慣れた順番ですよ。大きな塊から、細部は一番最後に。</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（説明）"><div class="bub"><span class="nm">博士</span><span class="tx">モデルも同じです。段階ごとに「ノイズをどれだけ取り除くか」が決まっているのです。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="アバボット（きらり）"><div class="bub"><span class="nm">アバボット</span><span class="tx">25回は時間がかかるので1回だけにしましょう。効率最高！</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e09.webp" alt="ショウジョウバエ（考え中）"><div class="bub"><span class="nm">ショウジョウバエ</span><span class="tx">試作版の段階を1にして見てみろ。お前が欲しい絵かどうか。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e21.webp" alt="アバボット（涙）"><div class="bub"><span class="nm">アバボット</span><span class="tx">…ジャガイモなのかハルなのか分からないです。</span></div></div></div>
+<div class="panel" id="p-noise"><div class="ttl">実験 · ノイズから絵へ（25段階）</div>
+<div class="pair2"><div><canvas id="nz" width="240" height="351" style="width:100%;max-width:300px;border-radius:12px;border:1px solid #d5dbe2;background:#fff"></canvas></div>
+<div><div class="ctrl env"><label>シード <input type="number" name="seed" value="1234" min="0" max="99999" style="width:90px"></label></div>
+<div class="ctrl me"><label>段階 <input type="range" name="st" min="0" max="25" value="0"></label><button class="btn" id="nz-play">▶ 25段階を再生</button></div>
+<div class="readout" id="nz-out"></div></div></div></div>
+<div class="box blue"><h4>解説</h4><p>① 最初のいくつかの段階で構図（頭と体の位置）が決まります。② 途中で輪郭、最後に目・口のような細部が出てきます。③ 作業のコツ: 構図が気に入らなければ段階を増やすより、シードを変えてください。構図は前半で既に決まっているからです。</p></div>
+<div class="box orange"><h4>AIの結果、そのまま使ってよいか？</h4><p>「段階を100に上げれば必ずもっと良くなる」というAIの答えは？</p><details><summary>答えを見る</summary><p>そうではありません。ある程度を超えると時間だけが増え、絵はほぼ同じです。公式文書が段階と設定値を変えて比べた表を別に載せているのはそのためです。</p></details></div>
+<div class="box"><h4>注意点</h4><p>試作版の絵は仕組みを示すために作った模擬です。実際のモデルは小さく畳まれた空間で描き直すので、見た目が違います。</p></div>
+<div class="quiz" data-exp="구도는 앞쪽 단계에서 정해지고, 그 출발점은 시드가 정합니다."><b>確認クイズ</b><p>構図が気に入らないとき、まず試すことは？</p><button type="button" data-ok="0">ステップ数を大きく増やす</button><button type="button" data-ok="1">シードを変える</button><button type="button" data-ok="0">色の復元ファイルを変える</button><div class="fb"></div></div></section>
+
+<section id="s3"><h2>段階3 · 16GBの作業台には交互に載せる</h2><div class="tags"><span class="tag">設定: グラフィックメモリ 16GB</span><span class="tag">日常: 狭い机</span></div>
+<div class="pair2"><div class="box teal"><h4>なぜ交互に載せるのか</h4><p>グラフィックメモリは絵を描く作業台です。2.1のファイル三つを足すと17.28GBになり、16GBの作業台を超えます。</p><p>そこで文の理解モデルを先に使い、降ろしてから絵のモデルを載せます。<b>簡単に言えば</b>狭い机で辞書を見て閉じてから、画用紙を広げるやり方です。</p></div>
+<div class="box"><h4>数式が苦手な助手が代わりに聞きます</h4><div class="talk anim"><div class="line pop"><img src="assets/chars/haru_e04.webp" alt="ハル（驚き）"><div class="bub"><span class="nm">ハル</span><span class="tx">全部足すと16GBを超えるのに、どうやって動くんですか？</span></div></div></div>
+<p><b>数字で一度やってみる</b><br>① 7.26 + 9.35 + 0.68 = 17.28GB<br>② 17.28 − 16 = 1.28GB あふれる<br>③ 文の理解モデルを降ろすと 7.94GB → 16GB以内</p>
+<p><b>学校の数学で見ると</b> 不等式: 同時に載せたファイルの合計 ≤ 16</p><div class="talk anim"><div class="line pop"><img src="assets/chars/haru_e01.webp" alt="ハル（喜び）"><div class="bub"><span class="nm">ハル</span><span class="tx">一緒にではなく順番に載せるから動くんですね！</span></div></div></div></div></div>
+<div class="talk anim"><div class="line pop"><img src="assets/chars/haru_e09.webp" alt="ハル（考え中）"><div class="bub"><span class="nm">ハル</span><span class="tx">机が狭いなら…2511のサーバーと2.1のサーバーを同時につけてもいいんですか？</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（説明）"><div class="bub"><span class="nm">博士</span><span class="tx">まさにその問題です。同じ理由で、2511サーバーと2.1サーバーを同時に動かすと作業台が足りません。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e16.webp" alt="アバボット（得意げ）"><div class="bub"><span class="nm">アバボット</span><span class="tx">16GBなら余裕ですよ。私の算盤玉も16個ですが、全部入ります。</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e23.webp" alt="ショウジョウバエ（むっ）"><div class="bub"><span class="nm">ショウジョウバエ</span><span class="tx">算盤玉はメモリじゃないぞ…</span></div></div><div class="line pop"><img src="assets/chars/teacher_e01.webp" alt="作画先生（喜び）"><div class="bub"><span class="nm">作画先生</span><span class="tx">机の狭い画家は皆知っていますよ。パレットを広げるならスケッチブックを閉じなきゃいけないって！</span></div></div></div>
+<div class="panel" id="p-mem2"><div class="ttl">アニメーション · 16GBの作業台に交互に載せる</div>
+<div class="ctrl me"><button class="btn on" data-m="swap">交互に載せる（実際の方式）</button><button class="btn" data-m="all">一度に載せる</button><button class="btn" id="mem-play">▶ 再生</button></div>
+<svg viewBox="0 0 960 150" class="memsvg" role="img" aria-label="グラフィックメモリ16GBのバーにファイルが載ったり降りたりする様子">
+<rect x="20" y="40" width="800" height="56" rx="10" class="mbg"/><line x1="820" y1="30" x2="820" y2="110" class="mlim"/><text x="826" y="28" class="mtx">16GBの上限</text>
+<rect id="mb-clip" x="20" y="40" width="0" height="56" class="mclip"/><rect id="mb-unet" x="20" y="40" width="0" height="56" class="munet"/><rect id="mb-vae" x="20" y="40" width="0" height="56" class="mvae"/>
+<text x="20" y="128" class="mtx" id="mb-lab"></text></svg>
+<div class="readout" id="mem2-out"></div>
+<p class="lead">ファイルサイズ · 文の理解 9.35GB、絵のモデル 7.26GB、色の復元 0.68GB（このサーバーに受け取ったファイルの実際のバイト数）</p></div>
+<div class="box blue"><h4>解説</h4><p>① 一度に載せると1.28GBあふれます。② 交互に載せれば、最大でも9.35GBか7.94GBです。③ 作業のコツ: グラフィックメモリを使う他のプログラムや、サーバー二つを同時に付けないでください。</p></div>
+<div class="box orange"><h4>AIの結果、そのまま使ってよいか？</h4><p>「16GBでは足りないのでこのモデルは動かせない」というAIの答えは正しいでしょうか？</p><details><summary>答えを見る</summary><p>間違いです。交互に載せれば動きます。このサーバーでは124枚すべてがエラーなしで出ました。</p></details></div>
+<div class="box"><h4>注意点</h4><p>バーはファイルサイズを足しただけの単純な計算です。実際には計算中に使うメモリが少し余計にかかります。</p></div>
+<div class="quiz" data-exp="글 이해 모델을 쓰고 내린 뒤 그림 모델을 올립니다."><b>確認クイズ</b><p>ファイルの合計が16GBを超えるのに絵が出た理由は？</p><button type="button" data-ok="0">ファイルが圧縮されていたから</button><button type="button" data-ok="1">交互に載せたから</button><button type="button" data-ok="0">グラフィックカードがメモリを増やしたから</button><div class="fb"></div></div></section>
+
+<section id="s4"><h2>段階4 · 古い部屋は残して、新しい部屋をもう一つ作る</h2><div class="tags"><span class="tag">方法: フォルダー・環境・ポートを別々に</span><span class="tag">日常: 引っ越しの代わりに部屋を一つ増やす</span></div>
+<div class="box teal"><h4>なぜ別々にインストールするのか</h4><p>2.1を2511のフォルダーに上書きインストールすると、商用利用できる2511の環境が壊れるかもしれません。2.1は文の理解モデル・色の復元・ノードがすべて違います。</p><p>そこでフォルダー（<code>ComfyUI_21</code>）、仮想環境（<code>comfyui21</code>）、ポート（8189）を別々にします。<b>簡単に言えば</b>住んでいた部屋はそのままにして、隣の部屋を一つ整えるということです。</p></div>
+<div class="talk anim"><div class="line pop"><img src="assets/chars/haru_e04.webp" alt="ハル（驚き）"><div class="bub"><span class="nm">ハル</span><span class="tx">サーバーを二つ同時に付けられないなら、2511と2.1はどうやって一緒に暮らすんですか？</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（説明）"><div class="bub"><span class="nm">博士</span><span class="tx">部屋を分けます。依頼窓で<code>--engine 2.1</code>を付ければ8189番の部屋へ、<code>--engine 2511</code>なら8188番の部屋へ注文書が行きます。</span></div></div><div class="line pop"><img src="assets/chars/teacher_e07.webp" alt="作画先生（説明）"><div class="bub"><span class="nm">作画先生</span><span class="tx">画家に例えると、水彩の部屋と油彩の部屋を分けたようなものです。絵の具が混ざると両方ダメになりますからね。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e14.webp" alt="アバボット（照れ）"><div class="bub"><span class="nm">アバボット</span><span class="tx">私は部屋一つに全部入れて、算盤玉が混ざったことがあります…</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e01.webp" alt="ショウジョウバエ（喜び）"><div class="bub"><span class="nm">ショウジョウバエ</span><span class="tx">だから分けておくんだよ。</span></div></div></div>
+<div class="panel" id="p-room"><div class="ttl">アニメーション · 注文書はどの部屋へ？</div>
+<div class="ctrl me"><button class="btn on" data-e="21">--engine 2.1</button><button class="btn" data-e="2511">--engine 2511</button></div>
+<svg viewBox="0 0 960 190" class="roomsvg" role="img" aria-label="依頼窓からポート8188と8189の二つのサーバーへ向かう道">
+<rect x="20" y="70" width="170" height="54" rx="12" class="wb"/><text x="105" y="102" text-anchor="middle" class="ws">依頼窓口</text>
+<path id="r21" d="M190 97 C 400 97, 430 40, 620 40" class="wp"/><path id="r25" d="M190 97 C 400 97, 430 150, 620 150" class="wp"/>
+<rect x="620" y="14" width="320" height="54" rx="12" class="wg" id="room21"/><text x="780" y="46" text-anchor="middle" class="ws">2.1の部屋 · ComfyUI_21 · 8189 · 研究・評価</text>
+<rect x="620" y="124" width="320" height="54" rx="12" class="wc" id="room25"/><text x="780" y="156" text-anchor="middle" class="ws">2511の部屋 · ComfyUI · 8188 · 商用利用可</text>
+<circle r="8" class="wdot" id="rdot"/></svg><div class="readout" id="room-out"></div></div>
+<details><summary>2.1サーバーを起動するコマンドを見る（cmd）</summary><pre>conda activate D:\users\mrobo\comfyui21
+cd /d I:\AI\ComfyUI_21
+python main.py --listen 127.0.0.1 --port 8189</pre></details>
+<div class="box blue"><h4>解説</h4><p>① 部屋を分けておけば、一つが壊れてももう一つは無事です。② ポート番号でどの部屋に注文するかを選びます。③ 作業のコツ: 商用の絵は2511の部屋だけで作ってください（ライセンス、3部の制限10）。</p></div>
+<div class="box orange"><h4>AIの結果、そのまま使ってよいか？</h4><p>AIが「インストールが終わった」と言いました。何で確認しますか？</p><details><summary>答えを見る</summary><p>ファイルサイズ（バイト）と実際の絵一枚で確認します。このサーバーでは猫の絵1枚と編集1枚で確認しました。</p></details></div>
+<div class="box"><h4>注意点</h4><p>パスとポートはこのサーバーの値です。他のパソコンでは書き換えてください。</p></div>
+<div class="quiz" data-exp="2511은 상업용으로 쓸 수 있으므로 망가지지 않게 따로 둡니다."><b>確認クイズ</b><p>2.1を新しいフォルダーに別々にインストールした最大の理由は？</p><button type="button" data-ok="0">速くなるから</button><button type="button" data-ok="1">商用の2511環境を守るため</button><button type="button" data-ok="0">ファイルサイズが小さいから</button><div class="fb"></div></div></section>
+<section id="sum"><h2>まとめ</h2><div class="tblwrap"><table class="tbl"><tr><th>位置</th><th>一行</th><th>作業のコツ</th></tr>
+<tr><td>三つの道</td><td>WebとAPIは他人のサーバー、ローカルは自分のグラフィックカード</td><td>参考画像を外に出したくないならローカル</td></tr>
+<tr><td>段階1</td><td>六つの段階、すべて自分のパソコンの中</td><td>サーバー窓は付けたままに</td></tr><tr><td>段階2</td><td>ノイズを25回直して絵を作る</td><td>構図が変なら、シードから</td></tr>
+<tr><td>段階3</td><td>16GBに交互に載せる（ファイル合計 17.28GB）</td><td>サーバー二つの同時起動は禁止</td></tr><tr><td>段階4</td><td>新しいエンジンは隣の部屋に</td><td>ポートでエンジンを選ぶ</td></tr></table></div>
+<div class="talk anim"><div class="line pop"><img src="assets/chars/doctor_e09.webp" alt="博士（考え中）"><div class="bub"><span class="nm">博士</span><span class="tx">動かせるようにはなりました。しかし2.1は本当に2511より良いのでしょうか？</span></div></div><div class="line pop"><img src="assets/chars/teacher_e19.webp" alt="作画先生（きらり）"><div class="bub"><span class="nm">作画先生</span><span class="tx">絵描きの目には線がきれいに見えましたね。でも目で見ただけでは騙されやすいんです。</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e01.webp" alt="ショウジョウバエ（喜び）"><div class="bub"><span class="nm">ショウジョウバエ</span><span class="tx">条件を同じにそろえて比べてみろよ。<a href="02_compare.html">2部へ</a></span></div></div></div></section><section id="kg"><h2>知識索引</h2><ul class="kg"><li><b>Concept</b> · Web・API・ローカル — 絵を誰が描くかによる三つの使い方</li><li><b>Concept</b> · ノイズを直して描く — ノイズから始めて複数の段階で絵を作る方式</li><li><b>Concept</b> · シード — 最初のノイズの形を決める番号</li><li><b>Method</b> · 交互に載せる — 16GBに文の理解モデルと絵のモデルを順番に載せる</li><li><b>Application</b> · 別環境のインストール — フォルダー・仮想環境・ポートを分ける</li><li><b>Analogy</b> · 食堂の厨房 — サーバーは付けたままにして注文書だけ送る</li></ul></section><section id="export"><h2>オントロジー・書誌パッケージ</h2><p class="lead">下のJSON-LDをコピーして、別の索引に入れることができます。</p><details><summary>パッケージを見る</summary><pre>{
+ &quot;@context&quot;: &quot;https://schema.org&quot;,
+ &quot;@type&quot;: &quot;LearningResource&quot;,
+ &quot;name&quot;: &quot;Part 1 · Drawing Locally&quot;,
+ &quot;inLanguage&quot;: &quot;ja&quot;,
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;Ahn Sangsun&quot;
+ },
+ &quot;about&quot;: [
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;Web·API·Local&quot;,
+   &quot;description&quot;: &quot;Three ways to use it, depending on who draws the picture&quot;,
+   &quot;additionalType&quot;: &quot;Concept&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;Denoising&quot;,
+   &quot;description&quot;: &quot;A method that starts from noise and builds the picture over several steps&quot;,
+   &quot;additionalType&quot;: &quot;Concept&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;Seed&quot;,
+   &quot;description&quot;: &quot;A number that fixes the shape of the initial noise&quot;,
+   &quot;additionalType&quot;: &quot;Concept&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;Alternate Loading&quot;,
+   &quot;description&quot;: &quot;Loading the text-understanding model and the image model in turn on a 16GB GPU&quot;,
+   &quot;additionalType&quot;: &quot;Method&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;Separate Environment Setup&quot;,
+   &quot;description&quot;: &quot;Separating folders, virtual environments, and ports&quot;,
+   &quot;additionalType&quot;: &quot;Application&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;Restaurant Kitchen&quot;,
+   &quot;description&quot;: &quot;The server stays on, and you only send the order sheet&quot;,
+   &quot;additionalType&quot;: &quot;Analogy&quot;
+  }
+ ]
+}</pre></details><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "1부 · 로컬로 그리기",
+ "inLanguage": "ko",
+ "author": {
+  "@type": "Person",
+  "name": "안상선"
+ },
+ "about": [
+  {
+   "@type": "DefinedTerm",
+   "name": "웹·API·로컬",
+   "description": "그림을 누가 그리느냐에 따른 세 가지 사용법",
+   "additionalType": "Concept"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "잡음 고쳐 그리기",
+   "description": "잡음에서 시작해 여러 단계에 걸쳐 그림을 만드는 방식",
+   "additionalType": "Concept"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "시드",
+   "description": "처음 잡음의 모양을 정하는 번호",
+   "additionalType": "Concept"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "번갈아 올리기",
+   "description": "16GB에 글 이해 모델과 그림 모델을 차례로 올림",
+   "additionalType": "Method"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "별도 환경 설치",
+   "description": "폴더·가상환경·포트 분리",
+   "additionalType": "Application"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "식당 주방",
+   "description": "서버는 켜 두고 주문서만 보냄",
+   "additionalType": "Analogy"
+  }
+ ]
+}</script></section></main>
+<footer><div class="wrap"><p>Written by Ahn Sangsun (M-Robo Co., Ltd. CEO) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About the author</a></p><p>出典 · Qwen-Image-Edit-2511（Apache 2.0）、Qwen-Image-2.1（Qwen Research License — 研究・評価目的）、ComfyUI。比較画像248枚（2511 124枚＋2.1 124枚）は2026-12-12・12-17に会員様のサーバー（RTX 5060 Ti 16GB）で作成した実際の結果で、画像の下の説明は実際の画像に合わせて書いています。時間はlogの記録の実測値で、メモリバーの「一度に載せる」は簡略化した計算です。練習帳の判定基準は、このサーバーで見た結果に基づく例示値です。</p></div></footer>
+<script>window.LAB={"S25": {"n": 124, "mean": 47.5, "mn": 36.2, "mx": 50.0, "total": 98, "one": 36.3, "two": 49.7, "n1": 20, "n2": 104}, "S21": {"n": 124, "mean": 45.2, "mn": 30.4, "mx": 56.5, "total": 93, "one": 33.1, "two": 47.5, "n1": 20, "n2": 104}, "CNT": {"sheet": 24, "cut_float": 9, "prop_drop": 7, "face_color": 2, "color_swatch": 2}, "GBs": {"unet": 7.26, "clip": 9.35, "vae": 0.68}, "GBsum": 17.28, "GBb": {"unet": 7256783064, "clip": 9350798360, "vae": 675509688}};</script><script src="assets/panels.js"></script><script src="assets/credits.js" defer></script></body></html>

@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "03_limits.html", "en": "03_limits.en.html", "zh": "03_limits.zh.html", "ja": "03_limits.ja.html", "uz": "03_limits.uz.html", "ru": "03_limits.ru.html", "vi": "03_limits.vi.html"}, "cur": "zh", "auto": true, "key": "drawing_lab_local_qwen21_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第3部 · 本地的10个局限 — 绘画实验室 · 本地绘画篇</title><meta name="description" content="把124组 1:1 对比中出现的本地绘画10个局限，通过问题地图和作画老师·博士解说来看的页面">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="第3部 · 本地的10个局限"><meta property="og:description" content="把124组 1:1 对比中出现的本地绘画10个局限，通过问题地图和作画老师·博士解说来看的页面"><meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_local_qwen21/assets/og/cover_03.jpg">
+<link rel="stylesheet" href="assets/series.css"><link rel="stylesheet" href="assets/lab.css"><link rel="alternate" hreflang="ko" href="03_limits.html"><link rel="alternate" hreflang="en" href="03_limits.en.html"><link rel="alternate" hreflang="zh-CN" href="03_limits.zh.html"><link rel="alternate" hreflang="ja" href="03_limits.ja.html"><link rel="alternate" hreflang="uz" href="03_limits.uz.html"><link rel="alternate" hreflang="ru" href="03_limits.ru.html"><link rel="alternate" hreflang="vi" href="03_limits.vi.html"><link rel="alternate" hreflang="x-default" href="03_limits.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<div id="prog"></div><nav class="top"><div class="row"><a class="logo" href="index.html">绘图实验室 <i>· 本地绘图篇</i></a><div class="links"><a href="#map">问题地图</a><a href="#limits">10个局限</a><a href="#sum">总结</a><a href="index.html">目录</a><a href="04_choose.html">下一页 →</a></div></div></nav><div class="cover"><div class="frame"><img class="art" src="assets/img/cover/cover_03.webp" width="1600" height="900" alt="西娅把同一人物出现三次的画、被切掉的人物、空轮廓画用警告标记钉在公告板上，算盘宝拿着一叠画歪头疑惑的像素画"></div></div><main class="wrap"><header class="hero"><span class="kicker">第3部 · 局限</span><h1>第3部 · 本地的10个局限</h1><p class="lead">汇集了第2部124组中实际出现的问题。作画老师说“这画哪里别扭”，博士说“为什么会这样”。</p><p class="byline">撰文 · 安相善（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a> · 2026-12-17 · v1.0</p></header>
+<section id="three"><div class="box teal"><h4>初次来访者 — 三句话看懂本页</h4><ol><li><b>是什么</b> · 本地绘画中反复卡住的10个地方</li><li><b>为什么要了解</b> · 知道卡在哪里，就能当场决定是重新抽卡、修改句子，还是交给 GPT</li><li><b>用在哪里</b> · 绘画检查和修改提示语</li></ol>
+<p class="lead">不懂命令和公式也能读完。命令只放在折叠框里。</p><details><summary>术语与缩写</summary><ul><li><b>本地</b> — 不用网络服务，直接在我自己的电脑上运行</li><li><b>引擎（模型）</b> — 负责画图的核心文件。本篇涉及 2511 和 2.1 两种</li><li><b>2511</b> — Qwen-Image-Edit-2511。2025 年末发布的编辑模型，可用于商业（Apache 2.0）</li><li><b>2.1</b> — Qwen-Image-2.1。生成与编辑合一的新模型，仅限研究·评估用途</li><li><b>ComfyUI</b> — 运行图像模型的免费程序。本篇中不用界面，只在命令窗口发送请求</li><li><b>参考图</b> — 为了告诉模型人物长相而一起附上的图片。设定表是把多个方向的样子与色板集中在一张图里</li><li><b>种子（seed）</b> — 决定同一句话会生成什么图的编号。种子相同，就会生成相同的图</li><li><b>步数</b> — 把图从模糊逐步细化的次数</li><li><b>显存（VRAM）</b> — 显卡内的工作台。本服务器为 16GB</li><li><b>1:1 对比</b> — 文字、参考图、种子、尺寸全部相同，只换一个引擎进行的对比</li></ul></details></div></section>
+<section id="task"><h2>本次作业</h2><div class="talk anim"><div class="line pop"><img src="assets/chars/haru_e09.webp" alt="Haru（思考）"><div class="bub"><span class="nm">Haru</span><span class="tx">那些奇怪的画，直接重新抽不就行了吗？</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="算盘宝（闪亮）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">抽十次总有一次能对吧！概率可是我的专业。</span></div></div><div class="line pop"><img src="assets/chars/teacher_e07.webp" alt="作画老师（讲解）"><div class="bub"><span class="nm">作画老师</span><span class="tx">画师在用橡皮擦之前，会先看看为什么画错了。</span></div></div><div class="line pop"><img src="assets/chars/doctor_e01.webp" alt="博士（开心）"><div class="bub"><span class="nm">博士</span><span class="tx">我们逐一把每个局限和原因、解决方法配对来看吧。</span></div></div></div></section>
+<section id="map"><h2>问题地图 — 各类问题出现了多少</h2><div class="panel" id="p-cause"><div class="ttl">动画 · 2.1 问题地图（124组中出现问题的画）</div>
+<div class="pair2"><svg viewBox="0 0 260 260" class="donut" id="dn" role="img" aria-label="按问题类型统计画数的环形图"></svg><div><div id="dn-leg"></div>
+<div class="readout" id="dn-out">点击扇形可以看到原因和局限编号。</div></div></div></div><script>window.DONUT={"items": [["同一人物多次出现", 24, "#e8731a"], ["身体被切断、悬空", 9, "#2458d6"], ["道具·符号遗漏", 7, "#0f8f84"], ["肤色异常", 2, "#7a3fd6"]]};</script></section>
+<section id="limits"><h2>10个局限</h2><div class="limitcard" id="l1"><h3>局限 1 · 照着参考表画</h3><p><b>发生了什么</b> 2511 照搬了表的<b>像素画风</b>，轮廓呈阶梯状断裂，连博士的小人画也被照搬了。2.1 照搬了表的<b>排布</b>，把同一人物画了好几次（24组）。m1_2a、d9_3b 甚至把色板也画了出来。</p><div class="big2"><div><img loading="lazy" src="assets/img/ref2511/m1_2a.webp" alt="m1_2a 2511 结果 — 请求：Haru — 眉毛下压、咬紧牙关，但脸颊发红、冒汗，为掩饰害羞而生气的表情"><div class="lb">2511 · m1_2a</div></div><div><img loading="lazy" src="assets/img/qwen21_same/m1_2a.webp" alt="m1_2a 2.1 结果 — 请求：Haru — 眉毛下压、咬紧牙关，但脸颊发红、冒汗，为掩饰害羞而生气的表情"><div class="lb">2.1 · m1_2a</div></div></div><p class="lead">m1_2a — 2511 变成像素轮廓，2.1 变成包含多个方向和色板的设定表</p><div class="big2"><div><img loading="lazy" src="assets/img/ref2511/m2_3a.webp" alt="m2_3a 2511 结果 — 请求：博士 — 端着杯子，脸红、眼神涣散、松弛地笑的醉态，头旁有圆形符号"><div class="lb">2511 · m2_3a</div></div><div><img loading="lazy" src="assets/img/qwen21_same/m2_3a.webp" alt="m2_3a 2.1 结果 — 请求：博士 — 端着杯子，脸红、眼神涣散、松弛地笑的醉态，头旁有圆形符号"><div class="lb">2.1 · m2_3a</div></div></div><p class="lead">m2_3a — 2511 出现3个博士小人画，2.1 只有一个</p><div class="talk anim"><div class="line pop"><img src="assets/chars/teacher_e24.webp" alt="作画老师（震惊）"><div class="bub"><span class="nm">作画老师</span><span class="tx">设定表原本是“这个人长这样”的备忘录。把备忘录原样搬到画里可不行！</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（讲解）"><div class="bub"><span class="nm">博士</span><span class="tx">本地模型不会只把参考图当作“长相提示”，而是倾向于让整张画都像参考图。2511 照搬了画风，2.1 照搬了排布。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e14.webp" alt="算盘宝（不好意思）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">我抄作业的时候也连名字都抄过。</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e23.webp" alt="果蝇（发愣）"><div class="bub"><span class="nm">果蝇</span><span class="tx">那是另外的问题。</span></div></div></div><p><b>为什么会这样</b> 模型倾向于让整张画都像参考图。不同引擎照搬的部分（画风或排布）不同。</p><p><b>如何减轻</b> 不用设定表，改用只画了一个人、干净的全身图作参考（仅限本地的参考图）。</p></div><div class="limitcard" id="l2"><h3>局限 2 · 构图变了</h3><p><b>发生了什么</b> 句子里多为半身、面部构图，但 2.1 生成了很多全身画。</p><div class="big2"><div><img loading="lazy" src="assets/img/ref2511/m1_3a.webp" alt="m1_3a 2511 结果 — 请求：Haru — 眉毛上扬、眼睛发亮、微张嘴的心动"><div class="lb">2511 · m1_3a</div></div><div><img loading="lazy" src="assets/img/qwen21_same/m1_3a.webp" alt="m1_3a 2.1 结果 — 请求：Haru — 眉毛上扬、眼睛发亮、微张嘴的心动"><div class="lb">2.1 · m1_3a</div></div></div><p class="lead">m1_3a — 2511 是胸口以上，2.1 是全身</p><div class="talk anim"><div class="line pop"><img src="assets/chars/teacher_e07.webp" alt="作画老师（讲解）"><div class="bub"><span class="nm">作画老师</span><span class="tx">半身像是胸口以上，全身是画到脚尖。镜头是退远了很多。</span></div></div><div class="line pop"><img src="assets/chars/doctor_e09.webp" alt="博士（思考）"><div class="bub"><span class="nm">博士</span><span class="tx">如果参考图是全身，2.1 会比构图指令更多地遵循参考图的构图。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="算盘宝（闪亮）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">那把全身画裁剪一下用就行了吧！</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇（思考）"><div class="bub"><span class="nm">果蝇</span><span class="tx">裁剪后尺寸会变小。下面的方法更好。</span></div></div></div><p><b>为什么会这样</b> 参考图的构图比句子的作用更强。</p><p><b>如何减轻</b> 先生成全身，再附上那一张图用“只改构图”生成半身或面部（1024×1024）。</p></div><div class="limitcard" id="l3"><h3>局限 3 · 身体被切断、悬浮</h3><p><b>发生了什么</b> 腰部以下被切断、在空白背景上悬浮的画出现了9组（d2_2b、d6_1b、d7_2a、f4_fail、m3_1a、m3_3a 等）。</p><div class="big2"><div><img loading="lazy" src="assets/img/ref2511/m3_1a.webp" alt="m3_1a 2511 结果 — 请求：西娅 — 眉毛和眼角下垂、半睁眼带黑眼圈，嘴微张的疲惫表情"><div class="lb">2511 · m3_1a</div></div><div><img loading="lazy" src="assets/img/qwen21_same/m3_1a.webp" alt="m3_1a 2.1 结果 — 请求：西娅 — 眉毛和眼角下垂、半睁眼带黑眼圈，嘴微张的疲惫表情"><div class="lb">2.1 · m3_1a</div></div></div><p class="lead">m3_1a — 2.1 上半身被切断后悬浮</p><div class="talk anim"><div class="line pop"><img src="assets/chars/teacher_e20.webp" alt="作画老师（流汗）"><div class="bub"><span class="nm">作画老师</span><span class="tx">这是画师最讨厌的切法。如果不清楚在哪里结束，看的人会不安。</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（讲解）"><div class="bub"><span class="nm">博士</span><span class="tx">构图指令和参考图的全身形象互相冲突，看起来是两者混合后产生了不伦不类的切法。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e21.webp" alt="算盘宝（流泪）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">这画的腿去哪儿了……</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e01.webp" alt="果蝇（开心）"><div class="bub"><span class="nm">果蝇</span><span class="tx">把构图用数字写下来就会减少。</span></div></div></div><p><b>为什么会这样</b> 两条指令互相冲突，就会出现不伦不类的切法。</p><p><b>如何减轻</b> 用数字写出构图（“从头顶到胸口中央”）。挑选 2~3 张候选图来选。</p></div><div class="limitcard" id="l4"><h3>局限 4 · 道具和符号被遗漏</h3><p><b>发生了什么</b> 零食、书桌、围巾、眼泪等道具和符号缺失的画出现了7组（d3_1b、f6_fail、f6_fixed、m2_1a、m2_2a、m3_2a 等）。</p><div class="big2"><div><img loading="lazy" src="assets/img/ref2511/m6_3a.webp" alt="m6_3a 2511 结果 — 请求：博士 — 围着围巾咬紧牙关，有苍白线、颤抖线，呼出白气的寒冷"><div class="lb">2511 · m6_3a</div></div><div><img loading="lazy" src="assets/img/qwen21_same/m6_3a.webp" alt="m6_3a 2.1 结果 — 请求：博士 — 围着围巾咬紧牙关，有苍白线、颤抖线，呼出白气的寒冷"><div class="lb">2.1 · m6_3a</div></div></div><p class="lead">m6_3a — 2511 有围巾和眼泪，2.1 两者都没有</p><div class="talk anim"><div class="line pop"><img src="assets/chars/teacher_e07.webp" alt="作画老师（讲解）"><div class="bub"><span class="nm">作画老师</span><span class="tx">感冒的场景里如果没有围巾，就只是皱眉的博士。道具是在讲故事的。</span></div></div><div class="line pop"><img src="assets/chars/doctor_e14.webp" alt="博士（尴尬）"><div class="bub"><span class="nm">博士</span><span class="tx">……皱眉的博士啊。总之句子后半部分的小指令容易变弱。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="算盘宝（闪亮）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">围巾我来织！</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e07.webp" alt="果蝇（解说）"><div class="bub"><span class="nm">果蝇</span><span class="tx">放在句子前面更快。</span></div></div></div><p><b>为什么会这样</b> 如果力气都花在人物长相上，句子后面的指令就会变弱。</p><p><b>如何减轻</b> 道具写在句子前面五行之内，每张画只放一个道具。</p></div><div class="limitcard" id="l5"><h3>局限 5 · 表情和脸色不稳定</h3><p><b>发生了什么</b> 大喊的表情减弱成皱眉程度（m6_2a），还有2组脸色偏暗（d8_2a、m8_1a）。</p><div class="big2"><div><img loading="lazy" src="assets/img/ref2511/m6_2a.webp" alt="m6_2a 2511 结果 — 请求：博士 — 紧闭眼、咬紧牙关，太阳穴有青筋符号和汗的强忍"><div class="lb">2511 · m6_2a</div></div><div><img loading="lazy" src="assets/img/qwen21_same/m6_2a.webp" alt="m6_2a 2.1 结果 — 请求：博士 — 紧闭眼、咬紧牙关，太阳穴有青筋符号和汗的强忍"><div class="lb">2.1 · m6_2a</div></div></div><p class="lead">m6_2a — 2511 大喊，2.1 只是咬牙的程度</p><div class="talk anim"><div class="line pop"><img src="assets/chars/teacher_e19.webp" alt="作画老师（闪亮）"><div class="bub"><span class="nm">作画老师</span><span class="tx">大喊是嘴竖着张大、眉毛猛地上扬。2.1 的画停在了那之前。</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（讲解）"><div class="bub"><span class="nm">博士</span><span class="tx">参考图原本的基本表情残留下来，压住了句子里的表情。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e24.webp" alt="算盘宝（震惊）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">这样吗？！（画面闪了一下）</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e23.webp" alt="果蝇（发愣）"><div class="bub"><span class="nm">果蝇</span><span class="tx">……你的画面就是脸，所以容易啊。</span></div></div></div><p><b>为什么会这样</b> 参考图的基本表情会强烈地残留下来。</p><p><b>如何减轻</b> 写下“忽略参考图的表情和姿势”，表情用眼睛和嘴的形状具体描述。</p></div><div class="limitcard" id="l6"><h3>局限 6 · 编辑后出现杂点</h3><p><b>发生了什么</b> 以生成的画为底图只改表情时，出现了纸张质感和粗糙线条。</p><div class="big2" style="max-width:320px"><div><img loading="lazy" src="assets/img/qwen21_test/cmp_haru_angry.webp" alt="cmp_haru_angry — 2.1 编辑结果，底色上有类似纸张质感的杂点"><div class="lb">2.1 编辑 · cmp_haru_angry</div></div></div><div class="talk anim"><div class="line pop"><img src="assets/chars/teacher_e20.webp" alt="作画老师（流汗）"><div class="bub"><span class="nm">作画老师</span><span class="tx">像是用复印机复印了好几次的画吧？底色变脏了。</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（讲解）"><div class="bub"><span class="nm">博士</span><span class="tx">底图尺寸和输出尺寸不一致时，放大缩小的过程会产生杂点。</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇（思考）"><div class="bub"><span class="nm">果蝇研究员</span><span class="tx">保持尺寸不变，写上“同样的线条、同样的底色”就行。</span></div></div></div><p><b>为什么会这样</b> 放大和缩小的过程中会产生杂点。</p><p><b>如何减轻</b> 保持底图原尺寸（<code>keep_ref_size</code>），并加上“保持相同线条和底色”。已在执行文件中反映，修改后的画尚未重新生成。</p></div><div class="limitcard" id="l7"><h3>局限 7 · 无法去掉文字</h3><p><b>发生了什么</b> 即使写了“没有文字”，书架和纸张上仍残留类似文字的痕迹。</p><div class="big2" style="max-width:320px"><div><img loading="lazy" src="assets/img/qwen21_test/t21.webp" alt="t21 — 2.1 测试图，书架一侧有类似文字的痕迹"><div class="lb">2.1 测试 · t21</div></div></div><div class="talk anim"><div class="line pop"><img src="assets/chars/teacher_e09.webp" alt="作画老师（思考）"><div class="bub"><span class="nm">作画老师</span><span class="tx">画书架时，想在书脊上写点什么，画师也是一样的。</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（讲解）"><div class="bub"><span class="nm">博士</span><span class="tx">书、纸、黑板之类的词会一起唤起文字。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="算盘宝（闪亮）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">那我把文字全都擦掉吧！用算盘珠子蹭掉！</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e23.webp" alt="果蝇（发愣）"><div class="bub"><span class="nm">果蝇研究员</span><span class="tx">黑板先留空，文字在页面上另外写吧。</span></div></div></div><p><b>为什么会这样</b> 书、纸、黑板这类词会唤起文字。</p><p><b>如何减轻</b> 黑板和纸张留空，需要文字时在页面上叠加书写。文字重要的话就交给GPT。</p></div><div class="limitcard" id="l8"><h3>局限 8 · 相同句子每次都不同</h3><p><b>发生了什么</b> 同样条件下只有种子不同的2张候选图，质量差异很大（更换参考图的副版本的候选 1·2）。</p><div class="big2"><div><img loading="lazy" src="assets/img/qwen21_altref/m1_1b.webp" alt="m1_1b 候选 1 — 同一人物上下出现两次"><div class="lb">候选 1</div></div><div><img loading="lazy" src="assets/img/qwen21_altref/m1_1b__v2.webp" alt="m1_1b 候选 2 — 只有一个人"><div class="lb">候选 2</div></div></div><div class="talk anim"><div class="line pop"><img src="assets/chars/teacher_e01.webp" alt="作画老师（开心）"><div class="bub"><span class="nm">作画老师</span><span class="tx">同一个人画出来每次也会有点不同。所以画师会画好几张，然后挑选。</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（讲解）"><div class="bub"><span class="nm">博士</span><span class="tx">图像从随机噪声开始。种子变了，起点就变了。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e16.webp" alt="算盘宝（得意）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">那就抽一百张，挑出来！反正不要钱！</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇（思考）"><div class="bub"><span class="nm">果蝇</span><span class="tx">挑选的时间可不是免费的。两三张就够了。</span></div></div></div><p><b>为什么会这样</b> 种子变了，初始噪声就变，结果也随之改变。</p><p><b>如何减轻</b> 挑选 2~3 张候选图，并记录所选的种子。</p></div><div class="limitcard" id="l9"><h3>局限 9 · 受工作台和时间限制</h3><p><b>发生了什么</b> 在16GB下无法同时开启两个服务器，每张平均耗时45.2秒。参考图每增加1张，约多花14秒。</p><div class="panel" id="p-time"><div class="ttl">实验 · 预先计算套件时间</div>
+<div class="ctrl env"><label>引擎 <select name="e"><option value="21">2.1</option><option value="25">2511</option></select></label></div>
+<div class="ctrl me"><label>张数 <input type="number" name="n" value="40" min="1" max="500"></label><label>参考图 <select name="r"><option value="1">1张</option><option value="2" selected>2张</option></select></label><label>候选 <select name="v"><option>1</option><option selected>2</option><option>3</option></select></label></div>
+<div class="readout" id="time-out"></div></div><div class="talk anim"><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（讲解）"><div class="bub"><span class="nm">博士</span><span class="tx">文件总大小超过工作台，所以要轮流上传（第1部），参考图也需要理解文字的模型来读取。</span></div></div><div class="line pop"><img src="assets/chars/teacher_e01.webp" alt="作画老师（开心）"><div class="bub"><span class="nm">作画老师</span><span class="tx">截稿前先算时间！用下面的实验板，预先测一下套件时间。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="算盘宝（闪亮）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">400张里挑3张候选……算盘都要烫手了。</span></div></div></div><p><b>为什么会这样</b> 文件总大小超过工作台，参考图也需要读取。</p><p><b>如何减轻</b> 按引擎拆分提示包分别运行，参考图只附加所需的数量。</p></div><div class="limitcard" id="l10"><h3>局限 10 · 许可证决定用途</h3><p><b>发生了什么</b> 2.1 采用 Qwen Research License，仅限研究和评估用途。2511 采用 Apache 2.0。</p><div class="talk anim"><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（讲解）"><div class="bub"><span class="nm">博士</span><span class="tx">制作模型的一方对发布条件作了不同规定。需要判断时，请直接查看原文。</span></div></div><div class="line pop"><img src="assets/chars/teacher_e07.webp" alt="作画老师（讲解）"><div class="bub"><span class="nm">作画老师</span><span class="tx">这个局限与绘画能力无关，但却是最需要先确认的。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e20.webp" alt="算盘宝（汗）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">画得好看的话，不就可以卖了吗？</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e23.webp" alt="果蝇（发愣）"><div class="bub"><span class="nm">果蝇</span><span class="tx">不行。</span></div></div></div><p><b>为什么会这样</b> 不同模型的发布条件不同。</p><p><b>怎么减少</b> 商用图片用 2511 或 GPT 生成，2.1 用于非商用解说与评估。</p></div>
+<div class="box orange"><h4>AI 的结果，直接相信可以吗？</h4><p>AI 说“本地模型只要附上参考图就会更准确”。这篇的结果与之相符吗？</p><details><summary>查看答案</summary><p>只对一半。长相（发色、眼镜）变准确了，但附上设定表后，2511 照搬了画风，2.1 照搬了排布（局限 1）。</p></details></div>
+<div class="box "><h4>注意事项</h4><p>原因说明是基于本服务器上的结果做的推测。并非确认了模型内部实际发生了什么。</p></div>
+<div class="quiz" data-exp="시트의 여러 모습 배치를 따라 그리는 것이 원인이므로 참고 그림을 바꿉니다."><b>确认小测验</b><p>减少同一人物多次出现问题最直接的方法是？</p><button type="button" data-ok="0">增加步数</button><button type="button" data-ok="1">不用设定表，改用只画了一个人的全身图作参考</button><button type="button" data-ok="0">增大画的尺寸</button><div class="fb"></div></div>
+<div class="quiz" data-exp="크기를 늘리고 줄이는 과정에서 잡티가 생기므로 크기를 맞춥니다."><b>确认小测验</b><p>编辑时减少杂点的方法是？</p><button type="button" data-ok="1">保持底图原尺寸</button><button type="button" data-ok="0">减少候选</button><button type="button" data-ok="0">增加参考图</button><div class="fb"></div></div></section>
+<section id="sum"><h2>总结</h2><div class="tblwrap"><table class="tbl"><tr><th>汇总</th><th>局限</th><th>首先要做的事</th></tr>
+<tr><td>参考图</td><td>1 照表画 · 2 构图 · 3 身体被切 · 5 表情</td><td>换成只画一人的全身参考图</td></tr><tr><td>提示词</td><td>4 道具 · 7 文字</td><td>重要指令放前面，文字在页面上处理</td></tr>
+<tr><td>工具</td><td>6 杂点 · 8 每次不同 · 9 时间</td><td>对齐尺寸、多张候选、拆分套件</td></tr><tr><td>用途</td><td>10 许可证</td><td>商用用 2511·GPT</td></tr></table></div>
+<div class="talk anim"><div class="line pop"><img src="assets/chars/doctor_e01.webp" alt="博士（开心）"><div class="bub"><span class="nm">博士</span><span class="tx">了解了局限，现在来决定每张画该送到哪里吧。</span></div></div><div class="line pop"><img src="assets/chars/teacher_e19.webp" alt="作画老师（闪亮）"><div class="bub"><span class="nm">作画老师</span><span class="tx">每种图都有合适的画室。<a href="04_choose.html">去第4部分</a></span></div></div></div></section><section id="kg"><h2>知识索引</h2><ul class="kg"><li><b>Concept</b> · 照搬参考图 — 2511 照搬画风，2.1 照搬排布</li><li><b>Method</b> · 本地专用参考图 — 只有一个人的全身·半身图</li><li><b>Method</b> · 只改构图 — 附上全身图一张，生成半身</li><li><b>Concept</b> · 许可 — 2.1 仅限研究与评估用途。</li><li><b>OpenQuestion</b> · 原因推测 — 未在模型内部确认</li></ul></section><section id="export"><h2>本体·文献包</h2><p class="lead">可以复制下面的 JSON-LD 放入其他索引中。</p><details><summary>查看数据包</summary><pre>{
+ &quot;@context&quot;: &quot;https://schema.org&quot;,
+ &quot;@type&quot;: &quot;LearningResource&quot;,
+ &quot;name&quot;: &quot;第3部 · 本地的10个局限&quot;,
+ &quot;inLanguage&quot;: &quot;zh&quot;,
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;Ahn Sangsun&quot;
+ },
+ &quot;about&quot;: [
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;参考图临摹&quot;,
+   &quot;description&quot;: &quot;2511仿画风，2.1仿构图&quot;,
+   &quot;additionalType&quot;: &quot;Concept&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;仅本地的参考图&quot;,
+   &quot;description&quot;: &quot;只有一个人物的全身或半身图&quot;,
+   &quot;additionalType&quot;: &quot;Method&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;只改构图&quot;,
+   &quot;description&quot;: &quot;贴上一张全身图来制作半身图&quot;,
+   &quot;additionalType&quot;: &quot;Method&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;许可&quot;,
+   &quot;description&quot;: &quot;2.1仅限研究与评估用途&quot;,
+   &quot;additionalType&quot;: &quot;Concept&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;原因推测&quot;,
+   &quot;description&quot;: &quot;并非在模型内部确认的结果&quot;,
+   &quot;additionalType&quot;: &quot;OpenQuestion&quot;
+  }
+ ]
+}</pre></details><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "3부 · 로컬의 한계 10가지",
+ "inLanguage": "ko",
+ "author": {
+  "@type": "Person",
+  "name": "안상선"
+ },
+ "about": [
+  {
+   "@type": "DefinedTerm",
+   "name": "참고 그림 베끼기",
+   "description": "2511은 화풍, 2.1은 배치를 따라 그림",
+   "additionalType": "Concept"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "로컬 전용 참고 그림",
+   "description": "한 명만 있는 전신·바스트 그림",
+   "additionalType": "Method"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "구도만 바꾸기",
+   "description": "전신 한 장을 붙여 바스트를 만듦",
+   "additionalType": "Method"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "라이선스",
+   "description": "2.1은 연구·평가 목적",
+   "additionalType": "Concept"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "원인 추정",
+   "description": "모델 내부에서 확인한 것은 아님",
+   "additionalType": "OpenQuestion"
+  }
+ ]
+}</script></section></main>
+<footer><div class="wrap"><p>撰文 · Ahn Sangsun（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a></p><p>来源 · Qwen-Image-Edit-2511（Apache 2.0）、Qwen-Image-2.1（Qwen Research License，仅限研究与评估用途）、ComfyUI。对比图共248张（2511 124张 + 2.1 124张）是在 2026-12-12·12-17 用会员服务器（RTX 5060 Ti 16GB）生成的实际结果，图下说明依据实际图片撰写。时间为 log 记录的实测值，内存条中“一次性加载”为简化计算。练习册的判定标准是根据该服务器上的结果得出的示例值。</p></div></footer>
+<script>window.LAB={"S25": {"n": 124, "mean": 47.5, "mn": 36.2, "mx": 50.0, "total": 98, "one": 36.3, "two": 49.7, "n1": 20, "n2": 104}, "S21": {"n": 124, "mean": 45.2, "mn": 30.4, "mx": 56.5, "total": 93, "one": 33.1, "two": 47.5, "n1": 20, "n2": 104}, "CNT": {"sheet": 24, "cut_float": 9, "prop_drop": 7, "face_color": 2, "color_swatch": 2}, "GBs": {"unet": 7.26, "clip": 9.35, "vae": 0.68}, "GBsum": 17.28, "GBb": {"unet": 7256783064, "clip": 9350798360, "vae": 675509688}};</script><script src="assets/panels.js"></script><script src="assets/credits.js" defer></script></body></html>

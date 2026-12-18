@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "04_choose.html", "en": "04_choose.en.html", "zh": "04_choose.zh.html", "ja": "04_choose.ja.html", "uz": "04_choose.uz.html", "ru": "04_choose.ru.html", "vi": "04_choose.vi.html"}, "cur": "zh", "auto": true, "key": "drawing_lab_local_qwen21_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4 部 · 何时用本地，何时用 GPT — 绘图研究室 · 本地绘画篇</title><meta name="description" content="按用途、人物数、文字、数量判断本地或 GPT 的流程图动画">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="4 部 · 何时用本地，何时用 GPT"><meta property="og:description" content="按用途、人物数、文字、数量判断本地或 GPT 的流程图动画"><meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_local_qwen21/assets/og/cover_04.jpg">
+<link rel="stylesheet" href="assets/series.css"><link rel="stylesheet" href="assets/lab.css"><link rel="alternate" hreflang="ko" href="04_choose.html"><link rel="alternate" hreflang="en" href="04_choose.en.html"><link rel="alternate" hreflang="zh-CN" href="04_choose.zh.html"><link rel="alternate" hreflang="ja" href="04_choose.ja.html"><link rel="alternate" hreflang="uz" href="04_choose.uz.html"><link rel="alternate" hreflang="ru" href="04_choose.ru.html"><link rel="alternate" hreflang="vi" href="04_choose.vi.html"><link rel="alternate" hreflang="x-default" href="04_choose.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<div id="prog"></div><nav class="top"><div class="row"><a class="logo" href="index.html">绘图实验室 <i>· 本地绘图篇</i></a><div class="links"><a href="#s1">第 1 步</a><a href="#s2">第 2 步</a><a href="#sum">小结</a><a href="index.html">目录</a><a href="practice/index.html">下一页 →</a></div></div></nav><div class="cover"><div class="frame"><img class="art" src="assets/img/cover/cover_04.webp" width="1600" height="900" alt="Haru·西娅·茉雅把一人图和四人图卡片分别放进服务器的篮子和云灯的篮子，博士拿着卡片苦恼的像素画"></div></div><main class="wrap"><header class="hero"><span class="kicker">第 4 部 · 选择工具</span><h1>4 部 · 何时用本地，何时用 GPT</h1><p class="lead">倒过来看第 3 部的局限，就是选择工具的标准。</p><p class="byline">撰文 · 安相善（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者介绍</a> · 2026-12-17 · v1.0</p></header>
+<section id="three"><div class="box teal"><h4>初次来访者 — 三句话看懂本页</h4><ol><li><b>是什么</b> · 每张图该发往本地还是 GPT 的标准</li><li><b>为什么要懂</b> · 发错了就要重画、重新检查，花的时间更多</li><li><b>用在哪</b> · 在图单的每一行写下引擎时</li></ol>
+<p class="lead">不懂命令和公式也能读完。命令只放在折叠框里。</p><details><summary>术语与缩写</summary><ul><li><b>本地</b> — 不用网络服务，直接在我自己的电脑上运行</li><li><b>引擎（模型）</b> — 负责画图的核心文件。本篇涉及 2511 和 2.1 两种</li><li><b>2511</b> — Qwen-Image-Edit-2511。2025 年末发布的编辑模型，可用于商业（Apache 2.0）</li><li><b>2.1</b> — Qwen-Image-2.1。生成与编辑合一的新模型，仅限研究·评估用途</li><li><b>ComfyUI</b> — 运行图像模型的免费程序。本篇中不用界面，只在命令窗口发送请求</li><li><b>参考图</b> — 为了告诉模型人物长相而一起附上的图片。设定表是把多个方向的样子与色板集中在一张图里</li><li><b>种子（seed）</b> — 决定同一句话会生成什么图的编号。种子相同，就会生成相同的图</li><li><b>步数</b> — 把图从模糊逐步细化的次数</li><li><b>显存（VRAM）</b> — 显卡内的工作台。本服务器为 16GB</li><li><b>1:1 对比</b> — 文字、参考图、种子、尺寸全部相同，只换一个引擎进行的对比</li></ul></details></div></section>
+<section id="task"><h2>本次作业</h2><div class="talk anim"><div class="line pop"><img src="assets/chars/doctor_e01.webp" alt="博士（开心）"><div class="bub"><span class="nm">博士</span><span class="tx">我们来定下下一期 40 张图该发往哪里。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="算盘宝（闪亮）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">全部本地！免费才是真理。</span></div></div><div class="line pop"><img src="assets/chars/teacher_e07.webp" alt="作画老师（讲解）"><div class="bub"><span class="nm">画师老师</span><span class="tx">免费颜料如果和画面不合，最后还是得重画。</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e07.webp" alt="果蝇（解说）"><div class="bub"><span class="nm">果蝇</span><span class="tx">先按用途筛，再看画面。</span></div></div></div></section>
+<section id="s1"><h2>步骤 1 · 先问用途</h2><div class="tags"><span class="tag">标准：是否商用</span><span class="tag">日常：借来的书</span></div><div class="box teal"><h4>为什么先看用途</h4><p>无论画得多好，用在不能用的地方都会出问题。所以首先问“是否商用”。若是商用，就去掉 2.1，从 2511 或 GPT 中选。<b>简单说</b>：图书馆的书能读，却不能卖。</p></div><div class="talk anim"><div class="line pop"><img src="assets/chars/doctor_e09.webp" alt="博士（思考）"><div class="bub"><span class="nm">博士</span><span class="tx">用 2.1 做卖的海报可以吗？</span></div></div><div class="line pop"><img src="assets/chars/teacher_e19.webp" alt="作画老师（闪亮）"><div class="bub"><span class="nm">画师老师</span><span class="tx">只看图的话，2.1 的线条很漂亮，确实诱人。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="算盘宝（闪亮）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">漂亮就该卖！我来帮你贴价签。</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e23.webp" alt="果蝇（发愣）"><div class="bub"><span class="nm">果蝇</span><span class="tx">先看许可证。2.1 仅限研究·评估用途。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e14.webp" alt="算盘宝（不好意思）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">……价签我撕掉。</span></div></div></div><div class="box blue"><h4>解读</h4><p>① 用途是第一道筛子。② 再看人物数、文字、数量。③ 操作要点：在图单每一行写清用途。</p></div><div class="box orange"><h4>AI 的结果，直接相信可以吗？</h4><p>AI 说“开源就能随便用”。对吗？</p><details><summary>查看答案</summary><p>不对。即使公开，各许可证允许的范围也不同。2.1 仅限研究与评估用途。</p></details></div><div class="box "><h4>注意事项</h4><p>本页不做法律判断。请以许可证原文为准。</p></div><div class="quiz" data-exp="2.1은 연구·평가 목적에 한합니다."><b>确认小测验</b><p>哪种组合可用于卖的图？</p><button type="button" data-ok="0">2.1</button><button type="button" data-ok="1">2511 或 GPT</button><button type="button" data-ok="0">随便哪个</button><div class="fb"></div></div></section><section id="s2"><h2>步骤 2 · 按人物数、文字、数量筛选</h2><div class="tags"><span class="tag">标准：3 人以上、文字、数量</span><span class="tag">日常：按行李大小选快递</span></div><div class="box teal"><h4>为什么是这三项</h4><p>第 3 部的局限在特定场景中反复出现：人物多时、需要文字时、数量必须准确时。所以这类场景一开始就发往 GPT。<b>简单说</b>：大件行李直接走货运快递。</p></div><div class="talk anim"><div class="line pop"><img src="assets/chars/teacher_e07.webp" alt="作画老师（讲解）"><div class="bub"><span class="nm">画师老师</span><span class="tx">人物超过三个，脸就容易混在一起。画画的人也觉得合照最难画。</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="博士（讲解）"><div class="bub"><span class="nm">博士</span><span class="tx">本地的参考图越多越慢，照搬参考的情况也增加了（第 3 部局限 1·9）。</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="算盘宝（闪亮）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">免费就全用本地！合照也是！</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇（思考）"><div class="bub"><span class="nm">果蝇</span><span class="tx">放进流程图试试。四个人的图会去哪？</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e24.webp" alt="算盘宝（震惊）"><div class="bub"><span class="nm">算盘宝</span><span class="tx">……去 GPT 了。</span></div></div></div><div class="panel" id="p-tree"><div class="ttl">动画 · 这张图去哪？（判定流程图）</div>
+<div class="ctrl env"><label><input type="checkbox" name="com"> 用于商用</label></div>
+<div class="ctrl me"><label>人物数 <select name="p"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>参考图 <select name="r"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label><input type="checkbox" name="txt"> 图中文字必不可少</label><label><input type="checkbox" name="cnt"> 数量必须准确</label><label><input type="checkbox" name="pix"> 16 位像素封面</label></div>
+<svg viewBox="0 0 960 300" class="flowsvg" role="img" aria-label="依次询问用途、人物数、文字与数量的判定流程图">
+<g class="tn" id="tq1"><rect x="20" y="20" width="200" height="56" rx="12"/><text x="120" y="54" text-anchor="middle">① 是否商用？</text></g>
+<g class="tn" id="tq2"><rect x="270" y="20" width="220" height="56" rx="12"/><text x="380" y="54" text-anchor="middle">② 人物 3 人以上？参考图 4 张以上？</text></g>
+<g class="tn" id="tq3"><rect x="540" y="20" width="220" height="56" rx="12"/><text x="650" y="54" text-anchor="middle">③ 文字·数量·像素封面？</text></g>
+<g class="tn end" id="tgpt"><rect x="560" y="200" width="180" height="60" rx="14"/><text x="650" y="236" text-anchor="middle">GPT</text></g>
+<g class="tn end" id="t21"><rect x="790" y="20" width="150" height="56" rx="14"/><text x="865" y="54" text-anchor="middle">本地 2.1</text></g>
+<g class="tn end" id="t25"><rect x="790" y="120" width="150" height="56" rx="14"/><text x="865" y="154" text-anchor="middle">本地 2511</text></g>
+<path class="te" id="e12" d="M220 48 L270 48"/><path class="te" id="e23" d="M490 48 L540 48"/><path class="te" id="e3a" d="M760 48 L790 48"/><path class="te" id="e3b" d="M760 60 C 780 100, 780 140, 790 148"/>
+<path class="te" id="e2g" d="M380 76 C 380 200, 480 230, 560 230"/><path class="te" id="e3g" d="M650 76 L650 200"/>
+<text x="232" y="40" class="tl">否则</text><text x="500" y="40" class="tl">否则</text><text x="388" y="170" class="tl">是</text><text x="658" y="150" class="tl">是</text><text x="770" y="118" class="tl">商用</text></svg>
+<div class="readout" id="tree-out"></div><div class="talk" id="tree-talk"></div></div><div class="box blue"><h4>解读</h4><p>① 商用、人物 3 人以上、参考图 4 张以上、文字、精确数量、像素封面，都走 GPT。② 其余 1～2 人的场景，本地 2.1 不花钱即可满足。③ 操作要点：用本地时，参考图只用一人的。</p></div><div class="box orange"><h4>AI 的结果，直接相信可以吗？</h4><p>AI 说“4 人场景也可以用本地多抽几次”。如果这样呢？</p><details><summary>查看答案</summary><p>虽然能抽，但脸容易混在一起，检查时间也更长。一开始就发往 GPT 反而更快。</p></details></div><div class="box "><h4>注意事项</h4><p>这个标准是基于本服务器和这两个引擎的结果所定的示例。模型更换后请重新确认。</p></div><div class="quiz" data-exp="1~2명, 글자 없음, 비상업 장면이 로컬에 맞습니다."><b>确认小测验</b><p>哪种场景适合发往本地 2.1？</p><button type="button" data-ok="1">一人、无文字、非商用</button><button type="button" data-ok="0">四人合照</button><button type="button" data-ok="0">文字很多的黑板</button><div class="fb"></div></div></section>
+<section id="sum"><h2>小结 — 选择顺序</h2><ol><li>商用则排除 2.1 → 2511 或 GPT</li><li>人物 3 人以上·参考图 4 张以上 → GPT</li><li>图中文字·精确数量·16 位像素封面 → GPT</li><li>其余 → 本地 2.1（单人参考图，备选 2～3 张）</li></ol>
+<div class="talk anim"><div class="line pop"><img src="assets/chars/doctor_e01.webp" alt="博士（开心）"><div class="bub"><span class="nm">博士</span><span class="tx">亲手挑几次，才会熟悉。</span></div></div><div class="line pop"><img src="assets/chars/teacher_e19.webp" alt="作画老师（闪亮）"><div class="bub"><span class="nm">画师老师</span><span class="tx">订单已经堆起来了。<a href="practice/index.html">去实战练习场</a></span></div></div></div></section><section id="kg"><h2>知识索引</h2><ul class="kg"><li><b>Method</b> · 选择工具的顺序 — 用途 → 人物数 → 文字·数量</li><li><b>Application</b> · 图单的引擎标注 — 每行写 engine 值</li><li><b>Analogy</b> · 选快递 — 按行李大小选快递种类</li></ul></section><section id="export"><h2>本体·文献包</h2><p class="lead">可以复制下面的 JSON-LD 放入其他索引中。</p><details><summary>查看数据包</summary><pre>{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "4 部 · 何时用本地，何时用 GPT",
+ "inLanguage": "zh",
+ "author": {
+  "@type": "Person",
+  "name": "Ahn Sangsun"
+ },
+ "about": [
+  {
+   "@type": "DefinedTerm",
+   "name": "选择工具的顺序",
+   "description": "用途 → 人物数 → 文字·数量",
+   "additionalType": "Method"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "图单引擎标注",
+   "description": "每行写 engine 值",
+   "additionalType": "Application"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "选快递",
+   "description": "按行李大小选快递种类",
+   "additionalType": "Analogy"
+  }
+ ]
+}</pre></details><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "4부 · 언제 로컬, 언제 GPT",
+ "inLanguage": "ko",
+ "author": {
+  "@type": "Person",
+  "name": "안상선"
+ },
+ "about": [
+  {
+   "@type": "DefinedTerm",
+   "name": "도구 고르기 순서",
+   "description": "용도 → 인물 수 → 글자·개수",
+   "additionalType": "Method"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "꾸러미 엔진 표기",
+   "description": "줄마다 engine 값",
+   "additionalType": "Application"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "택배 고르기",
+   "description": "짐 크기로 택배 종류를 고름",
+   "additionalType": "Analogy"
+  }
+ ]
+}</script></section></main>
+<footer><div class="wrap"><p>撰文 · Ahn Sangsun（M-Robo 公司 CEO） · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a></p><p>来源 · Qwen-Image-Edit-2511（Apache 2.0）、Qwen-Image-2.1（Qwen Research License，仅限研究与评估用途）、ComfyUI。对比图共248张（2511 124张 + 2.1 124张）是在 2026-12-12·12-17 用会员服务器（RTX 5060 Ti 16GB）生成的实际结果，图下说明依据实际图片撰写。时间为 log 记录的实测值，内存条中“一次性加载”为简化计算。练习册的判定标准是根据该服务器上的结果得出的示例值。</p></div></footer>
+<script>window.LAB={"S25": {"n": 124, "mean": 47.5, "mn": 36.2, "mx": 50.0, "total": 98, "one": 36.3, "two": 49.7, "n1": 20, "n2": 104}, "S21": {"n": 124, "mean": 45.2, "mn": 30.4, "mx": 56.5, "total": 93, "one": 33.1, "two": 47.5, "n1": 20, "n2": 104}, "CNT": {"sheet": 24, "cut_float": 9, "prop_drop": 7, "face_color": 2, "color_swatch": 2}, "GBs": {"unet": 7.26, "clip": 9.35, "vae": 0.68}, "GBsum": 17.28, "GBb": {"unet": 7256783064, "clip": 9350798360, "vae": 675509688}};</script><script src="assets/panels.js"></script><script src="assets/credits.js" defer></script></body></html>

@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "04_choose.html", "en": "04_choose.en.html", "zh": "04_choose.zh.html", "ja": "04_choose.ja.html", "uz": "04_choose.uz.html", "ru": "04_choose.ru.html", "vi": "04_choose.vi.html"}, "cur": "en", "auto": true, "key": "drawing_lab_local_qwen21_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Part 4 · When Local, When GPT — Drawing Lab · Local Drawing</title><meta name="description" content="Animated flowchart judging whether to use local or GPT by purpose, number of people, text, and count">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6"><meta property="og:title" content="Part 4 · When Local, When GPT"><meta property="og:description" content="Animated flowchart judging whether to use local or GPT by purpose, number of people, text, and count"><meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_local_qwen21/assets/og/cover_04.jpg">
+<link rel="stylesheet" href="assets/series.css"><link rel="stylesheet" href="assets/lab.css"><link rel="alternate" hreflang="ko" href="04_choose.html"><link rel="alternate" hreflang="en" href="04_choose.en.html"><link rel="alternate" hreflang="zh-CN" href="04_choose.zh.html"><link rel="alternate" hreflang="ja" href="04_choose.ja.html"><link rel="alternate" hreflang="uz" href="04_choose.uz.html"><link rel="alternate" hreflang="ru" href="04_choose.ru.html"><link rel="alternate" hreflang="vi" href="04_choose.vi.html"><link rel="alternate" hreflang="x-default" href="04_choose.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<div id="prog"></div><nav class="top"><div class="row"><a class="logo" href="index.html">Drawing Lab <i>· Local Image Edition</i></a><div class="links"><a href="#s1">Step 1</a><a href="#s2">Step 2</a><a href="#sum">Summary</a><a href="index.html">Contents</a><a href="practice/index.html">Next →</a></div></div></nav><div class="cover"><div class="frame"><img class="art" src="assets/img/cover/cover_04.webp" width="1600" height="900" alt="Pixel art of Haru, Sia, and Moa putting one-person and four-person cards into a server basket and a cloud-lamp basket, while the Doctor ponders the cards"></div></div><main class="wrap"><header class="hero"><span class="kicker">Part 4 · Choosing a Tool</span><h1>Part 4 · When Local, When GPT</h1><p class="lead">Read the limits of Part 3 backwards and they become the criteria for choosing a tool.</p><p class="byline">Written by Ahn Sangsun (CEO, M-Robo Inc.) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About the author</a> · 2026-12-17 · v1.0</p></header>
+<section id="three"><div class="box teal"><h4>If this is your first visit — this page in three lines</h4><ol><li><b>What</b> · The criteria for deciding whether each picture goes to local or GPT</li><li><b>Why it matters</b> · Sending the wrong one means redrawing and checking takes longer</li><li><b>Where it's used</b> · When writing the engine for each line of the order sheet</li></ol>
+<p class="lead">You can read to the end without knowing commands or formulas. Commands appear only in the collapsible boxes.</p><details><summary>Glossary of words and abbreviations</summary><ul><li><b>Local</b> — running it directly on your own computer instead of using an internet service</li><li><b>Engine (model)</b> — the core file of the program that draws images. This part uses two: 2511 and 2.1</li><li><b>2511</b> — Qwen-Image-Edit-2511. An editing model released at the end of 2025, usable commercially (Apache 2.0)</li><li><b>2.1</b> — Qwen-Image-2.1. A new model that handles both generation and editing, for research and evaluation only</li><li><b>ComfyUI</b> — a free program that runs image models. In this part we send requests from a command window instead of its screen</li><li><b>Reference image</b> — an image attached to show a character's appearance. A settings sheet is one image gathering views from several angles and color swatches</li><li><b>Seed</b> — a number that determines which image comes out from the same sentence. The same seed gives the same image again</li><li><b>Step count</b> — how many times the image is refined from blurry to sharp</li><li><b>Graphics memory (VRAM)</b> — the workbench inside the graphics card. This server has 16GB</li><li><b>1:1 comparison</b> — a comparison where the sentence, reference image, seed, and size are all kept identical and only the engine is changed</li></ul></details></div></section>
+<section id="task"><h2>Today's assignment</h2><div class="talk anim"><div class="line pop"><img src="assets/chars/doctor_e01.webp" alt="Doctor (joyful)"><div class="bub"><span class="nm">Doctor</span><span class="tx">Let's decide where the 40 pictures in the next part should go.</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="AbaBot (sparkling)"><div class="bub"><span class="nm">AbaBot</span><span class="tx">All local! Free is the truth.</span></div></div><div class="line pop"><img src="assets/chars/teacher_e07.webp" alt="Illustrator (explaining)"><div class="bub"><span class="nm">Artist Sensei</span><span class="tx">Even free paint gets redrawn if it doesn't fit the picture.</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e07.webp" alt="Fruit Fly Researcher (explains)"><div class="bub"><span class="nm">Fruit Fly</span><span class="tx">Filter by purpose first, then look at the scene.</span></div></div></div></section>
+<section id="s1"><h2>Step 1 · Ask the purpose first</h2><div class="tags"><span class="tag">Criterion: commercial?</span><span class="tag">Everyday: a borrowed book</span></div><div class="box teal"><h4>Why purpose comes first</h4><p>No matter how good a picture is, using it where it isn't allowed is a problem. So the first question is "is it commercial?" If it is, drop 2.1 and choose 2511 or GPT. <b>Simply put</b>, you can read a library book, but you can't sell it.</p></div><div class="talk anim"><div class="line pop"><img src="assets/chars/doctor_e09.webp" alt="Doctor (thinking)"><div class="bub"><span class="nm">Doctor</span><span class="tx">Can I make a poster for sale with 2.1?</span></div></div><div class="line pop"><img src="assets/chars/teacher_e19.webp" alt="Illustrator (sparkling)"><div class="bub"><span class="nm">Artist Sensei</span><span class="tx">Just looking at the picture, 2.1's lines are tempting.</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="AbaBot (sparkling)"><div class="bub"><span class="nm">AbaBot</span><span class="tx">Pretty means we sell it! I'll stick a price tag on it.</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e23.webp" alt="Fruit Fly (uneasy)"><div class="bub"><span class="nm">Fruit Fly</span><span class="tx">License first. 2.1 is for research and evaluation.</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e14.webp" alt="AbaBot (embarrassed)"><div class="bub"><span class="nm">AbaBot</span><span class="tx">…I'll take the price tag down.</span></div></div></div><div class="box blue"><h4>Explanation</h4><p>① Purpose is the first filter. ② Then look at the number of people, text, and count. ③ Work tip: write the purpose on each line of the order sheet.</p></div><div class="box orange"><h4>AI answer — can I just use it as is?</h4><p>An AI said "it's open source, so you can use it anywhere." Is that right?</p><details><summary>See the answer</summary><p>No. Even if it's public, each license allows different uses. 2.1 is limited to research and evaluation.</p></details></div><div class="box "><h4>Caveat</h4><p>This page does not make legal judgments. Read the license text yourself to decide.</p></div><div class="quiz" data-exp="2.1은 연구·평가 목적에 한합니다."><b>Check quiz</b><p>Which combination can be used for pictures for sale?</p><button type="button" data-ok="0">2.1</button><button type="button" data-ok="1">2511 or GPT</button><button type="button" data-ok="0">Any of them</button><div class="fb"></div></div></section><section id="s2"><h2>Step 2 · Filter by number of people, text, and count</h2><div class="tags"><span class="tag">Criterion: 3+ people, text, count</span><span class="tag">Everyday: choosing a courier by package size</span></div><div class="box teal"><h4>Why these three</h4><p>The limits of Part 3 keep showing up in certain scenes: when there are many people, when text is needed, and when the count must be exact. So these scenes go to GPT from the start. <b>Simply put</b>, a big package goes straight to a freight courier.</p></div><div class="talk anim"><div class="line pop"><img src="assets/chars/teacher_e07.webp" alt="Illustrator (explaining)"><div class="bub"><span class="nm">Artist Sensei</span><span class="tx">Once there are more than three people, faces tend to blend together. Even painters find group pictures hardest.</span></div></div><div class="line pop"><img src="assets/chars/doctor_e07.webp" alt="Doctor (explaining)"><div class="bub"><span class="nm">Doctor</span><span class="tx">Local gets slower as you attach more reference images, and copying the sheet increased (Part 3 limits 1 and 9).</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e19.webp" alt="AbaBot (sparkling)"><div class="bub"><span class="nm">AbaBot</span><span class="tx">It's free, so everything local! Group photos too!</span></div></div><div class="line pop"><img src="assets/chars/fruitfly_e09.webp" alt="Fruit Fly (thinking)"><div class="bub"><span class="nm">Fruit Fly</span><span class="tx">Put it in the flowchart. Where does a four-person scene go?</span></div></div><div class="line pop"><img src="assets/chars/jupanbot_e24.webp" alt="AbaBot (shock)"><div class="bub"><span class="nm">AbaBot</span><span class="tx">…It goes to GPT.</span></div></div></div><div class="panel" id="p-tree"><div class="ttl">Animation · Where does this picture go? (decision flowchart)</div>
+<div class="ctrl env"><label><input type="checkbox" name="com"> Used commercially</label></div>
+<div class="ctrl me"><label>Number of people <select name="p"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Reference images <select name="r"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label><input type="checkbox" name="txt"> Text in the picture is needed</label><label><input type="checkbox" name="cnt"> Exact count required</label><label><input type="checkbox" name="pix"> 16-bit pixel cover</label></div>
+<svg viewBox="0 0 960 300" class="flowsvg" role="img" aria-label="A decision flowchart asking in order about purpose, number of people, and text and count">
+<g class="tn" id="tq1"><rect x="20" y="20" width="200" height="56" rx="12"/><text x="120" y="54" text-anchor="middle">① Commercial?</text></g>
+<g class="tn" id="tq2"><rect x="270" y="20" width="220" height="56" rx="12"/><text x="380" y="54" text-anchor="middle">② 3+ people · 4+ reference images?</text></g>
+<g class="tn" id="tq3"><rect x="540" y="20" width="220" height="56" rx="12"/><text x="650" y="54" text-anchor="middle">③ Text, count, or pixel cover?</text></g>
+<g class="tn end" id="tgpt"><rect x="560" y="200" width="180" height="60" rx="14"/><text x="650" y="236" text-anchor="middle">GPT</text></g>
+<g class="tn end" id="t21"><rect x="790" y="20" width="150" height="56" rx="14"/><text x="865" y="54" text-anchor="middle">Local 2.1</text></g>
+<g class="tn end" id="t25"><rect x="790" y="120" width="150" height="56" rx="14"/><text x="865" y="154" text-anchor="middle">Local 2511</text></g>
+<path class="te" id="e12" d="M220 48 L270 48"/><path class="te" id="e23" d="M490 48 L540 48"/><path class="te" id="e3a" d="M760 48 L790 48"/><path class="te" id="e3b" d="M760 60 C 780 100, 780 140, 790 148"/>
+<path class="te" id="e2g" d="M380 76 C 380 200, 480 230, 560 230"/><path class="te" id="e3g" d="M650 76 L650 200"/>
+<text x="232" y="40" class="tl">Otherwise</text><text x="500" y="40" class="tl">Otherwise</text><text x="388" y="170" class="tl">Yes</text><text x="658" y="150" class="tl">Yes</text><text x="770" y="118" class="tl">Commercial</text></svg>
+<div class="readout" id="tree-out"></div><div class="talk" id="tree-talk"></div></div><div class="box blue"><h4>Explanation</h4><p>① Commercial · 3+ people · 4+ reference images · text · exact count · pixel cover belong on the GPT side. ② The rest, scenes with 1–2 people, are handled well by local 2.1 at no cost. ③ Tip: when going local, use a single-person reference image.</p></div><div class="box orange"><h4>AI answer — can I just use it as is?</h4><p>What if an AI said "you can run a four-person scene locally several times"?</p><details><summary>See the answer</summary><p>You can, but faces tend to blend and checking takes longer. Sending it to GPT from the start is faster.</p></details></div><div class="box "><h4>Caveat</h4><p>The criteria are an example based on results from this server and these two engines. Check again when the models change.</p></div><div class="quiz" data-exp="1~2명, 글자 없음, 비상업 장면이 로컬에 맞습니다."><b>Check quiz</b><p>Which scene is good to send to local 2.1?</p><button type="button" data-ok="1">One person, no text, non-commercial</button><button type="button" data-ok="0">Group picture with four people</button><button type="button" data-ok="0">Blackboard with lots of text</button><div class="fb"></div></div></section>
+<section id="sum"><h2>Summary — order of choosing</h2><ol><li>If commercial, exclude 2.1 → 2511 or GPT</li><li>3+ people or 4+ reference images → GPT</li><li>Text in the picture, exact count, or 16-bit pixel cover → GPT</li><li>Everything else → local 2.1 (single-person reference image, 2–3 candidates)</li></ol>
+<div class="talk anim"><div class="line pop"><img src="assets/chars/doctor_e01.webp" alt="Doctor (joyful)"><div class="bub"><span class="nm">Doctor</span><span class="tx">You only get a feel for it by choosing yourself.</span></div></div><div class="line pop"><img src="assets/chars/teacher_e19.webp" alt="Illustrator (sparkling)"><div class="bub"><span class="nm">Artist Sensei</span><span class="tx">Order sheets are piling up. <a href="practice/index.html">To the practice room</a></span></div></div></div></section><section id="kg"><h2>Knowledge index</h2><ul class="kg"><li><b>Method</b> · Order for choosing a tool — purpose → number of people → text and count</li><li><b>Application</b> · Engine notation on the order sheet — engine value on each line</li><li><b>Analogy</b> · Choosing a courier — pick the courier type by package size</li></ul></section><section id="export"><h2>Ontology & bibliography package</h2><p class="lead">You can copy the JSON-LD below into another index.</p><details><summary>View package</summary><pre>{
+ &quot;@context&quot;: &quot;https://schema.org&quot;,
+ &quot;@type&quot;: &quot;LearningResource&quot;,
+ &quot;name&quot;: &quot;Part 4 · When Local, When GPT&quot;,
+ &quot;inLanguage&quot;: &quot;en&quot;,
+ &quot;author&quot;: {
+  &quot;@type&quot;: &quot;Person&quot;,
+  &quot;name&quot;: &quot;Ahn Sangsun&quot;
+ },
+ &quot;about&quot;: [
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;Order for Choosing a Tool&quot;,
+   &quot;description&quot;: &quot;Purpose → number of people → text and count&quot;,
+   &quot;additionalType&quot;: &quot;Method&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;Engine Notation on Order Sheet&quot;,
+   &quot;description&quot;: &quot;engine value on each line&quot;,
+   &quot;additionalType&quot;: &quot;Application&quot;
+  },
+  {
+   &quot;@type&quot;: &quot;DefinedTerm&quot;,
+   &quot;name&quot;: &quot;Choosing a Courier&quot;,
+   &quot;description&quot;: &quot;Pick the courier type by package size&quot;,
+   &quot;additionalType&quot;: &quot;Analogy&quot;
+  }
+ ]
+}</pre></details><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "LearningResource",
+ "name": "4부 · 언제 로컬, 언제 GPT",
+ "inLanguage": "ko",
+ "author": {
+  "@type": "Person",
+  "name": "안상선"
+ },
+ "about": [
+  {
+   "@type": "DefinedTerm",
+   "name": "도구 고르기 순서",
+   "description": "용도 → 인물 수 → 글자·개수",
+   "additionalType": "Method"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "꾸러미 엔진 표기",
+   "description": "줄마다 engine 값",
+   "additionalType": "Application"
+  },
+  {
+   "@type": "DefinedTerm",
+   "name": "택배 고르기",
+   "description": "짐 크기로 택배 종류를 고름",
+   "additionalType": "Analogy"
+  }
+ ]
+}</script></section></main>
+<footer><div class="wrap"><p>Written by Ahn Sangsun (CEO, M-Robo Inc.) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About the author</a></p><p>출처 · Qwen-Image-Edit-2511(Apache 2.0), Qwen-Image-2.1(Qwen Research License — 연구·평가 목적), ComfyUI. 비교 그림 248장(2511 124장 + 2.1 124장)은 2026-12-12·12-17 회원님 서버(RTX 5060 Ti 16GB)에서 만든 실제 결과이며, 그림 아래 설명은 실제 그림에 맞춰 적었습니다. 시간은 log 기록의 실측값이고, 메모리 막대의 “한꺼번에 올린다”는 단순화한 계산입니다. 연습장의 판정 기준은 이 서버에서 본 결과를 바탕으로 한 예시값입니다.</p></div></footer>
+<script>window.LAB={"S25": {"n": 124, "mean": 47.5, "mn": 36.2, "mx": 50.0, "total": 98, "one": 36.3, "two": 49.7, "n1": 20, "n2": 104}, "S21": {"n": 124, "mean": 45.2, "mn": 30.4, "mx": 56.5, "total": 93, "one": 33.1, "two": 47.5, "n1": 20, "n2": 104}, "CNT": {"sheet": 24, "cut_float": 9, "prop_drop": 7, "face_color": 2, "color_swatch": 2}, "GBs": {"unet": 7.26, "clip": 9.35, "vae": 0.68}, "GBsum": 17.28, "GBb": {"unet": 7256783064, "clip": 9350798360, "vae": 675509688}};</script><script src="assets/panels.js"></script><script src="assets/credits.js" defer></script></body></html>
