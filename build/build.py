@@ -127,7 +127,7 @@ def page(fn, title, desc, body, nodes):
 
 def three(what, why, use, abbr):
     return f'''<section id="three"><div class="box teal"><h4>처음 오신 분께 — 이 페이지를 3줄로</h4><ol><li><b>무엇을</b> · {what}</li><li><b>왜 알아야 하나</b> · {why}</li><li><b>어디에 쓰나</b> · {use}</li></ol>
-<p class="lead">명령어와 수식을 몰라도 끝까지 읽을 수 있습니다. 명령은 접는 상자에만 있습니다.</p><details><summary>낱말·약어 풀이</summary><ul>{''.join(f"<li><b>{a}</b> — {b}</li>" for a, b in abbr)}</ul></details></div></section>'''
+<p class="lead">명령어와 수식을 몰라도 끝까지 읽을 수 있습니다. 명령은 접는 상자에만 있습니다.</p><p class="gen-key" style="font-size:13px;color:#555;margin:.4em 0 1em">이 편의 그림 꼬리표 — <span style="background:#7c3aed;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:3px 6px;border-radius:3px">LOCAL · Qwen 2511</span> Qwen-Image-Edit-2511로 만든 비교 그림 124장 · <span style="background:#0f766e;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:3px 6px;border-radius:3px">LOCAL · Qwen 2.1</span> Qwen-Image-2.1로 만든 그림(같은 조건 124장, 참고 그림을 바꾼 보조 판 후보 248장, 시험 8장) · <span style="background:#1d4ed8;color:#fff;font:700 11px/1 system-ui,sans-serif;padding:3px 6px;border-radius:3px">GPT 이미지 API</span> 표지 5장. 로컬 그림은 모두 RTX 5060 Ti 16GB·ComfyUI에서 만들었습니다.</p><details><summary>낱말·약어 풀이</summary><ul>{''.join(f"<li><b>{a}</b> — {b}</li>" for a, b in abbr)}</ul></details></div></section>'''
 
 ABBR = [('로컬', '인터넷 서비스 대신 내 컴퓨터에서 직접 돌리는 것'), ('엔진(모델)', '그림을 그리는 프로그램의 핵심 파일. 이 편에서는 2511과 2.1 두 가지'),
         ('2511', 'Qwen-Image-Edit-2511. 2025년 말에 나온 편집 모델, 상업용으로도 쓸 수 있음(Apache 2.0)'),

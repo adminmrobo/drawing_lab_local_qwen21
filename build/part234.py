@@ -36,7 +36,7 @@ def part2():
 <div class="readout" id="fair-out"></div></div>'''
     wipe = '''<div class="panel" id="p-wipe"><div class="ttl">실험 · 밀어서 비교 (왼쪽 2511 ↔ 오른쪽 2.1)</div>
 <div class="ctrl me"><label>그림 <select name="k"></select></label><label>밀기 <input type="range" name="x" min="0" max="100" value="50"></label></div>
-<div class="wipe" id="wipe"><img id="wp-a" alt=""><div class="wtop" id="wp-top"><img id="wp-b" alt=""></div><div class="wbar" id="wp-bar"></div></div>
+<div class="wipe" id="wipe"><img id="wp-a" alt=""><div class="wtop" id="wp-top"><img id="wp-b" alt="" data-gen-side="right"></div><div class="wbar" id="wp-bar"></div></div>
 <div class="readout" id="wipe-out"></div></div>'''
     gal = f'''<div class="panel" id="p-gal"><div class="ttl">실험 · 124쌍 넘겨 보기 (왼쪽 2511, 오른쪽 2.1)</div>
 <div class="ctrl me"><label>보기 <select name="f"><option value="all">전체 124쌍</option><option value="sheet">2.1 같은 인물 여러 번 ({C['sheet']})</option><option value="cut_float">2.1 몸이 잘려 떠 있음 ({C['cut_float']})</option><option value="prop_drop">2.1 소품·기호 빠짐 ({C['prop_drop']})</option><option value="face_color">2.1 얼굴색 이상 ({C['face_color']})</option><option value="color_swatch">2.1 색 견본까지 베낌 ({C['color_swatch']})</option><option value="clean">2.1 위 문제 없음 ({clean})</option></select></label>
