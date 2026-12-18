@@ -121,7 +121,7 @@ def page(fn, title, desc, body, nodes):
 <link rel="stylesheet" href="{pre}assets/series.css"><link rel="stylesheet" href="{pre}assets/lab.css"></head><body>
 {nav}{cover}<main class="wrap">{body}{kg_export(nodes, title)}</main>
 <footer><div class="wrap"><p>{AUTHOR}</p>{FOOT_SRC}</div></footer>
-<script>window.LAB={json.dumps(NUMS, ensure_ascii=False)};</script><script src="{pre}assets/panels.js"></script></body></html>'''
+<script>window.LAB={json.dumps(NUMS, ensure_ascii=False)};</script><script src="{pre}assets/panels.js"></script><script src="{pre}assets/credits.js" defer></script></body></html>'''
     os.makedirs(os.path.dirname(fn) or '.', exist_ok=True)
     open(fn, 'w', encoding='utf-8').write(doc)
 
